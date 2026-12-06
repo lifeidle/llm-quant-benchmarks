@@ -46,8 +46,8 @@ assets/test_explorer/data.json ──→ test-explorer-template.html ──→ t
 | 8 | `gen_test_explorer.py` | bench + quality data | `assets/test_explorer/data.json` + `test-explorer.html` | 32 测试逐个成页，官方分与量化保持率分图展示 |
 | 9 | `sync_embedded_data.py` | 6 组 JSON | 6 个 HTML 的 `const DATA` 块 | 保证离线页面与数据源不脱节；同时做页脚文案修复 |
 | 10 | `gen_provenance.py` | 全部数据 JSON | `assets/provenance/data.json` + `SOURCES.md` / `.en.md` + `sources.html` | 数据来源与缺口台账 |
-| 11 | `gen_benchmark_est.py` | bench + decision data | `assets/benchmark_est/` 12 张 SVG | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
-| 12 | `gen_png.py` | 全部 SVG | 同名 PNG（带仓库地址水印） | Chrome 无头渲染 SVG→PNG，Pillow 加底部水印；需 Chrome/Edge + Pillow |
+| 11 | `gen_benchmark_est.py` | bench + decision + test_explorer data | `assets/benchmark_est/` 48 张 SVG（12 基准 × 中英 × 明暗） | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
+| 12 | `gen_png.py` | 全部 SVG | 88 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；需 Chrome/Edge + Pillow |
 
 ### 页面模板
 
