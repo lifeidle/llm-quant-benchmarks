@@ -66,4 +66,5 @@
 <circle cx="756" cy="183" r="3" fill="#0ca678"/>
 <text x="770" y="187" font-family="system-ui,sans-serif" font-size="11" fill="#1f2328">KLX IQ4_XS · 14.25GB</text>
 <text x="770" y="198" font-family="system-ui,sans-serif" font-size="9.5" fill="#6e7781">Closest</text>
+<text x="96" y="458" font-family="system-ui,sans-serif" font-size="10" fill="#6e7781">github.com/lifeidle/llm-quant-benchmarks · data checked 2026-12-06 · SOURCES / METHODS</text>
 </svg>

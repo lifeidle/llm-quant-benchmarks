@@ -55,4 +55,5 @@
 <text x="726" y="168" font-size="10.5" fill="#656d76">Inkling row uses Q8_0 as reference,</text>
 <text x="726" y="182" font-size="10.5" fill="#656d76">not BF16. Points above 100% are</text>
 <text x="726" y="196" font-size="10.5" fill="#656d76">variance.</text>
+<text x="78" y="552" font-size="10" fill="#656d76">github.com/lifeidle/llm-quant-benchmarks · data checked 2026-12-06 · SOURCES / METHODS</text>
 </svg>

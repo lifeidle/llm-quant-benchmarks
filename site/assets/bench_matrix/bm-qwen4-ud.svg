@@ -184,4 +184,5 @@
 <circle cx="756" cy="463" r="3" fill="#1098ad"/>
 <text x="770" y="467" font-family="system-ui,sans-serif" font-size="11" fill="#1f2328">UD-Q8_K_XL · 40.5GB</text>
 <text x="770" y="478" font-family="system-ui,sans-serif" font-size="9.5" fill="#6e7781">参考</text>
+<text x="96" y="458" font-family="system-ui,sans-serif" font-size="10" fill="#6e7781">github.com/lifeidle/llm-quant-benchmarks · 数据核对 2026-12-06 · SOURCES / METHODS</text>
 </svg>

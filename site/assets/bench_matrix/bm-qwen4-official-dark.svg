@@ -118,4 +118,5 @@
 <line x1="748" y1="141" x2="764" y2="141" stroke="#7048e8" stroke-width="2.4"/>
 <circle cx="756" cy="141" r="3" fill="#7048e8"/>
 <text x="770" y="145" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">Inkling2 Mini</text>
+<text x="96" y="458" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">github.com/lifeidle/llm-quant-benchmarks · 数据核对 2026-12-06 · SOURCES / METHODS</text>
 </svg>

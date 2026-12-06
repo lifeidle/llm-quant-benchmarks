@@ -71,6 +71,9 @@ def svg_size(path):
 BG_RECT = re.compile(
     r'<rect[^>]*\bwidth="\d+"[^>]*\bheight="\d+"[^>]*\bfill="#[0-9a-fA-F]{6}"[^>]*/>'
 )
+# SVG source charts carry an in-figure repo credit so the SVG itself is traceable.
+# Strip it for the PNG render because the themed footer already carries the URL.
+SVG_REPO_CREDIT = re.compile(r'<text[^>]*>\s*github\.com/lifeidle/llm-quant-benchmarks[^<]*</text>')
 
 
 def convert(src, dst):
@@ -84,6 +87,9 @@ def convert(src, dst):
         content, n = BG_RECT.subn('', content, count=1)
         if n == 0:
             print('  WARN no background rect stripped:', os.path.basename(src), file=sys.stderr)
+        content, k = SVG_REPO_CREDIT.subn('', content)
+        if k == 0:
+            print('  WARN no in-figure repo credit stripped:', os.path.basename(src), file=sys.stderr)
         io.open(transparent_svg, 'w', encoding='utf-8').write(content)
         url = 'file:///' + transparent_svg.replace(os.sep, '/')
         cmd = [CHROME, '--headless', '--disable-gpu', '--no-sandbox',

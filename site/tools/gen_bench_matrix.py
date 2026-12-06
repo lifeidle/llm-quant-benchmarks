@@ -134,6 +134,7 @@ def svg_chart(panel, dark=False, en=False):
             ly += 25
         else:
             ly += 17
+    s.append(f'<text x="{ml}" y="{H-12}" font-family="system-ui,sans-serif" font-size="10" fill="{mut}">github.com/lifeidle/llm-quant-benchmarks · {"data checked" if en else "数据核对"} 2026-12-06 · SOURCES / METHODS</text>')
     s.append('</svg>')
     return '\n'.join(s)
 

@@ -129,6 +129,7 @@ def chart_svg(series, metric, title, subtitle, path, lo=6, hi=210, vmin=None, vm
                     line = (line + ' ' + w).strip()
             if line:
                 p.append(f'<text x="{lx}" y="{ly}" font-size="10.5" fill="{T["sub"]}">{esc(line)}</text>')
+        p.append(f'<text x="{x0}" y="{height-8}" font-size="10" fill="{T["sub"]}">github.com/lifeidle/llm-quant-benchmarks · data checked 2026-12-06 · SOURCES / METHODS</text>')
         p.append('</svg>')
         out = path if theme_name == 'light' else path.replace('.svg', '-dark.svg')
         with open(out, 'w', encoding='utf-8') as f:

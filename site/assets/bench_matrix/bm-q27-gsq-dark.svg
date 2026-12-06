@@ -125,4 +125,5 @@
 <circle cx="756" cy="257" r="3" fill="#495057"/>
 <text x="770" y="261" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">UD-IQ3_S · 12GB</text>
 <text x="770" y="272" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">Unsloth@ISTA</text>
+<text x="96" y="458" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">github.com/lifeidle/llm-quant-benchmarks · 数据核对 2026-12-06 · SOURCES / METHODS</text>
 </svg>
