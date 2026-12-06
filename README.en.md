@@ -1,0 +1,324 @@
+<div align="right">
+
+[Chinese](README.md) · **English**
+
+</div>
+
+# LLM Quant Benchmarks
+
+> Quantized LLM selection: fidelity · capability retention · Pareto frontier · the **kill zone**
+>
+> `GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `local LLM` `provenance ledger`
+
+<!-- Replace {{SITE_URL}} with the final site URL to activate this link -->
+🌐 **Live site**: [Open the interactive site]({{SITE_URL}}) · or double-click `site/index.html` for a fully offline copy
+
+> Every chart is a **transparent PNG** with the repository address stamped below it, and switches automatically between light and dark GitHub themes. Safe to share on WeChat.
+
+---
+
+## Key findings
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
+  <img alt="Cross-model Top-1 agreement versus GGUF file size, with the 24GB VRAM ceiling marked" src="site/assets/quality/quality-top1-vs-size.png">
+</picture>
+
+Each curve is one publisher plus one protocol. X-axis: GGUF size; Y-axis: Top-1 agreement; dashed line: 24GB VRAM ceiling.
+**Across curves, read only shape, knees and relative position — never absolute height**: corpora, context windows and reference baselines differ.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
+  <img alt="KLD versus GGUF file size across quantization tiers" src="site/assets/quality/quality-kld-vs-size.png">
+</picture>
+
+Lower KLD means closer to the source model. The reference itself differs (BF16 / FP16 / Q8_0 / the banned release itself), so direct comparison is not valid.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
+  <img alt="Tier-by-tier fidelity curve for all 21 Qwen4 quantization tiers" src="site/assets/quality/quality-qwen4-21tiers.png">
+</picture>
+
+Only a tier-by-tier curve under the same model and the same protocol is a reliable basis for a decision.
+
+---
+
+## Estimated performance by benchmark
+
+> **How to read**: one chart per benchmark. The four models' official BF16 scores are drawn as dashed reference lines; each quantization tier is estimated as *official score × that tier's fidelity*.
+> Fidelity is the geometric mean of the tier's per-test retention inside its own publisher panel (100 = parity with that panel's baseline). **Protocols differ across models — direction only, not quotable absolute scores.**
+
+### GPQA
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/gpqa-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/gpqa-en.png">
+  <img alt="Estimated GPQA performance from official scores times quantization fidelity" src="site/assets/benchmark_est/gpqa-en.png">
+</picture>
+
+The only benchmark with both official four-model scores and quantization measurements; official GPQA and ISTA GPQA-D use different question subsets, so read them separately.
+
+### DeepSWE v1.1
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/ds-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/ds-en.png">
+  <img alt="Estimated DeepSWE v1.1 performance" src="site/assets/benchmark_est/ds-en.png">
+</picture>
+
+### Terminal Bench 4.1
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/tb-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/tb-en.png">
+  <img alt="Estimated Terminal Bench 4.1 performance" src="site/assets/benchmark_est/tb-en.png">
+</picture>
+
+### APEX Agents 1.1
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/apex-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/apex-en.png">
+  <img alt="Estimated APEX Agents 1.1 performance" src="site/assets/benchmark_est/apex-en.png">
+</picture>
+
+### FrontierCode 2.0
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/fc-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/fc-en.png">
+  <img alt="Estimated FrontierCode 2.0 performance" src="site/assets/benchmark_est/fc-en.png">
+</picture>
+
+### NL2Repo
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/nl-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/nl-en.png">
+  <img alt="Estimated NL2Repo performance" src="site/assets/benchmark_est/nl-en.png">
+</picture>
+
+### Work360
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/work-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/work-en.png">
+  <img alt="Estimated Work360 performance" src="site/assets/benchmark_est/work-en.png">
+</picture>
+
+### AutomationBench-AA
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/auto-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/auto-en.png">
+  <img alt="Estimated AutomationBench-AA performance" src="site/assets/benchmark_est/auto-en.png">
+</picture>
+
+### HealthBench Pro
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/health-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/health-en.png">
+  <img alt="Estimated HealthBench Pro performance" src="site/assets/benchmark_est/health-en.png">
+</picture>
+
+### Chartography
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/chart-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/chart-en.png">
+  <img alt="Estimated Chartography performance" src="site/assets/benchmark_est/chart-en.png">
+</picture>
+
+### VideoIndex
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/video-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/video-en.png">
+  <img alt="Estimated VideoIndex performance" src="site/assets/benchmark_est/video-en.png">
+</picture>
+
+### AA-Briefcase (Elo)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/brief-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/brief-en.png">
+  <img alt="Estimated AA-Briefcase Elo performance" src="site/assets/benchmark_est/brief-en.png">
+</picture>
+
+Elo scores (~1200–1600) use a different scale from percentages; proportional conversion is directional only.
+
+---
+
+## Measured results by model
+
+> The section above is cross-benchmark estimation. Below are **measured scores inside a single-protocol panel**, for decisions such as Q4 versus Q5 within one model.
+
+### Qwen4-35B-A3B · Unsloth UD v3.1
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-ud-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-ud-en.png">
+  <img alt="Measured scores for Qwen4 Unsloth UD quantization tiers" src="site/assets/bench_matrix/bm-qwen4-ud-en.png">
+</picture>
+
+### Qwen4 official four-model same-protocol table
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-official-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-official-en.png">
+  <img alt="Official same-protocol benchmark scores for four Qwen4-family models" src="site/assets/bench_matrix/bm-qwen4-official-en.png">
+</picture>
+
+### Qwen3.8-27B · ISTA GSQ-RCO
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-gsq-en.png">
+  <img alt="Measured scores for Qwen3.8-27B ISTA tiers" src="site/assets/bench_matrix/bm-q27-gsq-en.png">
+</picture>
+
+### Qwen3.8-27B · KLX
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-klx-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-klx-en.png">
+  <img alt="Measured scores for Qwen3.8-27B KLX tiers" src="site/assets/bench_matrix/bm-q27-klx-en.png">
+</picture>
+
+### Qwen3.8-27B · superalesha
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-superalesha-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-superalesha-en.png">
+  <img alt="Measured scores for Qwen3.8-27B superalesha tiers" src="site/assets/bench_matrix/bm-q27-superalesha-en.png">
+</picture>
+
+### Qwen3.8-Flash-Next · ISTA GSQ
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-flash-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-flash-gsq-en.png">
+  <img alt="Measured scores for Qwen3.8-Flash-Next ISTA tiers" src="site/assets/bench_matrix/bm-flash-gsq-en.png">
+</picture>
+
+### Inkling-2-Mini · QUASAR, six tasks
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-quasar-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-quasar-en.png">
+  <img alt="Measured scores for Inkling-2-Mini QUASAR tiers" src="site/assets/bench_matrix/bm-ink-quasar-en.png">
+</picture>
+
+### Inkling-2-Mini · LAMQ
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-lamq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-lamq-en.png">
+  <img alt="Measured scores for Inkling-2-Mini LAMQ tiers" src="site/assets/bench_matrix/bm-ink-lamq-en.png">
+</picture>
+
+### Capability retention versus size
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-retention-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-retention-vs-size.png">
+  <img alt="Capability retention versus GGUF size and the Pareto frontier" src="site/assets/quality/quality-retention-vs-size.png">
+</picture>
+
+The "kill zone" is the region dominated on every axis by something smaller, faster or more accurate. For a fixed VRAM budget, only points on the Pareto frontier are worth choosing.
+
+---
+
+## Interactive tools
+
+- [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 55 tiers / 8 panels)
+- [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
+- [`site/index.html`](site/index.html) — entry point for all eight explorers
+
+> ⚠️ Estimated scores splice together different protocols. Use them only to judge "clearly better / close enough", never as citable absolutes.
+> The only overlap between the 12 official tasks and quantization measurements is GPQA, and even there the question subsets differ. Every other gap is marked as such rather than filled with an estimate.
+
+---
+
+## Reports and ledger
+
+| Document | Contents |
+|---|---|
+| [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
+| [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
+| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 18 source groups, 425 verifiable numbers, 6 documented gaps |
+| [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
+| [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
+| [`site/ABOUT.md`](site/ABOUT.md) | Repository About / Topics metadata and keywords |
+
+---
+
+## Why there is no single leaderboard
+
+After checking 16 quantization publishers: **no single test was run by every publisher under the same protocol**.
+
+> **One curve locks to one publisher's single protocol. Across curves, read shape, knees and relative position — never absolute height.**
+
+See [`site/METHODS.md`](site/METHODS.md).
+
+---
+
+## License
+
+- **Code (`site/tools`)**: [MIT](site/LICENSE) — permissive, commercial use allowed, attribution required.
+- **Data (`site/assets` and reports)**: [CC BY 4.0](site/LICENSE-DATA.md) — numbers come from publishers' original pages and must credit them; see the per-item attribution in [`site/SOURCES.md`](site/SOURCES.md).
+- **Not included**: original model weights and benchmark tasks, which remain the property of their respective publishers.
+
+---
+
+## Data and tools
+
+<details>
+<summary><b>Rerun every generator</b></summary>
+
+```bash
+cd site
+python tools/gen_quality_charts.py
+python tools/gen_quality_doc.py
+python tools/gen_bench_matrix.py
+python tools/gen_single_metric.py
+python tools/gen_unsloth_compare.py
+python tools/gen_model_family_data.py
+python tools/gen_decision.py
+python tools/gen_test_explorer.py
+python tools/gen_benchmark_est.py
+python tools/sync_embedded_data.py
+python tools/gen_provenance.py
+python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
+```
+
+- `site/assets/` — 9 data groups (JSON), 88 SVGs and 88 transparent PNGs with the repo watermark
+- `site/tools/` — 12 Python generators and 2 page templates
+
+Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
+
+</details>
+
+---
+
+## Status
+
+**Done**
+
+- Chinese/English reports and static SVG snapshots stay in sync; the English matrix report uses its own English SVGs, bilingual fields live in the data sources, and rerunning generators does not regress them.
+- 2026-12-06 data fill: QUASAR Inkling expanded to 8 tiers across six benchmarks and 12 fidelity tiers; four new verifiable text tables (bartowski 27B, Unsloth Inkling, ngquocvinh / bartowski Qwen4).
+- 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 70 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
+- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 88 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
+
+**Cannot be filled (reasons recorded in the ledger)**
+
+1. Qwen3.8-27B Unsloth UD3.1 per-tier KLD/Top-1 — the publisher released images only; bartowski's imatrix 24-tier text table is used as a reproducible substitute.
+2. ISTA Flash-Next IQ3_S zero-shot mean — explicitly marked `n/a` by the publisher.
+3. Downstream benchmark scores for quantized tiers — apart from ISTA and Unsloth Qwen4, publishers generally publish BF16 only; cross-model splicing would mix protocols.
+
+> Data checked 2026-12-06. Engines and quantization tiers move quickly — always cite the linked original source.

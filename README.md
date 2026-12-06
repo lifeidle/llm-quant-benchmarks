@@ -1,3 +1,9 @@
+<div align="right">
+
+**中文** · [English](README.en.md)
+
+</div>
+
 # LLM Quant Benchmarks
 
 > 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
@@ -5,24 +11,36 @@
 > `GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账`
 
 <!-- 网站地址占位：把 {{SITE_URL}} 替换为最终网址后，下面这行即可点击 -->
-🌐 **在线站点**：[打开交互网站]({{SITE_URL}}) · 本地可直接双击 `index.html` 离线浏览
+🌐 **在线站点**：[打开交互网站]({{SITE_URL}}) · 本地可直接双击 `site/index.html` 离线浏览
 
-> 所有图片均为 PNG（每张底部标注仓库地址），可直接转发微信。
+> 所有图片均为**透明背景 PNG**，每张底部标注仓库地址，并随 GitHub 亮/暗主题自动切换；可直接转发微信。
 
 ---
 
 ## 快速结论
 
-![跨模型 Top-1 一致率与体积前沿](assets/quality/quality-top1-vs-size.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
+  <img alt="跨模型 Top-1 一致率与 GGUF 体积前沿，虚线为 24GB 显存上限" src="site/assets/quality/quality-top1-vs-size.png">
+</picture>
 
 每条曲线 = 一个发布方 + 一套协议。横轴 GGUF 体积，纵轴 Top-1 一致率，虚线为 24GB 显存上限。
 **跨曲线只看形状、拐点和相对位置，不比绝对高度**——语料、窗口与参考基线各家不同。
 
-![KLD 与体积](assets/quality/quality-kld-vs-size.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
+  <img alt="KLD 与 GGUF 体积关系图" src="site/assets/quality/quality-kld-vs-size.png">
+</picture>
 
 KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / 禁版自身），不可直接横比。
 
-![Qwen4 全 21 档保真度](assets/quality/quality-qwen4-21tiers.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
+  <img alt="Qwen4 全 21 档保真度逐档曲线" src="site/assets/quality/quality-qwen4-21tiers.png">
+</picture>
 
 同一模型、同一协议下的逐档曲线，才是可靠的选型依据。
 
@@ -35,53 +53,101 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 
 ### GPQA
 
-![GPQA 估算性能](assets/benchmark_est/gpqa.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/gpqa-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/gpqa.png">
+  <img alt="GPQA 估算性能：官方分乘以量化保真度" src="site/assets/benchmark_est/gpqa.png">
+</picture>
 
 唯一同时有官方四模型分与量化实测的基准：官方 GPQA 与 ISTA GPQA-D 题目子集不同，两图分开读。
 
 ### DeepSWE v1.1
 
-![DeepSWE 估算性能](assets/benchmark_est/ds.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/ds-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/ds.png">
+  <img alt="DeepSWE v1.1 估算性能图" src="site/assets/benchmark_est/ds.png">
+</picture>
 
 ### Terminal Bench 4.1
 
-![Terminal Bench 估算性能](assets/benchmark_est/tb.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/tb-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/tb.png">
+  <img alt="Terminal Bench 4.1 估算性能图" src="site/assets/benchmark_est/tb.png">
+</picture>
 
 ### APEX Agents 1.1
 
-![APEX Agents 估算性能](assets/benchmark_est/apex.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/apex-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/apex.png">
+  <img alt="APEX Agents 1.1 估算性能图" src="site/assets/benchmark_est/apex.png">
+</picture>
 
 ### FrontierCode 2.0
 
-![FrontierCode 估算性能](assets/benchmark_est/fc.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/fc-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/fc.png">
+  <img alt="FrontierCode 2.0 估算性能图" src="site/assets/benchmark_est/fc.png">
+</picture>
 
 ### NL2Repo
 
-![NL2Repo 估算性能](assets/benchmark_est/nl.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/nl-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/nl.png">
+  <img alt="NL2Repo 估算性能图" src="site/assets/benchmark_est/nl.png">
+</picture>
 
 ### Work360
 
-![Work360 估算性能](assets/benchmark_est/work.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/work-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/work.png">
+  <img alt="Work360 估算性能图" src="site/assets/benchmark_est/work.png">
+</picture>
 
 ### AutomationBench-AA
 
-![AutomationBench 估算性能](assets/benchmark_est/auto.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/auto-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/auto.png">
+  <img alt="AutomationBench-AA 估算性能图" src="site/assets/benchmark_est/auto.png">
+</picture>
 
 ### HealthBench Pro
 
-![HealthBench 估算性能](assets/benchmark_est/health.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/health-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/health.png">
+  <img alt="HealthBench Pro 估算性能图" src="site/assets/benchmark_est/health.png">
+</picture>
 
 ### Chartography
 
-![Chartography 估算性能](assets/benchmark_est/chart.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/chart-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/chart.png">
+  <img alt="Chartography 估算性能图" src="site/assets/benchmark_est/chart.png">
+</picture>
 
 ### VideoIndex
 
-![VideoIndex 估算性能](assets/benchmark_est/video.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/video-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/video.png">
+  <img alt="VideoIndex 估算性能图" src="site/assets/benchmark_est/video.png">
+</picture>
 
 ### AA-Briefcase（Elo）
 
-![AA-Briefcase 估算性能](assets/benchmark_est/brief.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/brief-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/brief.png">
+  <img alt="AA-Briefcase Elo 估算性能图" src="site/assets/benchmark_est/brief.png">
+</picture>
 
 Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方向参考。
 
@@ -93,39 +159,75 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 
 ### Qwen4-35B-A3B · Unsloth UD v3.1
 
-![Qwen4 UD 实测](assets/bench_matrix/bm-qwen4-ud.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-ud-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-ud.png">
+  <img alt="Qwen4 UD 各量化档同协议实测分" src="site/assets/bench_matrix/bm-qwen4-ud.png">
+</picture>
 
 ### Qwen4 官方四模型同协议
 
-![四模型官方基准](assets/bench_matrix/bm-qwen4-official.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-official-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-official.png">
+  <img alt="Qwen4 官方四模型同协议基准分" src="site/assets/bench_matrix/bm-qwen4-official.png">
+</picture>
 
 ### Qwen3.8-27B · ISTA GSQ-RCO
 
-![27B ISTA 实测](assets/bench_matrix/bm-q27-gsq.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-gsq-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-gsq.png">
+  <img alt="Qwen3.8-27B ISTA 各档实测分" src="site/assets/bench_matrix/bm-q27-gsq.png">
+</picture>
 
 ### Qwen3.8-27B · KLX
 
-![27B KLX 实测](assets/bench_matrix/bm-q27-klx.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-klx-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-klx.png">
+  <img alt="Qwen3.8-27B KLX 各档实测分" src="site/assets/bench_matrix/bm-q27-klx.png">
+</picture>
 
 ### Qwen3.8-27B · superalesha
 
-![27B superalesha 实测](assets/bench_matrix/bm-q27-superalesha.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-superalesha-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-superalesha.png">
+  <img alt="Qwen3.8-27B superalesha 各档实测分" src="site/assets/bench_matrix/bm-q27-superalesha.png">
+</picture>
 
 ### Qwen3.8-Flash-Next · ISTA GSQ
 
-![Flash-Next ISTA 实测](assets/bench_matrix/bm-flash-gsq.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-flash-gsq-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-flash-gsq.png">
+  <img alt="Qwen3.8-Flash-Next ISTA 各档实测分" src="site/assets/bench_matrix/bm-flash-gsq.png">
+</picture>
 
 ### Inkling-2-Mini · QUASAR 六项
 
-![Inkling QUASAR 实测](assets/bench_matrix/bm-ink-quasar.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-quasar-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-quasar.png">
+  <img alt="Inkling-2-Mini QUASAR 六项各档实测分" src="site/assets/bench_matrix/bm-ink-quasar.png">
+</picture>
 
 ### Inkling-2-Mini · LAMQ
 
-![Inkling LAMQ 实测](assets/bench_matrix/bm-ink-lamq.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-lamq-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-lamq.png">
+  <img alt="Inkling-2-Mini LAMQ 各档实测分" src="site/assets/bench_matrix/bm-ink-lamq.png">
+</picture>
 
 ### 能力保留率与体积
 
-![能力保留率](assets/quality/quality-retention-vs-size.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-retention-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-retention-vs-size.png">
+  <img alt="能力保留率与 GGUF 体积的帕累托前沿" src="site/assets/quality/quality-retention-vs-size.png">
+</picture>
 
 「斩杀区」指被更小、更快或更准的模型全面支配的区域。给定显存预算，只有帕累托前沿上的点值得选。
 
@@ -133,9 +235,9 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 
 ## 交互工具
 
-- [`decision.html`](decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 55 档 / 8 面板）
-- [`test-explorer.html`](test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
-- [`index.html`](index.html) — 全部 8 个探索器的入口
+- [`site/decision.html`](site/decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 55 档 / 8 面板）
+- [`site/test-explorer.html`](site/test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
+- [`site/index.html`](site/index.html) — 全部 8 个探索器的入口
 
 > ⚠️ 估算分是**跨口径拼接的方向性结果**，只判断「谁明显更好 / 是否接近」，不可当可引用的绝对分。
 > 官方 12 项与量化实测的唯一交集是 GPQA，且题目子集仍不同；其余测试缺口照实标注，不补估算值。
@@ -146,12 +248,12 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 
 | 文档 | 内容 |
 |---|---|
-| [`QUALITY_COMPARISON.md`](QUALITY_COMPARISON.md) / [EN](QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
-| [`BENCHMARK_MATRIX.md`](BENCHMARK_MATRIX.md) / [EN](BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
-| [`SOURCES.md`](SOURCES.md) / [EN](SOURCES.en.md) / [交互版](sources.html) | **数据来源台账**：18 组数据、425 个可核对数值、6 项缺口说明 |
-| [`METHODS.md`](METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
-| [`TOOLS.md`](TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
-| [`ABOUT.md`](ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
+| [`site/QUALITY_COMPARISON.md`](site/QUALITY_COMPARISON.md) / [EN](site/QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
+| [`site/BENCHMARK_MATRIX.md`](site/BENCHMARK_MATRIX.md) / [EN](site/BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
+| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：18 组数据、425 个可核对数值、6 项缺口说明 |
+| [`site/METHODS.md`](site/METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
+| [`site/TOOLS.md`](site/TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
+| [`site/ABOUT.md`](site/ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
 
 ---
 
@@ -161,14 +263,14 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 
 > **一条曲线锁定一个发布方的单一协议。跨曲线只看形状、拐点与相对位置，不比绝对高度。**
 
-详见 [`METHODS.md`](METHODS.md)。
+详见 [`site/METHODS.md`](site/METHODS.md)。
 
 ---
 
 ## 开源协议
 
-- **代码（`/tools`）**：[MIT](LICENSE) — 宽松、可商用、仅需保留署名。
-- **数据（`/assets` 与报告）**：[CC BY 4.0](LICENSE-DATA.md) — 数字来自各发布方原始页面，需署名原始出处；见 [`SOURCES.md`](SOURCES.md) 逐条归属。
+- **代码（`site/tools`）**：[MIT](site/LICENSE) — 宽松、可商用、仅需保留署名。
+- **数据（`site/assets` 与报告）**：[CC BY 4.0](site/LICENSE-DATA.md) — 数字来自各发布方原始页面，需署名原始出处；见 [`site/SOURCES.md`](site/SOURCES.md) 逐条归属。
 - **不在本项目内**：原始模型权重与 benchmark 题目，版权归各自发布方。
 
 ---
@@ -179,6 +281,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 <summary><b>重跑全部生成器</b></summary>
 
 ```bash
+cd site
 python tools/gen_quality_charts.py
 python tools/gen_quality_doc.py
 python tools/gen_bench_matrix.py
@@ -190,13 +293,13 @@ python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
-python tools/gen_png.py   # 需要 Chrome/Edge + Pillow
+python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 ```
 
-- `assets/` — 9 组数据源（JSON）、52 张 SVG 与 52 张带仓库水印的 PNG
-- `tools/` — 12 个 Python 生成器 + 2 个页面模板
+- `site/assets/` — 9 组数据源（JSON）、88 张 SVG 与 88 张带仓库水印的透明 PNG
+- `site/tools/` — 12 个 Python 生成器 + 2 个页面模板
 
-完整逐项说明见 [`TOOLS.md`](TOOLS.md)。
+完整逐项说明见 [`site/TOOLS.md`](site/TOOLS.md)。
 
 </details>
 
@@ -209,7 +312,7 @@ python tools/gen_png.py   # 需要 Chrome/Edge + Pillow
 - 中英报告与静态 SVG 快照同步；英文矩阵报告使用独立英文 SVG，双语字段写在数据源中，重跑生成器不退化。
 - 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
 - 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 70 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
-- 2026-12-06 新增按基准估算图：12 张 PNG，每张含四模型量化档的「官方分 × 保真度」估算曲线；全站 52 张图转 PNG 并加仓库地址水印，可直接微信转发。
+- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 88 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
 **无法补齐（已在台账记录原因）**
