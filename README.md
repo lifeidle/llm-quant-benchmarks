@@ -1,106 +1,221 @@
-<div align="center">
+# LLM Quant Benchmarks
 
-# DeepSeek-V4.1-Flash on RTX 5090 Laptop (24 GB) + 64 GB RAM
+> 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
+>
+> `GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账`
 
-**A 1T-scale MoE running locally on one laptop GPU with [Strata](https://github.com/Niko1221/Strata) — deployment notes, tiering measurements, MTP tuning data.**
+<!-- 网站地址占位：把 {{SITE_URL}} 替换为最终网址后，下面这行即可点击 -->
+🌐 **在线站点**：[打开交互网站]({{SITE_URL}}) · 本地可直接双击 `index.html` 离线浏览
 
-[English](#english) · [简体中文](README.zh-CN.md)
-
-</div>
+> 所有图片均为 PNG（每张底部标注仓库地址），可直接转发微信。
 
 ---
 
-Measured on **ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF, IQ2_XXS (2.00 bpw)** with Strata 0.2.6 / strata-dsv41 0.1.51 (cuda13). All speeds are engine-side decode tok/s (`/metrics`), not wall-clock.
+## 快速结论
 
-| Metric | Result |
-|---|---:|
-| Decode, same prompt fully cached | **26.2 tok/s** |
-| Decode, varied topics (real usage) | **13–16 tok/s** with `--experts 5` |
-| Cold start first answer | 6.8 tok/s (4× after cache warm-up) |
-| Long-doc prefill, 28,219 tokens | 67.8 s (**≈416 tok/s**) |
-| Context | 8K default → **64K verified working** (fp4 KV) |
-| Official reference | RTX 5070 12 GB + 64 GB RAM ≈ 4.7 tok/s |
+![跨模型 Top-1 一致率与体积前沿](assets/quality/quality-top1-vs-size.png)
 
-## Model layout — 257 GB in three tiers
+每条曲线 = 一个发布方 + 一套协议。横轴 GGUF 体积，纵轴 Top-1 一致率，虚线为 24GB 显存上限。
+**跨曲线只看形状、拐点和相对位置，不比绝对高度**——语料、窗口与参考基线各家不同。
 
-The model is a 40-layer MoE with **15,360 routed experts** (6 active per token) plus a 111 GB n-gram table ("Engram"). The engine never "fits" it in memory — it **streams**:
+![KLD 与体积](assets/quality/quality-kld-vs-size.png)
 
-![Three-tier placement](docs/assets/tiering.svg)
+KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / 禁版自身），不可直接横比。
 
-- **VRAM 24 GB**: 5.86 GB dense/attention weights + **1,651 hot experts (14.57 GB)** + fp4 KV cache. VRAM is the scarcest resource: each extra GB keeps ~110 more experts off the CPU/SSD path.
-- **RAM 64 GB**: a 37.6 GB expert store auto-sized by the engine; the hottest 26.5 GB preloaded in 12.8 s. The CPU lane computes 13,709 experts **in place from the model files**, in parallel with the GPU.
-- **NVMe SSD**: the 138 GB model shards + the 111 GB Engram table, read a few rows per token. **A slow disk slows every word.**
+![Qwen4 全 21 档保真度](assets/quality/quality-qwen4-21tiers.png)
 
-## MTP / speculative decoding: off is fastest
+同一模型、同一协议下的逐档曲线，才是可靠的选型依据。
 
-The engine's drafter (DSpark) achieves an 84% acceptance rate here, but it is still a **net loss**: the drafter resides in VRAM and displaces experts, and MoE decode is bottlenecked on expert reads, not compute. `--dspark auto` decides correctly.
+---
 
-```mermaid
-xychart-beta
-    title "Decode speed, hot cache (tok/s)"
-    x-axis ["dspark auto (off)", "dspark on + block 3", "dspark on"]
-    y-axis "tok/s" 0 --> 30
-    bar [26.2, 20.8, 17.5]
+## 按基准看估算性能
+
+> **读法**：每个基准一张图。四模型官方 BF16 原权重分为参考虚线，各量化档按「官方分 × 该档保真度」估算其在该基准下的性能。
+> 保真度 = 该档在自身发布方面板内逐测试保持率的几何平均（100 = 追平本面板基线）。**跨模型口径不同，只判方向不引用绝对分**。
+
+### GPQA
+
+![GPQA 估算性能](assets/benchmark_est/gpqa.png)
+
+唯一同时有官方四模型分与量化实测的基准：官方 GPQA 与 ISTA GPQA-D 题目子集不同，两图分开读。
+
+### DeepSWE v1.1
+
+![DeepSWE 估算性能](assets/benchmark_est/ds.png)
+
+### Terminal Bench 4.1
+
+![Terminal Bench 估算性能](assets/benchmark_est/tb.png)
+
+### APEX Agents 1.1
+
+![APEX Agents 估算性能](assets/benchmark_est/apex.png)
+
+### FrontierCode 2.0
+
+![FrontierCode 估算性能](assets/benchmark_est/fc.png)
+
+### NL2Repo
+
+![NL2Repo 估算性能](assets/benchmark_est/nl.png)
+
+### Work360
+
+![Work360 估算性能](assets/benchmark_est/work.png)
+
+### AutomationBench-AA
+
+![AutomationBench 估算性能](assets/benchmark_est/auto.png)
+
+### HealthBench Pro
+
+![HealthBench 估算性能](assets/benchmark_est/health.png)
+
+### Chartography
+
+![Chartography 估算性能](assets/benchmark_est/chart.png)
+
+### VideoIndex
+
+![VideoIndex 估算性能](assets/benchmark_est/video.png)
+
+### AA-Briefcase（Elo）
+
+![AA-Briefcase 估算性能](assets/benchmark_est/brief.png)
+
+Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方向参考。
+
+---
+
+## 按模型看真实实测
+
+> 上面是跨基准估算，下面是**同协议面板内的实测分**，用于判断「某个模型内部 Q4 还是 Q5」。
+
+### Qwen4-35B-A3B · Unsloth UD v3.1
+
+![Qwen4 UD 实测](assets/bench_matrix/bm-qwen4-ud.png)
+
+### Qwen4 官方四模型同协议
+
+![四模型官方基准](assets/bench_matrix/bm-qwen4-official.png)
+
+### Qwen3.8-27B · ISTA GSQ-RCO
+
+![27B ISTA 实测](assets/bench_matrix/bm-q27-gsq.png)
+
+### Qwen3.8-27B · KLX
+
+![27B KLX 实测](assets/bench_matrix/bm-q27-klx.png)
+
+### Qwen3.8-27B · superalesha
+
+![27B superalesha 实测](assets/bench_matrix/bm-q27-superalesha.png)
+
+### Qwen3.8-Flash-Next · ISTA GSQ
+
+![Flash-Next ISTA 实测](assets/bench_matrix/bm-flash-gsq.png)
+
+### Inkling-2-Mini · QUASAR 六项
+
+![Inkling QUASAR 实测](assets/bench_matrix/bm-ink-quasar.png)
+
+### Inkling-2-Mini · LAMQ
+
+![Inkling LAMQ 实测](assets/bench_matrix/bm-ink-lamq.png)
+
+### 能力保留率与体积
+
+![能力保留率](assets/quality/quality-retention-vs-size.png)
+
+「斩杀区」指被更小、更快或更准的模型全面支配的区域。给定显存预算，只有帕累托前沿上的点值得选。
+
+---
+
+## 交互工具
+
+- [`decision.html`](decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 55 档 / 8 面板）
+- [`test-explorer.html`](test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
+- [`index.html`](index.html) — 全部 8 个探索器的入口
+
+> ⚠️ 估算分是**跨口径拼接的方向性结果**，只判断「谁明显更好 / 是否接近」，不可当可引用的绝对分。
+> 官方 12 项与量化实测的唯一交集是 GPQA，且题目子集仍不同；其余测试缺口照实标注，不补估算值。
+
+---
+
+## 报告与台账
+
+| 文档 | 内容 |
+|---|---|
+| [`QUALITY_COMPARISON.md`](QUALITY_COMPARISON.md) / [EN](QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
+| [`BENCHMARK_MATRIX.md`](BENCHMARK_MATRIX.md) / [EN](BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
+| [`SOURCES.md`](SOURCES.md) / [EN](SOURCES.en.md) / [交互版](sources.html) | **数据来源台账**：18 组数据、425 个可核对数值、6 项缺口说明 |
+| [`METHODS.md`](METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
+| [`TOOLS.md`](TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
+| [`ABOUT.md`](ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
+
+---
+
+## 方法论：为什么没有一张「总排行榜」
+
+核查 16 家量化发布方后发现：**没有任何一个测试被全部发布方用同一口径测过**。
+
+> **一条曲线锁定一个发布方的单一协议。跨曲线只看形状、拐点与相对位置，不比绝对高度。**
+
+详见 [`METHODS.md`](METHODS.md)。
+
+---
+
+## 开源协议
+
+- **代码（`/tools`）**：[MIT](LICENSE) — 宽松、可商用、仅需保留署名。
+- **数据（`/assets` 与报告）**：[CC BY 4.0](LICENSE-DATA.md) — 数字来自各发布方原始页面，需署名原始出处；见 [`SOURCES.md`](SOURCES.md) 逐条归属。
+- **不在本项目内**：原始模型权重与 benchmark 题目，版权归各自发布方。
+
+---
+
+## 数据与工具
+
+<details>
+<summary><b>重跑全部生成器</b></summary>
+
+```bash
+python tools/gen_quality_charts.py
+python tools/gen_quality_doc.py
+python tools/gen_bench_matrix.py
+python tools/gen_single_metric.py
+python tools/gen_unsloth_compare.py
+python tools/gen_model_family_data.py
+python tools/gen_decision.py
+python tools/gen_test_explorer.py
+python tools/gen_benchmark_est.py
+python tools/sync_embedded_data.py
+python tools/gen_provenance.py
+python tools/gen_png.py   # 需要 Chrome/Edge + Pillow
 ```
 
-| Config | avg (varied) | hot peak | drafts accepted |
-|---|---:|---:|---:|
-| `--dspark auto` (off) | 11.5 | **26.2** | — |
-| `--dspark on --dspark-block 3` | 12.1 | 20.8 | 81% |
-| `--dspark on` | 9.8 | 17.5 | 84% |
+- `assets/` — 9 组数据源（JSON）、52 张 SVG 与 52 张带仓库水印的 PNG
+- `tools/` — 12 个 Python 生成器 + 2 个页面模板
 
-## Cold → hot: cache warm-up is worth 4×
+完整逐项说明见 [`TOOLS.md`](TOOLS.md)。
 
-```mermaid
-xychart-beta
-    title "Same prompt, repeated runs (tok/s)"
-    x-axis ["run 1 (cold)", "run 2 (warm)", "run 3 (hot)"]
-    y-axis "tok/s" 0 --> 30
-    line [6.8, 15.9, 26.2]
-```
+</details>
 
-## Parameter sweep (varied-topic, 600-token outputs)
+---
 
-```mermaid
-xychart-beta
-    title "Varied-topic average (tok/s)"
-    x-axis ["default 6/6 experts", "ssd-cache 46 GB", "experts 5/6"]
-    y-axis "tok/s" 0 --> 16
-    bar [11.5, 10.2, 13.6]
-```
+## 状态
 
-- **`--experts 5` (Faster)**: +18% — the only lever that actually paid off. Quality cost is officially "usually not noticeable".
-- **`--ssd-cache 46000`** (RAM store 46 GB vs auto 37.6 GB): **negative** — cold runs degraded to 4.6 tok/s, memory-pressure suspicion. The auto size is the sweet spot.
-- 64K context (`--max-context 65536`): fp4 KV adds ~nothing to VRAM; 28,219-token prefill at 416 tok/s; decode on long context drops to ~6.7 tok/s because the doc evicts hot experts (normal).
+**已完成**
 
-## Deployment pitfalls (and fixes)
+- 中英报告与静态 SVG 快照同步；英文矩阵报告使用独立英文 SVG，双语字段写在数据源中，重跑生成器不退化。
+- 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
+- 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 70 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
+- 2026-12-06 新增按基准估算图：12 张 PNG，每张含四模型量化档的「官方分 × 保真度」估算曲线；全站 52 张图转 PNG 并加仓库地址水印，可直接微信转发。
+- 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
-1. **HF repo updated a file after Strata pinned it** — the 2026-10-25 commit refreshed the GGUF header of `IQ2_XXS-00001` (+11,104 bytes, metadata only, weights identical). Strata 0.2.6's pinned size/SHA rejects the *current official file*. Fix: update the pinned `(size, sha256)` entry in `control/setup.py` to the file's current LFS fingerprint. The file itself is fine — don't re-download.
-2. **Built-in downloader 502 through a local proxy** — Strata's Python downloader fails where curl succeeds. Workaround: download DSpark (8 GB) and the 5.8 MB UD-Q8_K_XL metadata shard from a mirror at the pinned revision, drop them into the `--gguf-dir` folder; Strata verifies SHA and accepts them.
-3. **The DeepSeek engine ships separately** — `strata-dsv41` is its own signed package. Offline: download `strata-dsv41-<ver>-windows-x86_64-cuda-cuda13.tar.gz` from releases and pass `--dsv41-package`.
-4. **Thinking mode is on by default** — for benchmarks/quiet outputs set `"reasoning_effort": "none"`.
+**无法补齐（已在台账记录原因）**
 
-## Final configuration
+1. Qwen3.8-27B Unsloth UD3.1 逐档 KLD/Top-1 — 官方仅发图片；已用 bartowski imatrix 24 档文本表作为可复现替代。
+2. ISTA Flash-Next IQ3_S 的 zero-shot 均分 — 官方明示 `n/a`。
+3. 量化档位的下游任务基准分 — 除 ISTA 与 Unsloth Qwen4 外，发布方普遍只给 BF16 分，跨模型拼接会混用协议。
 
-```
-strata-dsv41.exe --pack <pack> --max-context 65536 --eos 1 \
-                 --dspark auto --dspark-conf 0.65 --experts 5
-```
-
-Daily use: run `run-deepseek-v4.1-flash-ist-das-2.00bpw.bat` → chat at `http://127.0.0.1:8080/`. Loading takes 1–3 min (the machine stutters while the RAM store preloads — normal). Closing the window stops the model. Single-request only (parallel is ignored in this version).
-
-APIs: OpenAI-compatible `/v1/chat/completions`, Anthropic-compatible `/v1/messages`; any key, any model name.
-
-## Repository layout
-
-```
-configs/   server run configs for every experiment (paths sanitized)
-data/      raw /metrics snapshots per experiment (per-request decode, draft stats)
-docs/      assets (SVG)
-```
-
-## Links
-
-- [Strata](https://github.com/Niko1221/Strata) (MIT) · [Model repo](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) · [Strata DeepSeek docs](https://github.com/Niko1221/Strata/blob/main/docs/DEEPSEEK41.md)
-
-Model and engine licenses apply; this repo contains configs, data and text only — no model files.
+> 数据核对时间：2026-12-06。引擎与量化档更新很快，引用数字请以链接原文为准。

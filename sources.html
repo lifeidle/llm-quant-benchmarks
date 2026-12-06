@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Quant Benchmarks · 数据来源台账</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#606c7b;--border:#e2e7ee;--accent:#2563eb;--soft:#eef4ff;--ok:#1b7a4b;--okbg:#e9f7ef;--warn:#8a6100;--warnbg:#fff6df;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#181c23;--text:#e9ecf1;--muted:#98a3b2;--border:#2a303a;--accent:#82aaff;--soft:#1b2535;--ok:#7ee2a8;--okbg:#143026;--warn:#e6c982;--warnbg:#2b2416;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 20px 64px}
+header h1{font-size:30px;margin:0 0 6px;letter-spacing:-.4px}
+header p{color:var(--muted);margin:0;font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);margin:18px 0}
+h2{font-size:18px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px;margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{border-bottom:1px solid var(--border);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:11px;margin-top:3px}
+.proto{max-width:330px;color:var(--muted)}
+.chip{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}
+.gap{border-left:3px solid var(--warn);padding:2px 0 14px 14px;margin:14px 0}
+.gap-h{font-size:14px}.gap-h .chip{margin-left:8px}
+.gap p{margin:6px 0;color:var(--muted);font-size:13px}.gap .alt{color:var(--text)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.note{background:var(--soft);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>数据来源台账</h1><p>每个数字都可回溯到一个发布方的原始页面与明确协议 · 采集 2026-12-06 · <a href="index.html">返回首页</a></p></header>
+<div class="stats">
+<div class="stat"><b>18</b><span>数据组</span></div>
+<div class="stat"><b>425</b><span>可核对数值</span></div>
+<div class="stat"><b>6</b><span>缺口说明</span></div>
+<div class="stat"><b>140</b><span>量化版本</span></div>
+</div>
+<div class="note">一条曲线锁定一个发布方的单一协议；跨曲线只看形状与拐点，不比绝对高度。表格中的数值均写入 <code>assets/</code> 的 JSON，可用 <code>tools/</code> 重建。</div>
+<div class="card">
+<h2>来源明细 · Sources</h2>
+<input id="q" placeholder="搜索模型 / 发布方 / 协议 / 状态…">
+<div class="scroll"><table>
+<thead><tr><th>模型</th><th>发布方</th><th>数据集</th><th>数值</th><th>协议</th><th>出处</th><th>核验</th><th>状态</th></tr></thead>
+<tbody id="tb"><tr data-search="qwen4-35b-a3b unsloth ud v3.1 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) b200 llama-bench; top-1/kld vs bf16 over 11 eval sets; accuracy = 300 q gsm8k/math-500/cruxeval-o/mmlu-pro, thinking on"><td>Qwen4-35B-A3B</td><td>Unsloth UD v3.1</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement, accuracy</div></td><td class="num">21</td><td class="proto">B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on</td><td><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen4-35b-a3b ngquocvinh imatrix (b12973) 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) wikitext-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, bf16 reference"><td>Qwen4-35B-A3B</td><td>ngquocvinh imatrix (b12973)</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">29</td><td class="proto">WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference</td><td><a href="https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://cdn-avatars.qwak.ai/ngquocvinh/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen4-35b-a3b bartowski imatrix (b12969) 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) wiki.test.raw, 100 chunks, bf16 reference, llama.cpp b12969; base ppl 7.5358 +/- 0.12713"><td>Qwen4-35B-A3B</td><td>bartowski imatrix (b12969)</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">24</td><td class="proto">wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713</td><td><a href="https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://cdn-avatars.qwak.ai/bartowski/Qwen4-35B-A3B-GGUF/raw/main/README.md" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen3.8-27b atomicchat ad 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) h100, self bf16 reference, held-out technical corpus; 60x2048 tokens per corpus"><td>Qwen3.8-27B</td><td>AtomicChat AD</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">10</td><td class="proto">H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus</td><td><a href="https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen3.8-27b bartowski + sinq 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) wikitext-2 full test, 64k context, 297,193 aligned targets, bf16 reference, beellama.cpp v0.5.0"><td>Qwen3.8-27B</td><td>Bartowski + SINQ</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">12</td><td class="proto">Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0</td><td><a href="https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="inkling-2-mini atomicchat ad 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) h100, self bf16 reference, 4096-token neutral windows"><td>Inkling-2-Mini</td><td>AtomicChat AD</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">9</td><td class="proto">H100, self BF16 reference, 4096-token neutral windows</td><td><a href="https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="inkling-2-mini quasar-qat 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) a6000, ggml bf16 reference, wikitext-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048"><td>Inkling-2-Mini</td><td>QUASAR-QAT</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">12</td><td class="proto">A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048</td><td><a href="https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://cdn-avatars.qwak.ai/QUASAR-QAT/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="inkling-2-mini unsloth ud v3.1 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) mean kld and same-top-token vs ud-q8_k_xl reference (22.87 gb); unsloth dynamic 3.1"><td>Inkling-2-Mini</td><td>Unsloth UD v3.1</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">9</td><td class="proto">Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://cdn-avatars.qwak.ai/unsloth/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen3.8-flash-next unsloth d3.1 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) bf16 full 355gb reference; mean kld over 10 quants; top-1 recovery rate (n-gram table fixed >=4bit)"><td>Qwen3.8-Flash-Next</td><td>Unsloth D3.1</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">10</td><td class="proto">BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)</td><td><a href="https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen3.8-flash-next ista gsq-rco 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) bf16 354gb reference, dev-set kld + aime25/gpqa-d/livecodebench v6, task mean 93.12"><td>Qwen3.8-Flash-Next</td><td>ISTA GSQ-RCO</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">4</td><td class="proto">BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12</td><td><a href="https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="qwen3.8-27b ista-daslab 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 发布方自评：3 项推理基准 aime25 / gpqa-diamond / livecodebench v6，加 wikitext2/c4/fineweb-edu ppl 与 5 项 zero-shot 均分。基线为同卡 bf16（53.8gb）。ud 三档为 ista 同协议复测对照。"><td>Qwen3.8-27B</td><td>ISTA-DASLab</td><td>同测试绝对分数矩阵<div class="sub">AIME25, GPQA-Diamond, LiveCodeBench v6, Zero-shot 5-test mean, WikiText-2 PPL, C4 PPL, FineWeb-Edu PPL</div></td><td class="num">56</td><td class="proto">发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。</td><td><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://unsloth.ai/docs/models/qwen3.8.md" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="qwen3.8-flash-next ista-daslab 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 同 27b 面板：aime25 / gpqa-diamond / livecodebench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 bf16（354gb，含 n-gram 分片）。xhigh 推理强度。"><td>Qwen3.8-Flash-Next</td><td>ISTA-DASLab</td><td>同测试绝对分数矩阵<div class="sub">AIME25, GPQA-Diamond, LiveCodeBench v6, Three-task mean, Zero-shot 5-test mean</div></td><td class="num">24</td><td class="proto">同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。</td><td><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="qwen4-35b-a3b unsloth 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 三类测试同协议（a100/b200, thinking on）：① 4-bench 准确率 = gsm8k+math-500+cruxeval-o+mmlu-pro 汇总 300题×4采样，bf16=95.3；② bfcl v3 ast 工具调用 200题×2；③ 视觉 chartqa/docvqa/textvqa 各100题。后两项参考为 ud-q8_k_xl。"><td>Qwen4-35B-A3B</td><td>Unsloth</td><td>同测试绝对分数矩阵<div class="sub">4-Bench accuracy, BFCL v3 tool use, Vision 3-test total, Top-1 agreement</div></td><td class="num">66</td><td class="proto">三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。</td><td><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="四大模型原权重 qwen 官方 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 四个模型的 bf16 原权重，同一套 agentic / 通用基准（qwen 官方发布，unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。"><td>四大模型原权重</td><td>Qwen 官方</td><td>同测试绝对分数矩阵<div class="sub">Terminal Bench 4.1, DeepSWE v1.1, FrontierCode 2.0, NL2Repo, APEX Agents 1.1, Work360, AA-Briefcase (Elo), AutomationBench-AA, HealthBench Pro, GPQA, Chartography, VideoIndex</div></td><td class="num">48</td><td class="proto">四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。</td><td><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="inkling-2-mini quasar-qat 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 6 项通用基准：gsm8k / mmlu-pro / ifeval / humaneval+ / mbpp+ / gpqa-diamond。参考为 q8_0（27.82gb），非 bf16。"><td>Inkling-2-Mini</td><td>QUASAR-QAT</td><td>同测试绝对分数矩阵<div class="sub">GSM8K, MMLU-Pro, IFEval, HumanEval+, MBPP+, GPQA-Diamond</div></td><td class="num">48</td><td class="proto">6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。</td><td><a href="https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="inkling-2-mini shinmegamiboson 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 同一 harness：gsm8k test[:200] 与 humaneval 164 题，贪心，reasoning off。对比 lamq 自研 5.4/8.9gb 与 unsloth ud 三档，基线为 bf16 教师 18.89gb。"><td>Inkling-2-Mini</td><td>ShinMegamiBoson</td><td>同测试绝对分数矩阵<div class="sub">GSM8K (200), HumanEval (164)</div></td><td class="num">12</td><td class="proto">同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。</td><td><a href="https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="qwen3.8-27b karlexai 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 同一 harness：aime 2025+2026 合并集 / ifeval / math-500，thinking on。klx 五档 + bf16（约54gb）。同表附与 unsloth/ista 同尺寸文件的配对差值（±1 se）。"><td>Qwen3.8-27B</td><td>KarLexAI</td><td>同测试绝对分数矩阵<div class="sub">AIME 25+26, IFEval, MATH-500</div></td><td class="num">18</td><td class="proto">同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。</td><td><a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
+<tr data-search="qwen3.8-27b @superalesha 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 300 冻结任务通过率（maximum thinking, 配对 bf16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。"><td>Qwen3.8-27B</td><td>@superalesha</td><td>同测试绝对分数矩阵<div class="sub">300-task pass rate, Agentic /720</div></td><td class="num">13</td><td class="proto">300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。</td><td><a href="https://vramcalculator.com/qwen-3-8-27b-quantization" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr></tbody>
+</table></div>
+</div>
+<div class="card"><h2>未能补齐的缺口 · Gaps</h2><div class="gap"><div class="gap-h"><b>Qwen3.8-27B</b> · Unsloth UD3.1 逐档 KLD / Top-1 完整表<span class="chip warn">未补齐（官方仅图片）</span></div><p>官方页面只把曲线作为图片发布，没有可引用的逐档文本数字；仅有零散锚点（UD-IQ1_S 6.2GB 约 72% top-1、UD-Q2_K_XL 9.83GB 比次优高约 8%）。本项目不从事图片反读数字，避免引入不可复现的误差。</p><p class="alt">同模型已有 bartowski imatrix（wiki.test.raw / 100 chunks）24 档文本表作为可复现替代，见台账条目 q27-bartowski。</p><a href="https://unsloth.ai/docs/models/qwen3.8" target="_blank" rel="noopener">官方出处</a></div>
+<div class="gap"><div class="gap-h"><b>Qwen3.8-Flash-Next</b> · GSQ-RCO IQ3_S 的 zero-shot 5 项均分<span class="chip warn">未发布（官方 n/a）</span></div><p>ISTA 官方结果表对 IQ3_S 明确写为 n/a，未发布该数值，不是遗漏。</p><p class="alt"></p><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" target="_blank" rel="noopener">官方出处</a></div>
+<div class="gap"><div class="gap-h"><b>Qwen4-35B-A3B</b> · Unsloth 部分档位的 BFCL / 视觉分数<span class="chip warn">未测（官方表未覆盖）</span></div><p>Unsloth 官方 BFCL 表只覆盖 14 个档位，视觉表只覆盖 8 个档位；BF16 未给工具调用与视觉分。空缺是官方未测，不是抓取失败。</p><p class="alt"></p><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">官方出处</a></div>
+<div class="gap"><div class="gap-h"><b>Qwen3.8-27B</b> · 300 任务 + Agentic 阶梯面板的若干空格<span class="chip warn">未测（作者未发布）</span></div><p>作者自测面板中三档未跑 300 任务集合，BF16 与部分档位未跑 agentic 阶梯；原仓库未发布这些数字。</p><p class="alt"></p><a href="https://vramcalculator.com/qwen-3-8-27b-quantization" target="_blank" rel="noopener">官方出处</a></div>
+<div class="gap"><div class="gap-h"><b>Qwen3.8-Flash-Next</b> · 社区 AWQ / GPTQ 的 KLD / Top-1 / 基准分<span class="chip warn">未发布（公开渠道为零）</span></div><p>yobo2u、wtdcode、leoncca 三个 selective-AWQ 仓库给出详尽量化配方，但未发布任何保真度或任务分数；FitMyLLM 的百分比是估算，不是实测，因此不入库。</p><p class="alt"></p><a href="https://huggingface.co/yobo2u/Qwen3.8-Flash-Next-AWQ" target="_blank" rel="noopener">官方出处</a></div>
+<div class="gap"><div class="gap-h"><b>全部四模型</b> · 量化档位的下游任务基准分（Q4 档 GPQA / Terminal-Bench / DeepSWE 等）<span class="chip warn">结构性缺口</span></div><p>除 ISTA GSQ-RCO 与 Unsloth Qwen4 4-Bench / BFCL / 视觉外，发布方普遍只发 BF16 原模型分数。跨模型补齐会混用不同 harness，违反本仓库「一条曲线一个协议」原则。</p><p class="alt"></p><a href="https://unsloth.ai/docs/models/qwen3.8" target="_blank" rel="noopener">官方出处</a></div></div>
+<footer>数据核对 2026-12-06 · 引用数字请以「原始出处」链接为准 · 文本版 <a href="SOURCES.md">SOURCES.md</a> / <a href="SOURCES.en.md">English</a></footer>
+</div>
+<script>
+const LEDGER = {
+  "meta": {
+    "collected": "2026-12-06",
+    "title": "LLM Quant Benchmarks · 数据来源台账",
+    "titleEn": "LLM Quant Benchmarks · Source ledger",
+    "principle": "每个数字都可回溯到一个发布方的原始页面与明确协议。跨曲线只比形状与拐点，不比绝对高度。",
+    "principleEn": "Every number traces back to one publisher page and one explicit protocol. Compare curve shape and knees, not absolute heights.",
+    "entry_count": 18,
+    "gap_count": 6,
+    "numeric_count": 425
+  },
+  "entries": [
+    {
+      "id": "qwen4-ud31",
+      "model": "Qwen4-35B-A3B",
+      "publisher": "Unsloth UD v3.1",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement, accuracy",
+      "count": 21,
+      "coverage": "21 quant tiers",
+      "protocol": "B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on",
+      "protocolEn": "B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "resident weights (engram 11.5GB on SSD, not counted)",
+      "noteEn": "resident weights (engram 11.5GB on SSD, not counted)"
+    },
+    {
+      "id": "qwen4-ngquocvinh",
+      "model": "Qwen4-35B-A3B",
+      "publisher": "ngquocvinh imatrix (b12973)",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 29,
+      "coverage": "29 quant tiers",
+      "protocol": "WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference",
+      "protocolEn": "WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference",
+      "source": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF",
+      "verified_via": "https://cdn-avatars.qwak.ai/ngquocvinh/Qwen4-35B-A3B-GGUF",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size, decimal GB (bytes / 1e9)",
+      "noteEn": "GGUF file size, decimal GB (bytes / 1e9)"
+    },
+    {
+      "id": "qwen4-bartowski",
+      "model": "Qwen4-35B-A3B",
+      "publisher": "bartowski imatrix (b12969)",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 24,
+      "coverage": "24 quant tiers",
+      "protocol": "wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713",
+      "protocolEn": "wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713",
+      "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "verified_via": "https://cdn-avatars.qwak.ai/bartowski/Qwen4-35B-A3B-GGUF/raw/main/README.md",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size (decimal GB)",
+      "noteEn": "GGUF file size (decimal GB)"
+    },
+    {
+      "id": "q27-ad",
+      "model": "Qwen3.8-27B",
+      "publisher": "AtomicChat AD",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 10,
+      "coverage": "10 quant tiers",
+      "protocol": "H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus",
+      "protocolEn": "H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus",
+      "source": "https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size",
+      "noteEn": "GGUF file size"
+    },
+    {
+      "id": "q27-sinq",
+      "model": "Qwen3.8-27B",
+      "publisher": "Bartowski + SINQ",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 12,
+      "coverage": "12 quant tiers",
+      "protocol": "Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0",
+      "protocolEn": "Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0",
+      "source": "https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size",
+      "noteEn": "GGUF file size"
+    },
+    {
+      "id": "ink-ad",
+      "model": "Inkling-2-Mini",
+      "publisher": "AtomicChat AD",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 9,
+      "coverage": "9 quant tiers",
+      "protocol": "H100, self BF16 reference, 4096-token neutral windows",
+      "protocolEn": "H100, self BF16 reference, 4096-token neutral windows",
+      "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size",
+      "noteEn": "GGUF file size"
+    },
+    {
+      "id": "ink-quasar",
+      "model": "Inkling-2-Mini",
+      "publisher": "QUASAR-QAT",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 12,
+      "coverage": "12 quant tiers",
+      "protocol": "A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048",
+      "protocolEn": "A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048",
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "verified_via": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "GGUF file size",
+      "noteEn": "GGUF file size"
+    },
+    {
+      "id": "ink-unsloth-ud31",
+      "model": "Inkling-2-Mini",
+      "publisher": "Unsloth UD v3.1",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 9,
+      "coverage": "9 quant tiers",
+      "protocol": "Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1",
+      "protocolEn": "Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1",
+      "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "verified_via": "https://cdn-avatars.qwak.ai/unsloth/Inkling-2-Mini-GGUF",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "UD-Q8_K_XL (22.87 GB)",
+      "noteEn": "UD-Q8_K_XL (22.87 GB)"
+    },
+    {
+      "id": "fn-ud31",
+      "model": "Qwen3.8-Flash-Next",
+      "publisher": "Unsloth D3.1",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 10,
+      "coverage": "10 quant tiers",
+      "protocol": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+      "protocolEn": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+      "source": "https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "total size incl. n-gram shard",
+      "noteEn": "total size incl. n-gram shard"
+    },
+    {
+      "id": "fn-gsq",
+      "model": "Qwen3.8-Flash-Next",
+      "publisher": "ISTA GSQ-RCO",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 4,
+      "coverage": "4 quant tiers",
+      "protocol": "BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12",
+      "protocolEn": "BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12",
+      "source": "https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "total download incl. n-gram shard",
+      "noteEn": "total download incl. n-gram shard"
+    },
+    {
+      "id": "panel-q27-gsq",
+      "model": "Qwen3.8-27B",
+      "modelEn": "Qwen3.8-27B",
+      "publisher": "ISTA-DASLab",
+      "publisherEn": "ISTA-DASLab",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "AIME25, GPQA-Diamond, LiveCodeBench v6, Zero-shot 5-test mean, WikiText-2 PPL, C4 PPL, FineWeb-Edu PPL",
+      "count": 56,
+      "coverage": "8 variants x 7 tests",
+      "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+      "protocolEn": "Publisher self-evaluation: three reasoning benchmarks AIME25 / GPQA-Diamond / LiveCodeBench v6, plus Wikitext2/C4/FineWeb-Edu PPL and a 5-task zero-shot mean. Baseline is same-card BF16 (53.8GB). The three UD rows are ISTA's same-protocol re-measurement for comparison.",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "verified_via": "https://unsloth.ai/docs/models/qwen3.8.md",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+      "noteEn": "UD rows follow the ISTA protocol; Unsloth disputes the AIME25/LCB conclusions (see caveats)."
+    },
+    {
+      "id": "panel-flash-gsq",
+      "model": "Qwen3.8-Flash-Next",
+      "modelEn": "Qwen3.8-Flash-Next",
+      "publisher": "ISTA-DASLab",
+      "publisherEn": "ISTA-DASLab",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "AIME25, GPQA-Diamond, LiveCodeBench v6, Three-task mean, Zero-shot 5-test mean",
+      "count": 24,
+      "coverage": "5 variants x 5 tests",
+      "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+      "protocolEn": "Same as the 27B panel: AIME25 / GPQA-Diamond / LiveCodeBench v6 + 3-task mean + 5-task zero-shot mean. Baseline BF16 (354GB, including the n-gram shard). xhigh reasoning effort.",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+      "noteEn": "IQ3_S has no zero-shot result; ZS/task means slightly above 100% are within one standard error and should be read as parity."
+    },
+    {
+      "id": "panel-qwen4-ud",
+      "model": "Qwen4-35B-A3B",
+      "modelEn": "Qwen4-35B-A3B",
+      "publisher": "Unsloth",
+      "publisherEn": "Unsloth",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "4-Bench accuracy, BFCL v3 tool use, Vision 3-test total, Top-1 agreement",
+      "count": 66,
+      "coverage": "22 variants x 4 tests",
+      "protocol": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+      "protocolEn": "Three test families under one protocol (A100/B200, thinking on): (1) 4-Bench accuracy = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro aggregated over 300 questions x 4 samples, BF16=95.3; (2) BFCL v3 AST tool use, 200 questions x 2; (3) vision ChartQA/DocVQA/TextVQA, 100 questions each. The latter two use UD-Q8_K_XL as reference.",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+      "noteEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16."
+    },
+    {
+      "id": "panel-qwen4-official",
+      "model": "四大模型原权重",
+      "modelEn": "Four models, original weights",
+      "publisher": "Qwen 官方",
+      "publisherEn": "Qwen official",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "Terminal Bench 4.1, DeepSWE v1.1, FrontierCode 2.0, NL2Repo, APEX Agents 1.1, Work360, AA-Briefcase (Elo), AutomationBench-AA, HealthBench Pro, GPQA, Chartography, VideoIndex",
+      "count": 48,
+      "coverage": "4 variants x 12 tests",
+      "protocol": "四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。",
+      "protocolEn": "BF16 original weights of four models with one shared agentic/general benchmark suite (published by Qwen, compiled by Unsloth). This is an 'original model reference' panel answering 'which model leads on which test'.",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。",
+      "noteEn": "These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart)."
+    },
+    {
+      "id": "panel-ink-quasar",
+      "model": "Inkling-2-Mini",
+      "modelEn": "Inkling-2-Mini",
+      "publisher": "QUASAR-QAT",
+      "publisherEn": "QUASAR-QAT",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "GSM8K, MMLU-Pro, IFEval, HumanEval+, MBPP+, GPQA-Diamond",
+      "count": 48,
+      "coverage": "8 variants x 6 tests",
+      "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+      "protocolEn": "Six general benchmarks: GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond. Reference is Q8_0 (27.82GB), not BF16.",
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+      "noteEn": "Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5)."
+    },
+    {
+      "id": "panel-ink-lamq",
+      "model": "Inkling-2-Mini",
+      "modelEn": "Inkling-2-Mini",
+      "publisher": "ShinMegamiBoson",
+      "publisherEn": "ShinMegamiBoson",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "GSM8K (200), HumanEval (164)",
+      "count": 12,
+      "coverage": "6 variants x 2 tests",
+      "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
+      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+      "noteEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two."
+    },
+    {
+      "id": "panel-q27-klx",
+      "model": "Qwen3.8-27B",
+      "modelEn": "Qwen3.8-27B",
+      "publisher": "KarLexAI",
+      "publisherEn": "KarLexAI",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "AIME 25+26, IFEval, MATH-500",
+      "count": 18,
+      "coverage": "6 variants x 3 tests",
+      "protocol": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+      "protocolEn": "Same harness: combined AIME 2025+2026 / IFEval / MATH-500, thinking on. Five KLX tiers + BF16 (~54GB). Paired differences against same-size Unsloth/ISTA files are included (+/-1 SE).",
+      "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+      "noteEn": "AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov."
+    },
+    {
+      "id": "panel-q27-superalesha",
+      "model": "Qwen3.8-27B",
+      "modelEn": "Qwen3.8-27B",
+      "publisher": "@superalesha",
+      "publisherEn": "@superalesha",
+      "dataset": "同测试绝对分数矩阵",
+      "datasetEn": "Same-benchmark score matrix",
+      "metrics": "300-task pass rate, Agentic /720",
+      "count": 13,
+      "coverage": "11 variants x 2 tests",
+      "protocol": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
+      "protocolEn": "300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).",
+      "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（发布方文本表）",
+      "statusEn": "Verified (publisher text table)",
+      "note": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
+      "noteEn": "No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-unsloth-q27",
+      "model": "Qwen3.8-27B",
+      "item": "Unsloth UD3.1 逐档 KLD / Top-1 完整表",
+      "itemEn": "Unsloth UD3.1 per-tier KLD / Top-1 table",
+      "reason": "官方页面只把曲线作为图片发布，没有可引用的逐档文本数字；仅有零散锚点（UD-IQ1_S 6.2GB 约 72% top-1、UD-Q2_K_XL 9.83GB 比次优高约 8%）。本项目不从事图片反读数字，避免引入不可复现的误差。",
+      "reasonEn": "The official page publishes these curves as images only. Only scattered text anchors exist (UD-IQ1_S 6.2GB ~72% top-1; UD-Q2_K_XL 9.83GB about 8 points above the next best). We do not digitize images into numbers.",
+      "source": "https://unsloth.ai/docs/models/qwen3.8",
+      "status": "未补齐（官方仅图片）",
+      "statusEn": "Not filled (official images only)",
+      "alternative": "同模型已有 bartowski imatrix（wiki.test.raw / 100 chunks）24 档文本表作为可复现替代，见台账条目 q27-bartowski。",
+      "alternativeEn": "A reproducible text-table alternative exists: bartowski imatrix (wiki.test.raw / 100 chunks), 24 tiers; see ledger entry q27-bartowski."
+    },
+    {
+      "id": "gap-ista-iq3s-zs",
+      "model": "Qwen3.8-Flash-Next",
+      "item": "GSQ-RCO IQ3_S 的 zero-shot 5 项均分",
+      "itemEn": "GSQ-RCO IQ3_S zero-shot 5-task mean",
+      "reason": "ISTA 官方结果表对 IQ3_S 明确写为 n/a，未发布该数值，不是遗漏。",
+      "reasonEn": "ISTA's official results table explicitly marks IQ3_S as n/a; the value was never published.",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "status": "未发布（官方 n/a）",
+      "statusEn": "Not published (official n/a)",
+      "alternative": "",
+      "alternativeEn": ""
+    },
+    {
+      "id": "gap-qwen4-bfcl-vis",
+      "model": "Qwen4-35B-A3B",
+      "item": "Unsloth 部分档位的 BFCL / 视觉分数",
+      "itemEn": "Missing BFCL / vision cells for some Unsloth tiers",
+      "reason": "Unsloth 官方 BFCL 表只覆盖 14 个档位，视觉表只覆盖 8 个档位；BF16 未给工具调用与视觉分。空缺是官方未测，不是抓取失败。",
+      "reasonEn": "Unsloth publishes BFCL for 14 tiers and vision for 8 tiers only; BF16 has neither. Blanks mean not measured upstream.",
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "status": "未测（官方表未覆盖）",
+      "statusEn": "Not measured (outside official table)",
+      "alternative": "",
+      "alternativeEn": ""
+    },
+    {
+      "id": "gap-superalesha",
+      "model": "Qwen3.8-27B",
+      "item": "300 任务 + Agentic 阶梯面板的若干空格",
+      "itemEn": "Blank cells in the 300-task + agentic ladder panel",
+      "reason": "作者自测面板中三档未跑 300 任务集合，BF16 与部分档位未跑 agentic 阶梯；原仓库未发布这些数字。",
+      "reasonEn": "The author did not run several tiers on the 300-task set, and BF16 plus some tiers were not run on the agentic ladder.",
+      "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+      "status": "未测（作者未发布）",
+      "statusEn": "Not measured (author did not publish)",
+      "alternative": "",
+      "alternativeEn": ""
+    },
+    {
+      "id": "gap-flash-awq",
+      "model": "Qwen3.8-Flash-Next",
+      "item": "社区 AWQ / GPTQ 的 KLD / Top-1 / 基准分",
+      "itemEn": "KLD / Top-1 / benchmark scores for community AWQ / GPTQ builds",
+      "reason": "yobo2u、wtdcode、leoncca 三个 selective-AWQ 仓库给出详尽量化配方，但未发布任何保真度或任务分数；FitMyLLM 的百分比是估算，不是实测，因此不入库。",
+      "reasonEn": "The three selective-AWQ repos document detailed recipes but publish no fidelity or task scores. FitMyLLM percentages are estimates, not measurements, so they are excluded.",
+      "source": "https://huggingface.co/yobo2u/Qwen3.8-Flash-Next-AWQ",
+      "status": "未发布（公开渠道为零）",
+      "statusEn": "Not published (no public measurements)",
+      "alternative": "",
+      "alternativeEn": ""
+    },
+    {
+      "id": "gap-quant-benchmarks",
+      "model": "全部四模型",
+      "modelEn": "All four models",
+      "item": "量化档位的下游任务基准分（Q4 档 GPQA / Terminal-Bench / DeepSWE 等）",
+      "itemEn": "Downstream benchmark scores at quantized tiers",
+      "reason": "除 ISTA GSQ-RCO 与 Unsloth Qwen4 4-Bench / BFCL / 视觉外，发布方普遍只发 BF16 原模型分数。跨模型补齐会混用不同 harness，违反本仓库「一条曲线一个协议」原则。",
+      "reasonEn": "Except ISTA GSQ-RCO and Unsloth Qwen4 4-Bench/BFCL/vision, publishers report BF16 scores only. Filling across models would mix harnesses and break the one-curve-one-protocol rule.",
+      "source": "https://unsloth.ai/docs/models/qwen3.8",
+      "status": "结构性缺口",
+      "statusEn": "Structural gap",
+      "alternative": "",
+      "alternativeEn": ""
+    }
+  ],
+  "added": [
+    {
+      "id": "add-quasar",
+      "zh": "QUASAR Inkling-2-Mini 六项基准表由 4 档补齐为 8 档（Q4_K_M / Q4_K_XL / Q5_K_M / Q6_K），保真度表由 4 档补到 12 档；均来自原模型卡。",
+      "en": "QUASAR Inkling-2-Mini: six-benchmark table expanded from 4 to 8 tiers and fidelity table from 4 to 12 tiers, all from the original model card."
+    },
+    {
+      "id": "add-b27",
+      "zh": "Qwen3.8-27B 新增 bartowski imatrix 24 档 KLD / Top-1 文本表，作为 Unsloth 图片数据的可复现替代。",
+      "en": "Added bartowski imatrix 24-tier KLD / Top-1 text table for Qwen3.8-27B as a reproducible alternative to Unsloth image-only data."
+    },
+    {
+      "id": "add-uink",
+      "zh": "Inkling-2-Mini 新增 Unsloth UD v3.1 九档 KLD / Top-1（参考 UD-Q8_K_XL）。",
+      "en": "Added Unsloth UD v3.1 nine-tier KLD / Top-1 for Inkling-2-Mini (reference UD-Q8_K_XL)."
+    },
+    {
+      "id": "add-q4",
+      "zh": "Qwen4-35B-A3B 新增 ngquocvinh 29 档与 bartowski 24 档保真度表；同档位跨发布方数值不可横比。",
+      "en": "Added ngquocvinh 29-tier and bartowski 24-tier fidelity tables for Qwen4-35B-A3B; values for the same tier are not comparable across publishers."
+    }
+  ]
+};
+const q=document.getElementById('q'), tb=document.getElementById('tb');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  [...tb.rows].forEach(r=>{r.style.display=(!v||r.dataset.search.includes(v))?'':'none';});
+});
+function count(){return LEDGER.entries.length;}
+</script>
+</body>
+</html>

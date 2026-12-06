@@ -1,0 +1,114 @@
+# 工具台账 · Tools Ledger
+
+> 10 个 Python 生成器 + 2 个页面模板。全部在仓库根目录运行，无第三方 Python 依赖（标准库即可）。
+> 版本：2026-12-06
+
+---
+
+## 一、依赖关系
+
+```
+assets/bench_matrix/data.json
+   ├─→ gen_bench_matrix.py ──→ 8 面板 SVG（中英 × 明暗）+ BENCHMARK_MATRIX.md/.en.md
+   ├─→ gen_single_metric.py ──→ assets/single_metric/data.json
+   │      └─→ gen_model_family_data.py ──→ assets/model_family/data.json
+   └─→ gen_decision.py ──→ assets/decision/data.json → decision.html
+
+assets/quality/data.json
+   ├─→ gen_quality_charts.py ──→ quality SVG × 8 + quality-explorer.html
+   └─→ gen_quality_doc.py ──→ QUALITY_COMPARISON.md/.en.md
+
+手工核实数据 ──→ gen_unsloth_compare.py ──→ assets/unsloth_compare/data.json
+assets/quant_orgs/data.json ──→ quant-orgs.html（无生成器，数据直接内嵌）
+
+assets/decision/data.json ──→ decision_template.html ──→ decision.html
+assets/test_explorer/data.json ──→ test-explorer-template.html ──→ test-explorer.html
+
+全部 JSON ──→ gen_provenance.py ──→ assets/provenance/data.json + SOURCES.md/.en.md + sources.html
+6 组 JSON ──→ sync_embedded_data.py ──→ 同步进 6 个旧 HTML 的 const DATA 块
+```
+
+> `decision.html` / `test-explorer.html` 用 `const D`，由各自生成器内嵌，不被 `sync_embedded_data.py` 覆盖。
+
+---
+
+## 二、逐项说明
+
+| # | 生成器 | 输入 | 输出 | 作用 |
+|---|---|---|---|---|
+| 1 | `gen_quality_charts.py` | `assets/quality/data.json` | 4 组质量 SVG（明暗各 4）+ `quality-explorer.html` | 跨模型 Top-1 / KLD / 保持率 / 准确率曲线；超轴档位断线跳过 |
+| 2 | `gen_quality_doc.py` | `assets/quality/data.json` | `QUALITY_COMPARISON.md` / `.en.md` | 双语质量明细表，按语言取 `caveats` / `caveatsEn` 等字段 |
+| 3 | `gen_bench_matrix.py` | `assets/bench_matrix/data.json` | 16 张基准 SVG + `BENCHMARK_MATRIX.md` / `.en.md` | 8 面板绝对分矩阵 + 相对基线表 + 连线图；PPL 方向单独处理 |
+| 4 | `gen_single_metric.py` | `assets/bench_matrix/data.json` | `assets/single_metric/data.json` | 重排为「单测试 → 体积 × 得分多模型曲线」 |
+| 5 | `gen_unsloth_compare.py` | 脚本内核实数据 | `assets/unsloth_compare/data.json` | Unsloth 同源四模型量化质量对比 |
+| 6 | `gen_model_family_data.py` | `assets/single_metric/data.json` | `assets/model_family/data.json` | 四主模型 + 第三方派生模型逐测试图数据 |
+| 7 | `gen_decision.py` | bench + quality data | `assets/decision/data.json` + `decision.html` | 两级估算对决器，4 模型 / 55 档 / 8 面板 / 40 同源点 |
+| 8 | `gen_test_explorer.py` | bench + quality data | `assets/test_explorer/data.json` + `test-explorer.html` | 32 测试逐个成页，官方分与量化保持率分图展示 |
+| 9 | `sync_embedded_data.py` | 6 组 JSON | 6 个 HTML 的 `const DATA` 块 | 保证离线页面与数据源不脱节；同时做页脚文案修复 |
+| 10 | `gen_provenance.py` | 全部数据 JSON | `assets/provenance/data.json` + `SOURCES.md` / `.en.md` + `sources.html` | 数据来源与缺口台账 |
+| 11 | `gen_benchmark_est.py` | bench + decision data | `assets/benchmark_est/` 12 张 SVG | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
+| 12 | `gen_png.py` | 全部 SVG | 同名 PNG（带仓库地址水印） | Chrome 无头渲染 SVG→PNG，Pillow 加底部水印；需 Chrome/Edge + Pillow |
+
+### 页面模板
+
+| 模板 | 配套生成器 | 说明 |
+|---|---|---|
+| `tools/decision_template.html` | `gen_decision.py` | 对决器 HTML 骨架，`const D = __DATA__` 占位 |
+| `test-explorer-template.html` | `gen_test_explorer.py` | 测试探索器 HTML 骨架，含 `__DATA__` / `__DATE__` 占位 |
+
+---
+
+## 三、重跑命令
+
+```bash
+# 仓库根目录
+python tools/gen_quality_charts.py
+python tools/gen_quality_doc.py
+python tools/gen_bench_matrix.py
+python tools/gen_single_metric.py
+python tools/gen_unsloth_compare.py
+python tools/gen_model_family_data.py
+python tools/gen_decision.py
+python tools/gen_test_explorer.py
+python tools/sync_embedded_data.py
+python tools/gen_provenance.py
+python tools/gen_benchmark_est.py
+python tools/gen_png.py      # 需 Chrome/Edge + Pillow
+```
+
+顺序建议：先 1–6（数据与图表），再 7–8（派生页面），最后 9–10（同步与台账）。
+实际上各脚本都直接读 `assets/` 的 JSON，任意顺序均可；但改了源数据后需重跑全部。
+
+---
+
+## 四、数据源清单
+
+| 数据组 | 文件 | 内容 |
+|---|---|---|
+| 基准矩阵 | `assets/bench_matrix/data.json` | 8 面板、66 量化版本的绝对分 |
+| 质量曲线 | `assets/quality/data.json` | 4 模型 × 多发布方保真度曲线 |
+| 单测试 | `assets/single_metric/data.json` | 20 测试项容量 × 得分 |
+| 模型家族 | `assets/model_family/data.json` | 24 测试 × 四模型 + 派生 |
+| Unsloth 对比 | `assets/unsloth_compare/data.json` | 同源四模型逐档 |
+| 组织协议 | `assets/quant_orgs/data.json` | 16 家 × 19 项评测协议共同性 |
+| 决策 | `assets/decision/data.json` | 55 档两级估算数据 |
+| 测试探索 | `assets/test_explorer/data.json` | 32 测试聚合数据 |
+| 台账 | `assets/provenance/data.json` | 18 组数据、425 数值、6 缺口 |
+
+---
+
+## 五、校验清单
+
+重跑后建议检查：
+
+1. **英文文档无中文残留**：`QUALITY_COMPARISON.en.md` / `BENCHMARK_MATRIX.en.md` / `SOURCES.en.md`
+2. **中英表格数值逐行一致**：抽取 `|` 开头行，比较数字序列
+3. **内嵌数据同步**：6 个旧 HTML 的 `const DATA` 与对应 JSON 深度相等
+4. **本地链接存在**：README / index / sources 中相对路径均可解析
+5. **JS 无语法错误**：两个新页面的 `<script>` 可解析
+
+---
+
+## 六、许可
+
+本目录下全部代码遵循 [MIT](LICENSE)；生成的数据遵循 [CC BY 4.0](LICENSE-DATA.md)。

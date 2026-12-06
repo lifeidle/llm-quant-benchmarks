@@ -1,0 +1,1159 @@
+{
+  "meta": {
+    "collected": "2026-12-06",
+    "note": "每条曲线来自单一发布方的单一评测协议；跨曲线的绝对数值不可直接比较，只看形状与拐点。体积单位 GB（十进制）除非另注。",
+    "axis_note": "横轴为对数刻度，24GB 竖线标注主流消费显卡显存上限。"
+  },
+  "metrics": {
+    "top1": {
+      "label": "Top-1 agreement vs reference",
+      "unit": "%",
+      "better": "high",
+      "min": 75,
+      "max": 100
+    },
+    "kld": {
+      "label": "Mean KL divergence (lower is better)",
+      "unit": "",
+      "better": "low",
+      "min": 0,
+      "max": 0.5
+    },
+    "retention": {
+      "label": "Benchmark score retained vs BF16",
+      "unit": "%",
+      "better": "high",
+      "min": 60,
+      "max": 105
+    }
+  },
+  "models": [
+    {
+      "id": "qwen4",
+      "name": "Qwen4-35B-A3B",
+      "color": "#e8590c",
+      "families": [
+        {
+          "id": "qwen4-ud31",
+          "name": "Unsloth UD v3.1",
+          "protocol": "B200 llama-bench; Top-1/KLD vs BF16 over 11 eval sets; accuracy = 300 Q GSM8K/MATH-500/CRUXEval-O/MMLU-Pro, thinking on",
+          "source": "https://unsloth.ai/docs/models/qwen4",
+          "size_basis": "resident weights (engram 11.5GB on SSD, not counted)",
+          "bf16_accuracy": 95.3,
+          "bf16_size": 70.1,
+          "points": [
+            {
+              "q": "IQ1_S",
+              "gb": 9.8,
+              "top1": 80.1,
+              "kld": 0.3008,
+              "acc": 89.6
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 10.8,
+              "top1": 81.99,
+              "kld": 0.2458,
+              "acc": 93.4
+            },
+            {
+              "q": "IQ2_XXS",
+              "gb": 11.9,
+              "top1": 84.0,
+              "kld": 0.1935,
+              "acc": 93.6
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 13.0,
+              "top1": 85.42,
+              "kld": 0.1616,
+              "acc": 93.8
+            },
+            {
+              "q": "IQ2_S",
+              "gb": 14.0,
+              "top1": 86.8,
+              "kld": 0.1312,
+              "acc": 94.7
+            },
+            {
+              "q": "IQ2_M",
+              "gb": 15.1,
+              "top1": 88.0,
+              "kld": 0.1084,
+              "acc": 94.3
+            },
+            {
+              "q": "Q2_K_XL",
+              "gb": 16.2,
+              "top1": 88.98,
+              "kld": 0.0928,
+              "acc": 94.8
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 17.2,
+              "top1": 89.96,
+              "kld": 0.076,
+              "acc": 94.8
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 18.3,
+              "top1": 90.66,
+              "kld": 0.0664,
+              "acc": 94.7
+            },
+            {
+              "q": "Q3_K_XL",
+              "gb": 19.4,
+              "top1": 91.39,
+              "kld": 0.0569,
+              "acc": 94.0
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 20.5,
+              "top1": 91.83,
+              "kld": 0.0532,
+              "acc": 95.2
+            },
+            {
+              "q": "IQ4_NL",
+              "gb": 21.6,
+              "top1": 92.34,
+              "kld": 0.0474,
+              "acc": 95.0
+            },
+            {
+              "q": "Q4_K_S",
+              "gb": 22.7,
+              "top1": 92.72,
+              "kld": 0.0429,
+              "acc": 94.5
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 23.7,
+              "top1": 93.2,
+              "kld": 0.0387,
+              "acc": 94.4
+            },
+            {
+              "q": "Q4_K_XL",
+              "gb": 24.7,
+              "top1": 93.2,
+              "kld": 0.0375,
+              "acc": 95.0
+            },
+            {
+              "q": "Q5_K_S",
+              "gb": 25.9,
+              "top1": 93.78,
+              "kld": 0.0319,
+              "acc": 95.3
+            },
+            {
+              "q": "Q5_K_M",
+              "gb": 27.0,
+              "top1": 94.0,
+              "kld": 0.0292,
+              "acc": 95.2
+            },
+            {
+              "q": "Q5_K_XL",
+              "gb": 27.8,
+              "top1": 94.2,
+              "kld": 0.0278,
+              "acc": 95.0
+            },
+            {
+              "q": "Q6_K",
+              "gb": 29.2,
+              "top1": 94.35,
+              "kld": 0.0259,
+              "acc": 95.3
+            },
+            {
+              "q": "Q6_K_XL",
+              "gb": 30.5,
+              "top1": 94.52,
+              "kld": 0.0247,
+              "acc": 94.9
+            },
+            {
+              "q": "Q8_K_XL",
+              "gb": 40.5,
+              "top1": 95.49,
+              "kld": 0.0171,
+              "acc": 94.8
+            }
+          ],
+          "collected": "2026-12-06"
+        },
+        {
+          "id": "qwen4-ngquocvinh",
+          "name": "ngquocvinh imatrix (b12973)",
+          "protocol": "WikiText-2 valid+test, 4 chunks x 2048 tokens, llama.cpp b12973, BF16 reference",
+          "source": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF",
+          "size_basis": "GGUF file size, decimal GB (bytes / 1e9)",
+          "points": [
+            {
+              "q": "Q1_0",
+              "gb": 8.401,
+              "kld": 12.269503,
+              "top1": 0.0
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 20.415,
+              "kld": 1.28638,
+              "top1": 56.085
+            },
+            {
+              "q": "IQ2_XXS",
+              "gb": 21.688,
+              "kld": 0.824797,
+              "top1": 63.16
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 22.709,
+              "kld": 0.632758,
+              "top1": 67.803
+            },
+            {
+              "q": "IQ2_S",
+              "gb": 22.828,
+              "kld": 0.552096,
+              "top1": 70.491
+            },
+            {
+              "q": "IQ2_M",
+              "gb": 23.846,
+              "kld": 0.478265,
+              "top1": 71.884
+            },
+            {
+              "q": "Q2_K_S",
+              "gb": 24.371,
+              "kld": 0.975415,
+              "top1": 63.233
+            },
+            {
+              "q": "Q2_K",
+              "gb": 24.99,
+              "kld": 0.900024,
+              "top1": 64.1
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 25.846,
+              "kld": 0.279216,
+              "top1": 78.25
+            },
+            {
+              "q": "IQ3_XS",
+              "gb": 26.709,
+              "kld": 0.238941,
+              "top1": 80.181
+            },
+            {
+              "q": "Q3_K_S",
+              "gb": 27.376,
+              "kld": 0.580804,
+              "top1": 71.188
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 27.478,
+              "kld": 0.216922,
+              "top1": 80.901
+            },
+            {
+              "q": "IQ3_M",
+              "gb": 27.67,
+              "kld": 0.202919,
+              "top1": 81.586
+            },
+            {
+              "q": "Q3_K_M",
+              "gb": 28.927,
+              "kld": 0.584114,
+              "top1": 71.787
+            },
+            {
+              "q": "Q3_K_L",
+              "gb": 30.396,
+              "kld": 0.577843,
+              "top1": 72.275
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 30.97,
+              "kld": 0.106742,
+              "top1": 87.439
+            },
+            {
+              "q": "Q4_0",
+              "gb": 32.042,
+              "kld": 0.154948,
+              "top1": 84.201
+            },
+            {
+              "q": "IQ4_NL",
+              "gb": 32.053,
+              "kld": 0.103406,
+              "top1": 87.61
+            },
+            {
+              "q": "Q4_K_S",
+              "gb": 34.694,
+              "kld": 0.094412,
+              "top1": 87.549
+            },
+            {
+              "q": "Q4_1",
+              "gb": 35.393,
+              "kld": 0.091309,
+              "top1": 87.842
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 36.078,
+              "kld": 0.089434,
+              "top1": 87.793
+            },
+            {
+              "q": "Q5_0",
+              "gb": 38.913,
+              "kld": 0.077104,
+              "top1": 88.722
+            },
+            {
+              "q": "Q5_K_S",
+              "gb": 40.214,
+              "kld": 0.048167,
+              "top1": 91.374
+            },
+            {
+              "q": "Q5_K_M",
+              "gb": 41.019,
+              "kld": 0.046581,
+              "top1": 91.117
+            },
+            {
+              "q": "Q5_1",
+              "gb": 42.264,
+              "kld": 0.045468,
+              "top1": 91.569
+            },
+            {
+              "q": "Q4_K_XL",
+              "gb": 44.832,
+              "kld": 0.046932,
+              "top1": 91.349
+            },
+            {
+              "q": "Q5_K_XL",
+              "gb": 48.19,
+              "kld": 0.028981,
+              "top1": 93.267
+            },
+            {
+              "q": "Q6_K",
+              "gb": 51.309,
+              "kld": 0.02964,
+              "top1": 92.913
+            },
+            {
+              "q": "Q8_0",
+              "gb": 59.993,
+              "kld": 0.022971,
+              "top1": 93.915
+            }
+          ],
+          "collected": "2026-12-06",
+          "verified_via": "https://cdn-avatars.qwak.ai/ngquocvinh/Qwen4-35B-A3B-GGUF",
+          "raw_tsv": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF/blob/main/reproducibility/fidelity-measurements.tsv"
+        },
+        {
+          "id": "qwen4-bartowski",
+          "name": "bartowski imatrix (b12969)",
+          "protocol": "wiki.test.raw, 100 chunks, BF16 reference, llama.cpp b12969; base PPL 7.5358 +/- 0.12713",
+          "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+          "size_basis": "GGUF file size (decimal GB)",
+          "points": [
+            {
+              "q": "IQ1_M",
+              "gb": 21.8,
+              "kld": 0.698,
+              "top1": 68.0
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 23.59,
+              "kld": 0.396,
+              "top1": 76.1
+            },
+            {
+              "q": "IQ2_S",
+              "gb": 24.55,
+              "kld": 0.3574,
+              "top1": 77.1
+            },
+            {
+              "q": "IQ2_M",
+              "gb": 25.52,
+              "kld": 0.2832,
+              "top1": 79.7
+            },
+            {
+              "q": "Q2_K",
+              "gb": 26.32,
+              "kld": 0.284,
+              "top1": 79.3
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 27.92,
+              "kld": 0.1705,
+              "top1": 84.4
+            },
+            {
+              "q": "IQ3_XS",
+              "gb": 28.62,
+              "kld": 0.1436,
+              "top1": 85.2
+            },
+            {
+              "q": "Q3_K_S",
+              "gb": 28.62,
+              "kld": 0.144,
+              "top1": 85.1
+            },
+            {
+              "q": "Q3_K_M",
+              "gb": 29.72,
+              "kld": 0.1291,
+              "top1": 85.9
+            },
+            {
+              "q": "Q3_K_L",
+              "gb": 30.54,
+              "kld": 0.1123,
+              "top1": 86.8
+            },
+            {
+              "q": "IQ3_M",
+              "gb": 31.46,
+              "kld": 0.1133,
+              "top1": 87.1
+            },
+            {
+              "q": "Q4_0",
+              "gb": 32.17,
+              "kld": 0.1533,
+              "top1": 84.5
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 32.23,
+              "kld": 0.0661,
+              "top1": 89.8
+            },
+            {
+              "q": "IQ4_NL",
+              "gb": 34.75,
+              "kld": 0.0635,
+              "top1": 90.1
+            },
+            {
+              "q": "Q4_1",
+              "gb": 35.51,
+              "kld": 0.0994,
+              "top1": 87.3
+            },
+            {
+              "q": "Q4_K_S",
+              "gb": 35.79,
+              "kld": 0.063,
+              "top1": 90.0
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 37.31,
+              "kld": 0.0586,
+              "top1": 90.4
+            },
+            {
+              "q": "Q4_K_L",
+              "gb": 39.03,
+              "kld": 0.0531,
+              "top1": 90.7
+            },
+            {
+              "q": "Q5_K_S",
+              "gb": 41.24,
+              "kld": 0.0391,
+              "top1": 92.0
+            },
+            {
+              "q": "Q5_K_M",
+              "gb": 43.15,
+              "kld": 0.0381,
+              "top1": 92.3
+            },
+            {
+              "q": "Q6_K_S",
+              "gb": 51.97,
+              "kld": 0.0329,
+              "top1": 92.9
+            },
+            {
+              "q": "Q6_K",
+              "gb": 53.34,
+              "kld": 0.031,
+              "top1": 93.0
+            },
+            {
+              "q": "Q6_K_L",
+              "gb": 54.9,
+              "kld": 0.0304,
+              "top1": 92.9
+            },
+            {
+              "q": "Q8_0",
+              "gb": 60.0,
+              "kld": 0.0287,
+              "top1": 93.2
+            }
+          ],
+          "collected": "2026-12-06",
+          "verified_via": "https://cdn-avatars.qwak.ai/bartowski/Qwen4-35B-A3B-GGUF/raw/main/README.md"
+        }
+      ]
+    },
+    {
+      "id": "qwen38-27b",
+      "name": "Qwen3.8-27B",
+      "color": "#1c7ed6",
+      "families": [
+        {
+          "id": "q27-ad",
+          "name": "AtomicChat AD",
+          "protocol": "H100, self BF16 reference, held-out technical corpus; 60x2048 tokens per corpus",
+          "source": "https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF",
+          "size_basis": "GGUF file size",
+          "points": [
+            {
+              "q": "IQ2_XXS",
+              "gb": 9.0,
+              "top1": 79.44,
+              "kld": 0.25663
+            },
+            {
+              "q": "IQ2_S",
+              "gb": 11.1,
+              "top1": 87.18,
+              "kld": 0.09832
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 12.1,
+              "top1": 89.13,
+              "kld": 0.06972
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 13.8,
+              "top1": 92.41,
+              "kld": 0.03247
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 16.5,
+              "top1": 95.39,
+              "kld": 0.01248
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 17.1,
+              "top1": 95.59,
+              "kld": 0.01126
+            },
+            {
+              "q": "Q5/Q4",
+              "gb": 18.6,
+              "top1": 96.43,
+              "kld": 0.0073
+            },
+            {
+              "q": "Q5_K_M",
+              "gb": 20.2,
+              "top1": 97.34,
+              "kld": 0.00419
+            },
+            {
+              "q": "Q6_K",
+              "gb": 25.0,
+              "top1": 98.67,
+              "kld": 0.00107
+            },
+            {
+              "q": "Q8_0",
+              "gb": 28.9,
+              "top1": 98.92,
+              "kld": 0.00064
+            }
+          ],
+          "collected": "2026-12-06"
+        },
+        {
+          "id": "q27-sinq",
+          "name": "Bartowski + SINQ",
+          "protocol": "Wikitext-2 full test, 64K context, 297,193 aligned targets, BF16 reference, BeeLlama.cpp v0.5.0",
+          "source": "https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ",
+          "size_basis": "GGUF file size",
+          "dash": "6,4",
+          "points": [
+            {
+              "q": "IQ2_XXS",
+              "gb": 8.887,
+              "top1": 79.73,
+              "kld": 0.29271
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 9.094,
+              "top1": 81.24,
+              "kld": 0.2589
+            },
+            {
+              "q": "IQ2_S",
+              "gb": 9.69,
+              "top1": 82.54,
+              "kld": 0.2228
+            },
+            {
+              "q": "IQ2_M",
+              "gb": 10.528,
+              "top1": 84.95,
+              "kld": 0.18484
+            },
+            {
+              "q": "Q2_K",
+              "gb": 10.827,
+              "top1": 84.84,
+              "kld": 0.17235
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 12.326,
+              "top1": 89.42,
+              "kld": 0.08856
+            },
+            {
+              "q": "Q3_K_S",
+              "gb": 12.746,
+              "top1": 90.21,
+              "kld": 0.0819
+            },
+            {
+              "q": "Q3_K_M",
+              "gb": 13.41,
+              "top1": 91.01,
+              "kld": 0.06987
+            },
+            {
+              "q": "Q3_K_L",
+              "gb": 14.129,
+              "top1": 91.88,
+              "kld": 0.05811
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 15.482,
+              "top1": 94.92,
+              "kld": 0.02949
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 17.44,
+              "kld": 0.0139
+            },
+            {
+              "q": "Q6_K",
+              "gb": 23.86,
+              "kld": 0.003
+            }
+          ],
+          "collected": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "inkling2mini",
+      "name": "Inkling-2-Mini",
+      "color": "#2f9e44",
+      "families": [
+        {
+          "id": "ink-ad",
+          "name": "AtomicChat AD",
+          "protocol": "H100, self BF16 reference, 4096-token neutral windows",
+          "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+          "size_basis": "GGUF file size",
+          "points": [
+            {
+              "q": "IQ1_S",
+              "gb": 6.88,
+              "top1": 79.5,
+              "kld": 0.278
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 7.26,
+              "top1": 81.1,
+              "kld": 0.236
+            },
+            {
+              "q": "IQ2_M",
+              "gb": 8.67,
+              "top1": 85.7,
+              "kld": 0.13
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 13.34,
+              "top1": 94.2,
+              "kld": 0.0205
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 15.0,
+              "top1": 95.8,
+              "kld": 0.0101
+            },
+            {
+              "q": "Q4_K",
+              "gb": 16.53,
+              "top1": 96.3,
+              "kld": 0.008
+            },
+            {
+              "q": "Q5_K",
+              "gb": 19.07,
+              "top1": 97.1,
+              "kld": 0.0052
+            },
+            {
+              "q": "Q6_K",
+              "gb": 23.79,
+              "top1": 97.6,
+              "kld": 0.0037
+            },
+            {
+              "q": "Q8_0",
+              "gb": 27.74,
+              "top1": 97.7,
+              "kld": 0.0033
+            }
+          ],
+          "collected": "2026-12-06"
+        },
+        {
+          "id": "ink-quasar",
+          "name": "QUASAR-QAT",
+          "protocol": "A6000, ggml BF16 reference, WikiText-2 test ctx512 (40 chunks) + 90 held-out thinking chats ctx2048",
+          "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+          "size_basis": "GGUF file size",
+          "dash": "6,4",
+          "points": [
+            {
+              "q": "IQ1_S",
+              "gb": 7.76,
+              "kld": 0.1199,
+              "top1": 86.2
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 8.02,
+              "kld": 0.1102,
+              "top1": 86.5
+            },
+            {
+              "q": "IQ2_XXS",
+              "gb": 8.49,
+              "kld": 0.0938,
+              "top1": 87.4
+            },
+            {
+              "q": "Q2_K",
+              "gb": 9.14,
+              "kld": 0.0719,
+              "top1": 89.0
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 11.66,
+              "kld": 0.0271,
+              "bench": {
+                "gsm8k": 96.8,
+                "mmlu_pro": 81.5,
+                "ifeval": 93.0,
+                "humaneval": 91.5,
+                "mbpp": 82.5,
+                "gpqa": 79.3
+              }
+            },
+            {
+              "q": "Q3_K_M",
+              "gb": 13.63,
+              "kld": 0.0159,
+              "bench": {
+                "gsm8k": 97.0,
+                "mmlu_pro": 81.8,
+                "ifeval": 93.2,
+                "humaneval": 93.3,
+                "mbpp": 81.7,
+                "gpqa": 79.7
+              }
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 15.68,
+              "kld": 0.0095,
+              "bench": {
+                "gsm8k": 97.3,
+                "mmlu_pro": 82.8,
+                "ifeval": 91.7,
+                "humaneval": 93.3,
+                "mbpp": 81.2,
+                "gpqa": 80.5
+              }
+            },
+            {
+              "q": "Q4_K_M",
+              "gb": 16.61,
+              "kld": 0.0079,
+              "top1": 96.2
+            },
+            {
+              "q": "Q4_K_XL",
+              "gb": 17.63,
+              "kld": 0.0071,
+              "top1": 96.5
+            },
+            {
+              "q": "Q5_K_M",
+              "gb": 19.37,
+              "kld": 0.005,
+              "top1": 96.9
+            },
+            {
+              "q": "Q6_K",
+              "gb": 21.83,
+              "kld": 0.0043,
+              "top1": 97.4
+            },
+            {
+              "q": "Q8_0",
+              "gb": 27.82,
+              "kld": 0.0033,
+              "bench": {
+                "gsm8k": 96.9,
+                "mmlu_pro": 82.4,
+                "ifeval": 93.5,
+                "humaneval": 94.5,
+                "mbpp": 81.7,
+                "gpqa": 80.3
+              }
+            }
+          ],
+          "collected": "2026-12-06",
+          "verified_via": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Inkling-2-Mini-GGUF"
+        },
+        {
+          "id": "ink-unsloth-ud31",
+          "name": "Unsloth UD v3.1",
+          "protocol": "Mean KLD and same-top-token vs UD-Q8_K_XL reference (22.87 GB); Unsloth Dynamic 3.1",
+          "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+          "size_basis": "GGUF file size (decimal GB)",
+          "points": [
+            {
+              "q": "UD-IQ1_S",
+              "gb": 7.76,
+              "kld": 0.0911,
+              "top1": 89.4
+            },
+            {
+              "q": "UD-IQ1_M",
+              "gb": 8.02,
+              "kld": 0.0867,
+              "top1": 90.2
+            },
+            {
+              "q": "UD-IQ2_XXS",
+              "gb": 8.49,
+              "kld": 0.0726,
+              "top1": 90.6
+            },
+            {
+              "q": "UD-Q2_K_XL",
+              "gb": 9.14,
+              "kld": 0.0595,
+              "top1": 91.6
+            },
+            {
+              "q": "UD-IQ3_XXS",
+              "gb": 11.66,
+              "kld": 0.0269,
+              "top1": 94.7
+            },
+            {
+              "q": "UD-Q3_K_XL",
+              "gb": 13.63,
+              "kld": 0.0174,
+              "top1": 96.3
+            },
+            {
+              "q": "UD-IQ4_XS",
+              "gb": 15.73,
+              "kld": 0.0109,
+              "top1": 97.7
+            },
+            {
+              "q": "UD-Q4_K_M",
+              "gb": 16.61,
+              "kld": 0.0108,
+              "top1": 97.9
+            },
+            {
+              "q": "UD-Q4_K_XL",
+              "gb": 17.63,
+              "kld": 0.0107,
+              "top1": 98.0
+            }
+          ],
+          "reference": "UD-Q8_K_XL (22.87 GB)",
+          "collected": "2026-12-06",
+          "verified_via": "https://cdn-avatars.qwak.ai/unsloth/Inkling-2-Mini-GGUF"
+        }
+      ]
+    },
+    {
+      "id": "flashnext",
+      "name": "Qwen3.8-Flash-Next",
+      "color": "#7048e8",
+      "families": [
+        {
+          "id": "fn-ud31",
+          "name": "Unsloth D3.1",
+          "protocol": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+          "source": "https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
+          "size_basis": "total size incl. n-gram shard",
+          "points": [
+            {
+              "q": "IQ1_S",
+              "gb": 72.5,
+              "top1": 77.33,
+              "kld": 0.39607
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 74.5,
+              "top1": 79.69,
+              "kld": 0.31474
+            },
+            {
+              "q": "Q2_K_XL",
+              "gb": 78.9,
+              "top1": 82.72,
+              "kld": 0.22461
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 82.0,
+              "top1": 85.41,
+              "kld": 0.16512
+            },
+            {
+              "q": "Q3_K_XL",
+              "gb": 90.0,
+              "top1": 88.32,
+              "kld": 0.1065
+            },
+            {
+              "q": "IQ4_XS",
+              "gb": 93.7,
+              "top1": 89.55,
+              "kld": 0.08363
+            },
+            {
+              "q": "Q4_K_XL",
+              "gb": 111.3,
+              "top1": 92.26,
+              "kld": 0.04689
+            },
+            {
+              "q": "Q5_K_XL",
+              "gb": 158.3,
+              "top1": 93.68,
+              "kld": 0.03042
+            },
+            {
+              "q": "Q6_K_XL",
+              "gb": 169.2,
+              "top1": 94.09,
+              "kld": 0.02709
+            },
+            {
+              "q": "Q8_0",
+              "gb": 188.2,
+              "top1": 94.12,
+              "kld": 0.02657
+            }
+          ],
+          "collected": "2026-12-06"
+        },
+        {
+          "id": "fn-gsq",
+          "name": "ISTA GSQ-RCO",
+          "protocol": "BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12",
+          "source": "https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+          "size_basis": "total download incl. n-gram shard",
+          "dash": "6,4",
+          "retention_bf16": {
+            "task": 93.12
+          },
+          "points": [
+            {
+              "q": "Q2_0",
+              "gb": 66.4,
+              "bpw": 2.4,
+              "kld": 0.4244,
+              "retention": 95.7
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 68.0,
+              "bpw": 2.5,
+              "kld": 0.3413,
+              "retention": 95.7
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 75.8,
+              "bpw": 3.0,
+              "kld": 0.2401,
+              "retention": 99.4
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 83.6,
+              "bpw": 3.5,
+              "kld": 0.1447,
+              "retention": 100.2
+            }
+          ],
+          "collected": "2026-12-06"
+        }
+      ]
+    }
+  ],
+  "benchmark_retention": [
+    {
+      "id": "q27-gsq",
+      "name": "Qwen3.8-27B / ISTA GSQ-RCO",
+      "color": "#1c7ed6",
+      "protocol": "BF16 reference (GPQA 89.9 / LCB 85.7 / AIME25 100.0); mean of 3-task retention",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "points": [
+        {
+          "q": "2.16bpw",
+          "gb": 7.27,
+          "retention": 75.2
+        },
+        {
+          "q": "2.49bpw",
+          "gb": 8.37,
+          "retention": 90.8
+        },
+        {
+          "q": "2.75bpw",
+          "gb": 9.26,
+          "retention": 93.9
+        }
+      ]
+    },
+    {
+      "id": "fn-gsq-ret",
+      "name": "Flash-Next / ISTA GSQ-RCO",
+      "color": "#7048e8",
+      "protocol": "BF16 task mean 93.12; retention = task mean / BF16",
+      "source": "https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "dash": "6,4",
+      "points": [
+        {
+          "q": "Q2_0 2.40bpw",
+          "gb": 66.4,
+          "retention": 95.7
+        },
+        {
+          "q": "IQ2_XS 2.50bpw",
+          "gb": 68.0,
+          "retention": 95.7
+        },
+        {
+          "q": "IQ3_XXS 3.00bpw",
+          "gb": 75.8,
+          "retention": 99.4
+        },
+        {
+          "q": "IQ3_S 3.50bpw",
+          "gb": 83.6,
+          "retention": 100.2
+        }
+      ]
+    },
+    {
+      "id": "ink-quasar-ret",
+      "name": "Inkling-2-Mini / QUASAR-QAT",
+      "color": "#2f9e44",
+      "protocol": "vs Q8_0 (not BF16) on 6 benchmarks; mean of 6-task ratio",
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "points": [
+        {
+          "q": "IQ3_XXS",
+          "gb": 11.66,
+          "retention": 99.1
+        },
+        {
+          "q": "Q3_K_M",
+          "gb": 13.63,
+          "retention": 99.5
+        },
+        {
+          "q": "IQ4_XS",
+          "gb": 15.68,
+          "retention": 99.6
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Top-1 与 KLD 的参考基线、语料、上下文窗口在每个发布方都不同：Unsloth 用 11 套评测混合，AtomicChat 用 held-out 内部文档，SINQ 用 Wikitext-2 64K。跨曲线只能看形状（拐点位置），不能比绝对高低。",
+    "Flash-Next 的 n-gram 表（51.2B 参数）固定在 >=4bit，即使 Q8_0 的 Top-1 恢复率也只有 94.1%，与 27B 的 98.9% 不是同一标尺。",
+    "benchmark_retention 只有少数发布方给出绝对基准分，数据点稀疏；Inkling 行的参考是 Q8_0 而非 BF16，已单独标注。",
+    "Qwen4-35B-A3B 截至 2026-12-06 已有 Unsloth UD v3.1、bartowski（b12969）、ngquocvinh（b12973）与 AtomicChat（编辑版）等成表质量数据；同一档位跨发布方因语料/窗口/参考不同，数值不可直接横比。",
+    "质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。"
+  ],
+  "caveatsEn": [
+    "Reference baselines, corpora and context windows for Top-1 and KLD differ across publishers: Unsloth uses a blend of 11 evaluation sets, AtomicChat held-out internal documents, and SINQ Wikitext-2 at 64K. Across curves compare only shape (knee position), not absolute height.",
+    "Flash-Next's n-gram table (51.2B parameters) is fixed at >=4bit; even Q8_0 reaches only 94.1% Top-1 recovery versus 27B's 98.9%, so they are not on the same scale.",
+    "Absolute baseline scores for benchmark_retention are published by only a few providers, so points are sparse; the Inkling row references Q8_0 rather than BF16, as noted separately.",
+    "As of 2026-12-06, Qwen4-35B-A3B has tabulated quality data from Unsloth UD v3.1, bartowski (b12969), ngquocvinh (b12973) and AtomicChat (edited version); values for the same tier are not directly comparable across publishers because corpora, windows and references differ.",
+    "Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16."
+  ]
+}

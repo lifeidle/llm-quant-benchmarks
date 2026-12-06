@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测试维度探索器 · LLM Quant Benchmarks</title>
+<style>
+:root{--bg:#fff;--card:#f6f8fa;--fg:#1f2328;--mut:#6e7781;--bd:#d0d7de;--grid:#eaeef2;
+ --accent:#0969da;--warn:#9a6700;--warnbg:#fff8e5;--ok:#1a7f37;--shadow:0 1px 3px rgba(27,31,36,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--mut:#8b949e;
+ --bd:#30363d;--grid:#21262d;--accent:#58a6ff;--warn:#d29922;--warnbg:#2d2517;--ok:#3fb950;
+ --shadow:0 1px 3px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.3px}
+h2{font-size:16px;margin:0 0 3px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.disclaimer{background:var(--card);border:1px solid var(--bd);border-left:3px solid var(--warn);border-radius:8px;padding:12px 14px;font-size:12.5px;color:var(--mut);margin-bottom:18px}
+.disclaimer b{color:var(--fg)}
+.pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+select{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:7px;padding:7px 10px;font-size:13px;cursor:pointer;max-width:420px}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:10px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.cov{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:3px 10px;font-size:11.5px;color:var(--mut)}
+.chip b{color:var(--fg)}
+.chip.on{border-color:var(--ok);color:var(--ok)}
+.gap{background:var(--warnbg);border:1px solid var(--warn);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--mut);margin:12px 0}
+.gap b{color:var(--warn)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.gridline{stroke:var(--grid);stroke-width:1}
+.axis{stroke:var(--mut);stroke-width:1}
+.tick{fill:var(--mut);font-size:11px}
+.lbl{fill:var(--mut);font-size:11.5px}
+.barlab{fill:var(--fg);font-size:11.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.lg i{width:16px;height:3px;border-radius:2px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:11.8px;font-variant-numeric:tabular-nums;margin-top:10px}
+th,td{border-bottom:1px solid var(--bd);padding:5px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+a{color:var(--accent)}
+.scroll{max-height:340px;overflow:auto;border:1px solid var(--bd);border-radius:8px;margin-top:10px}
+details{margin-top:10px;font-size:12.5px}
+summary{cursor:pointer;color:var(--accent)}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;box-shadow:0 6px 20px rgba(0,0,0,.22);font-size:12px;z-index:99;max-width:330px;display:none}
+.tip b{color:var(--fg)}
+.note{font-size:11.8px;color:var(--mut);margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--card);border:1px solid var(--bd);color:var(--mut)}
+footer{margin-top:24px;color:var(--mut);font-size:12px;border-top:1px solid var(--bd);padding-top:12px}
+code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>测试维度探索器</h1>
+<p class="sub">选中一个测试：上方看官方四模型原权重绝对分（若有），下方看各机构量化档相对自身基线的保持率曲线（若有） · 数据核对 __DATE__</p>
+<div class="disclaimer"><b>读图规则：</b>官方分与机构自测分来自<b>不同评测集</b>，量纲不同，必须分两张图读。下方纵轴 100 = 追平该面板自己的基线；不同机构的曲线<b>不能互相比绝对高度</b>，只看各自的形状与拐点。缺的一侧照实留空并写明原因，不用其它测试补算。</div>
+<div class="pick">
+ <label for="testSel">测试</label>
+ <select id="testSel"></select>
+ <span class="pill" id="scopePill"></span>
+</div>
+<div class="card">
+ <div class="hd"><h2 id="ttl"></h2><span class="pill" id="unitPill"></span></div>
+ <div class="cov" id="cov"></div>
+ <div class="gap" id="gap"></div>
+ <div id="offBox"></div>
+ <div id="qBox"></div>
+</div>
+<footer>生成器 <code>tools/gen_test_explorer.py</code> · 数据内嵌离线可开 · 源数据 <code>assets/bench_matrix/data.json</code> · 明暗主题跟随系统</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur = D.tests[0];
+
+function fillSel(){
+  const groups = {both:[], official:[], quant:[]};
+  D.tests.forEach(t => groups[t.scope].push(t));
+  const labels = {both:'两侧都有（唯一交集）', official:'仅官方原权重', quant:'仅量化机构实测'};
+  const sel = $('testSel'); sel.innerHTML='';
+  Object.keys(groups).forEach(g=>{
+    if(!groups[g].length) return;
+    const og=document.createElement('optgroup'); og.label=labels[g]+' · '+groups[g].length;
+    groups[g].forEach(t=>{
+      const o=document.createElement('option'); o.value=t.id;
+      o.textContent=t.name+' · '+t.coverage.quantModels+' 模型 / '+t.coverage.quantTiers+' 档';
+      if(t.id===cur.id) o.selected=true; og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  sel.onchange=()=>{ cur=D.tests.find(t=>t.id===sel.value); render(); };
+}
+
+function offChart(t){
+  if(!t.official.present) return '<p class="sub">本测试无官方四模型原权重分，跳过。</p>';
+  const rows=[...t.official.scores].filter(s=>s.value!=null).sort((a,b)=>b.value-a.value);
+  if(!rows.length) return '';
+  const W=1000, H=90+rows.length*36, ml=170, mr=90;
+  const mx=Math.max(...rows.map(r=>r.value)), mn=Math.min(0,Math.min(...rows.map(r=>r.value)));
+  const sx=v=>ml+(v-mn)/(mx-mn||1)*(W-ml-mr);
+  let h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="官方四模型原权重分"><title>官方四模型原权重分</title>';
+  h+='<text x="10" y="24" class="lbl">官方原权重绝对分 · '+esc(t.unit)+'</text>';
+  const ticks=[mn,(mn+mx)/2,mx];
+  ticks.forEach(v=>{ const x=sx(v); h+='<line x1="'+x+'" y1="38" x2="'+x+'" y2="'+(H-14)+'" class="gridline"/>'; h+='<text x="'+x+'" y="'+(H-3)+'" class="tick" text-anchor="middle">'+(+v.toFixed(1))+'</text>'; });
+  rows.forEach((r,i)=>{
+    const y=48+i*36, x=sx(r.value);
+    h+='<text x="'+(ml-10)+'" y="'+(y+13)+'" class="barlab" text-anchor="end">'+esc(r.model)+'</text>';
+    h+='<rect x="'+ml+'" y="'+y+'" width="'+Math.max(1,x-ml)+'" height="20" rx="4" fill="'+r.color+'" fill-opacity="0.82"/>';
+    h+='<text x="'+(x+7)+'" y="'+(y+14)+'" class="barlab">'+r.value+'</text>';
+  });
+  h+='</svg>';
+  return h+'<p class="note">来源：<a href="'+esc(t.official.source)+'" target="_blank">Qwen 官方四模型基准</a>。'+esc(t.official.note)+'</p>';
+}
+
+function qChart(t){
+  if(!t.quant.present) return '<p class="sub">本测试无任何机构公布可换算的逐档分，跳过。</p>';
+  const W=1000,H=410,ml=58,mr=205,mt=44,mb=56;
+  const pw=W-ml-mr, ph=H-mt-mb;
+  const vals=t.quant.lines.flatMap(l=>l.points.map(p=>p.retention));
+  let lo=Math.min(70,Math.floor(Math.min(...vals)/5)*5-5), hi=Math.max(105,Math.ceil(Math.max(...vals)/5)*5+5);
+  lo=Math.max(0,lo); hi=Math.min(160,hi);
+  const lx=gb=>ml+(Math.log10(Math.max(gb,3))-Math.log10(3))/(Math.log10(200)-Math.log10(3))*pw;
+  const ly=v=>mt+ph-(v-lo)/(hi-lo)*ph;
+  let h='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="各机构量化档相对基线保持率"><title>各机构量化档相对基线保持率</title>';
+  for(let v=lo;v<=hi;v+=5){ const y=ly(v); h+='<line x1="'+ml+'" y1="'+y+'" x2="'+(ml+pw)+'" y2="'+y+'" class="gridline"/><text x="'+(ml-7)+'" y="'+(y+4)+'" class="tick" text-anchor="end">'+v+'%</text>'; }
+  [3,5,8,12,16,24,32,48,64,96,160].forEach(g=>{ const x=lx(g); if(x<ml||x>ml+pw) return; h+='<line x1="'+x+'" y1="'+(mt+ph)+'" x2="'+x+'" y2="'+(mt+ph+5)+'" class="axis"/><text x="'+x+'" y="'+(mt+ph+18)+'" class="tick" text-anchor="middle">'+g+'</text>'; });
+  const x100=lx(24); h+='<line x1="'+x100+'" y1="'+mt+'" x2="'+x100+'" y2="'+(mt+ph)+'" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  h+='<text x="'+(x100+5)+'" y="'+(mt+13)+'" class="lbl" fill="var(--accent)">24GB</text>';
+  h+='<line x1="'+ml+'" y1="'+ly(100)+'" x2="'+(ml+pw)+'" y2="'+ly(100)+'" class="axis" stroke-dasharray="4 4"/>';
+  h+='<text x="'+(ml+3)+'" y="'+(ly(100)-5)+'" class="lbl">100 = 追平基线</text>';
+  h+='<text x="'+(ml+pw/2)+'" y="'+(H-6)+'" class="lbl" text-anchor="middle">权重体积 GB（对数）</text>';
+  h+='<text x="'+(ml-4)+'" y="'+(mt-14)+'" class="lbl">相对基线保持率</text>';
+  const CMAP={'Qwen4-35B-A3B':'#e8590c','Qwen3.8-27B':'#1c7ed6','Qwen3.8-Flash-Next':'#7048e8','Inkling2 Mini':'#2f9e44'};
+  t.quant.lines.forEach((l,li)=>{
+    const col=CMAP[l.model]||'#888', pts=[...l.points].sort((a,b)=>a.gb-b.gb);
+    if(pts.length>1) h+='<polyline points="'+pts.map(p=>lx(p.gb).toFixed(1)+','+ly(p.retention).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(l.primary?2.2:1.6)+'" stroke-opacity="'+(l.primary?.85:.6)+'"'+(l.primary?'':' stroke-dasharray="5 3"')+' stroke-linejoin="round"/>';
+    pts.forEach(p=>{
+      const x=lx(p.gb),y=ly(p.retention),nm=l.model+'|'+l.panel+'|'+p.q;
+      if(l.primary) h+='<circle data-k="'+esc(nm)+'" class="pt" cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'" stroke="var(--bg)" stroke-width="1" style="cursor:pointer"/>';
+      else h+='<polygon data-k="'+esc(nm)+'" class="pt" points="'+x+','+(y-4)+' '+(x+4)+','+y+' '+x+','+(y+4)+' '+(x-4)+','+y+'" fill="'+col+'" fill-opacity="0.8" stroke="var(--bg)" stroke-width="1" style="cursor:pointer"/>';
+    });
+    const lx0=ml+pw+10, ly0=mt+8+li*40;
+    h+='<line x1="'+lx0+'" y1="'+(ly0-4)+'" x2="'+(lx0+16)+'" y2="'+(ly0-4)+'" stroke="'+col+'" stroke-width="2.2"'+(l.primary?'':' stroke-dasharray="4 3"')+'/>';
+    h+='<text x="'+(lx0+21)+'" y="'+ly0+'" class="barlab">'+esc(l.model)+'</text>';
+    h+='<text x="'+(lx0+21)+'" y="'+(ly0+14)+'" class="tick">'+esc(l.provider.slice(0,26))+'</text>';
+    h+='<text x="'+(lx0+21)+'" y="'+(ly0+26)+'" class="tick">'+l.points.length+' 档 · '+esc(l.baselineLabel)+'</text>';
+  });
+  h+='</svg>';
+  return h;
+}
+
+function tip(e,html){ const t=$('tip'); t.innerHTML=html; t.style.display='block'; t.style.left=Math.min(e.clientX+14,window.innerWidth-350)+'px'; t.style.top=(e.clientY+14)+'px'; }
+function hideTip(){ $('tip').style.display='none'; }
+
+function qTable(t){
+  if(!t.quant.present) return '';
+  let h='<details><summary>展开逐档数值表（'+t.coverage.quantTiers+' 行）</summary><div class="scroll"><table><thead><tr><th>模型</th><th>机构 / 面板</th><th>档位</th><th>GB</th><th>原始分</th><th>相对基线</th></tr></thead><tbody>';
+  t.quant.lines.forEach(l=>l.points.forEach(p=>{
+    h+='<tr><td>'+esc(l.model)+'</td><td>'+esc(l.provider)+'</td><td>'+esc(p.q)+'</td><td>'+p.gb+'</td><td>'+p.score+'</td><td>'+p.retention+'%</td></tr>';
+  }));
+  h+='</tbody></table></div><p class="note">基线：'+esc(t.quant.lines.map(l=>l.model+' = '+l.baselineLabel+'（'+(l.baselineScore==null?'—':l.baselineScore)+'）').join(' · '))+'。各面板协议：<a href="'+esc(t.quant.lines[0].source)+'" target="_blank">原始出处</a>。</p></details>';
+  return h;
+}
+
+function render(){
+  const t=cur;
+  $('ttl').textContent=t.name+(t.metricType==='fidelity'?'（保真度指标）':'');
+  $('unitPill').textContent=t.unit+' · '+(t.better==='low'?'越低越好':'越高越好');
+  $('scopePill').textContent={both:'两侧都有',official:'仅官方原权重',quant:'仅量化实测'}[t.scope];
+  const c=t.coverage;
+  $('cov').innerHTML='<span class="chip'+(c.officialModels?' on':'')+'">官方模型 <b>'+c.officialModels+'</b></span>'
+    +'<span class="chip'+(c.quantPanels?' on':'')+'">机构面板 <b>'+c.quantPanels+'</b></span>'
+    +'<span class="chip'+(c.quantModels?' on':'')+'">模型 <b>'+c.quantModels+'</b></span>'
+    +'<span class="chip'+(c.quantTiers?' on':'')+'">量化档 <b>'+c.quantTiers+'</b></span>';
+  $('gap').innerHTML='<b>覆盖说明：</b>'+esc(t.gapNote);
+  $('offBox').innerHTML=offChart(t);
+  $('qBox').innerHTML=qChart(t)+qTable(t);
+  $('qBox').querySelectorAll('.pt').forEach(el=>{
+    el.onmousemove=e=>{
+      const [m,p,q]=el.dataset.k.split('|');
+      const l=t.quant.lines.find(x=>x.model===m&&x.panel===p);
+      const pt=l.points.find(x=>x.q===q);
+      tip(e,'<b>'+esc(m)+'</b><br>'+esc(q)+' · '+pt.gb+'GB<br>'+esc(l.provider)+'<br>原始 '+pt.score+' '+esc(t.unit)+' · 相对基线 <b>'+pt.retention+'%</b><br><span style="color:var(--mut)">基线 '+esc(l.baselineLabel)+' · '+l.points.length+' 档</span>');
+    };
+    el.onmouseleave=hideTip;
+  });
+}
+
+fillSel(); render();
+</script>
+</body>
+</html>

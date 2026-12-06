@@ -1,0 +1,3141 @@
+{
+  "meta": {
+    "title": "测试维度探索器 · 一个测试一张图",
+    "collected": "2026-12-06",
+    "note": "每个测试独立成页：上方为官方四模型原权重绝对分（若有），下方为各机构量化档相对自身基线的保持率曲线（若有）。两种口径量纲不同，分开展示。",
+    "officialSource": "https://unsloth.ai/docs/models/qwen4",
+    "testCount": 32,
+    "bothCount": 1,
+    "officialOnlyCount": 11,
+    "quantOnlyCount": 20
+  },
+  "tests": [
+    {
+      "id": "gpqa",
+      "name": "GPQA",
+      "nameEn": "GPQA",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 86.9,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 91.7,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 89.2,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 86.9,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 89.9,
+            "baselineGb": 53.8,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 84.85,
+                "retention": 94.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 76.26,
+                "retention": 84.8,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 86.36,
+                "retention": 96.1,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 86.87,
+                "retention": 96.6,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 88.89,
+                "retention": 98.9,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 89.39,
+                "retention": 99.4,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 89.9,
+                "retention": 100.0,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 91.92,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 89.39,
+                "retention": 97.2,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 87.37,
+                "retention": 95.1,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 91.41,
+                "retention": 99.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 83.6,
+                "score": 92.93,
+                "retention": 101.1,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          },
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 80.3,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 79.3,
+                "retention": 98.8,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 79.7,
+                "retention": 99.3,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 80.5,
+                "retention": 100.2,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 80.8,
+                "retention": 100.6,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 80.2,
+                "retention": 99.9,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 80.7,
+                "retention": 100.5,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 79.9,
+                "retention": 99.5,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "both",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 3,
+        "quantModels": 3,
+        "quantModelsList": [
+          "Inkling2 Mini",
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next"
+        ],
+        "quantTiers": 18
+      },
+      "gapNote": "两侧都有数据，但官方项与机构自测项并非同一评测集（例如官方 GPQA 与 ISTA GPQA-D 题目子集不同），不能把官方分与保持率相除或相减；上方为绝对分、下方为相对各自基线的保持率，两张图分开读。"
+    },
+    {
+      "id": "apex",
+      "name": "APEX Agents 1.1",
+      "nameEn": "APEX Agents 1.1",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 59.0,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 61.0,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 47.5,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 50.9,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "auto",
+      "name": "AutomationBench-AA",
+      "nameEn": "AutomationBench-AA",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 57.9,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 55.9,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 48.2,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 41.8,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "brief",
+      "name": "AA-Briefcase (Elo)",
+      "nameEn": "AA-Briefcase (Elo)",
+      "unit": "Elo",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 1486,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 1567,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 1391,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 1263,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "chart",
+      "name": "Chartography",
+      "nameEn": "Chartography",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 27.8,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 24.6,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 27.8,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 22.1,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "ds",
+      "name": "DeepSWE v1.1",
+      "nameEn": "DeepSWE v1.1",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 61.8,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 58.7,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 42.2,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 48.2,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "fc",
+      "name": "FrontierCode 2.0",
+      "nameEn": "FrontierCode 2.0",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 16.1,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 27.1,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 14.9,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 15.1,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "health",
+      "name": "HealthBench Pro",
+      "nameEn": "HealthBench Pro",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 47.4,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 34.8,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 29.8,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 45.7,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "nl",
+      "name": "NL2Repo",
+      "nameEn": "NL2Repo",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 51.7,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 48.1,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 42.3,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 41.8,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "tb",
+      "name": "Terminal Bench 4.1",
+      "nameEn": "Terminal Bench 4.1",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 21.2,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 24.2,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 5.6,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 5.6,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "video",
+      "name": "VideoIndex",
+      "nameEn": "VideoIndex",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 52.9,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 51.4,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 51.9,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 44.0,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "work",
+      "name": "Work360",
+      "nameEn": "Work360",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": true,
+        "scores": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "value": 42.9,
+            "color": "#e8590c"
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "value": 43.7,
+            "color": "#7048e8"
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "value": 37.1,
+            "color": "#1c7ed6"
+          },
+          {
+            "model": "Inkling2 Mini",
+            "value": 30.4,
+            "color": "#2f9e44"
+          }
+        ],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": "Qwen 官方四模型原权重，同一协议；本项只量过原模型，未能量化档。"
+      },
+      "quant": {
+        "present": false,
+        "lines": []
+      },
+      "scope": "official",
+      "coverage": {
+        "officialModels": 4,
+        "quantPanels": 0,
+        "quantModels": 0,
+        "quantModelsList": [],
+        "quantTiers": 0
+      },
+      "gapNote": "官方四模型原权重分有数据，但没有任何量化发布方按同协议公布本项的逐档分。因此本页只有官方基线，无法画量化保持率线——不用其它测试推算，也不补估算值。"
+    },
+    {
+      "id": "aime25",
+      "name": "AIME25",
+      "nameEn": "AIME25",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 100.0,
+            "baselineGb": 53.8,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 96.67,
+                "retention": 96.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 86.67,
+                "retention": 86.7,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 96.67,
+                "retention": 96.7,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 100.0,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 96.67,
+                "retention": 96.7,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 96.67,
+                "retention": 96.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 83.6,
+                "score": 100.0,
+                "retention": 100.0,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 2,
+        "quantModelsList": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next"
+        ],
+        "quantTiers": 11
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "ifeval",
+      "name": "IFEval",
+      "nameEn": "IFEval",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-klx",
+            "provider": "KarLexAI",
+            "primary": false,
+            "baselineLabel": "BF16",
+            "baselineScore": 93.4,
+            "baselineGb": 54.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+            "caveat": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+            "protocol": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+            "points": [
+              {
+                "q": "KLX IQ1_S",
+                "gb": 6.19,
+                "score": 50.5,
+                "retention": 54.1,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XXS",
+                "gb": 7.21,
+                "score": 88.5,
+                "retention": 94.8,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XS",
+                "gb": 8.0,
+                "score": 93.5,
+                "retention": 100.1,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ3_XXS",
+                "gb": 10.93,
+                "score": 94.3,
+                "retention": 101.0,
+                "tag": "近满血"
+              },
+              {
+                "q": "KLX IQ4_XS",
+                "gb": 14.25,
+                "score": 94.3,
+                "retention": 101.0,
+                "tag": "最接近"
+              }
+            ]
+          },
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 93.5,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 93.0,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 93.2,
+                "retention": 99.7,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 91.7,
+                "retention": 98.1,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 92.2,
+                "retention": 98.6,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 91.3,
+                "retention": 97.6,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 91.1,
+                "retention": 97.4,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 91.7,
+                "retention": 98.1,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 2,
+        "quantModelsList": [
+          "Inkling2 Mini",
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 12
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "lcb",
+      "name": "LiveCodeBench v6",
+      "nameEn": "LiveCodeBench v6",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 85.71,
+            "baselineGb": 53.8,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 76.57,
+                "retention": 89.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 72.0,
+                "retention": 84.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 82.29,
+                "retention": 96.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 82.28,
+                "retention": 96.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 84.57,
+                "retention": 98.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 85.71,
+                "retention": 100.0,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 84.0,
+                "retention": 98.0,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 87.43,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 81.14,
+                "retention": 92.8,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 83.43,
+                "retention": 95.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 86.29,
+                "retention": 98.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 83.6,
+                "score": 86.86,
+                "retention": 99.3,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 2,
+        "quantModelsList": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next"
+        ],
+        "quantTiers": 11
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "zs",
+      "name": "Zero-shot 5项均分",
+      "nameEn": "Zero-shot 5-test mean",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 74.34,
+            "baselineGb": 53.8,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 74.54,
+                "retention": 100.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 73.8,
+                "retention": 99.3,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 75.7,
+                "retention": 101.8,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 74.37,
+                "retention": 100.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 74.81,
+                "retention": 100.6,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 74.47,
+                "retention": 100.2,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 75.49,
+                "retention": 101.5,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 76.94,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 78.0,
+                "retention": 101.4,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 77.16,
+                "retention": 100.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 77.23,
+                "retention": 100.4,
+                "tag": "ISTA"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 2,
+        "quantModelsList": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next"
+        ],
+        "quantTiers": 10
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "acc",
+      "name": "4-Bench 准确率",
+      "nameEn": "4-Bench accuracy",
+      "unit": "%",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-ud",
+            "provider": "Unsloth",
+            "primary": true,
+            "baselineLabel": "BF16 / UD-Q8_K_XL",
+            "baselineScore": 95.3,
+            "baselineGb": 70.1,
+            "unit": "%",
+            "better": "high",
+            "source": "https://unsloth.ai/docs/models/qwen4",
+            "caveat": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+            "protocol": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+            "points": [
+              {
+                "q": "UD-IQ1_S",
+                "gb": 9.8,
+                "score": 89.6,
+                "retention": 94.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ1_M",
+                "gb": 10.8,
+                "score": 93.4,
+                "retention": 98.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XXS",
+                "gb": 11.9,
+                "score": 93.6,
+                "retention": 98.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XS",
+                "gb": 13.0,
+                "score": 93.8,
+                "retention": 98.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 14.0,
+                "score": 94.7,
+                "retention": 99.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_M",
+                "gb": 15.1,
+                "score": 94.3,
+                "retention": 99.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 16.2,
+                "score": 94.8,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_XXS",
+                "gb": 17.2,
+                "score": 94.8,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 18.3,
+                "score": 94.7,
+                "retention": 99.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q3_K_XL",
+                "gb": 19.4,
+                "score": 94.0,
+                "retention": 98.6,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ4_XS",
+                "gb": 20.5,
+                "score": 95.2,
+                "retention": 99.9,
+                "tag": "24GB 首选"
+              },
+              {
+                "q": "UD-IQ4_NL",
+                "gb": 21.6,
+                "score": 95.0,
+                "retention": 99.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_S",
+                "gb": 22.7,
+                "score": 94.5,
+                "retention": 99.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_M",
+                "gb": 23.7,
+                "score": 94.4,
+                "retention": 99.1,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 24.7,
+                "score": 95.0,
+                "retention": 99.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_S",
+                "gb": 25.9,
+                "score": 95.3,
+                "retention": 100.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_M",
+                "gb": 27.0,
+                "score": 95.2,
+                "retention": 99.9,
+                "tag": "视觉最高"
+              },
+              {
+                "q": "UD-Q5_K_XL",
+                "gb": 27.8,
+                "score": 95.0,
+                "retention": 99.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K",
+                "gb": 29.2,
+                "score": 95.3,
+                "retention": 100.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K_XL",
+                "gb": 30.5,
+                "score": 94.9,
+                "retention": 99.6,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q8_K_XL",
+                "gb": 40.5,
+                "score": 94.8,
+                "retention": 99.5,
+                "tag": "参考"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen4-35B-A3B"
+        ],
+        "quantTiers": 21
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "agent",
+      "name": "Agentic /720",
+      "nameEn": "Agentic /720",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-superalesha",
+            "provider": "@superalesha",
+            "primary": false,
+            "baselineLabel": "BF16 / 阶梯最高档",
+            "baselineScore": null,
+            "baselineGb": 54.7,
+            "unit": "分",
+            "better": "high",
+            "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+            "caveat": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
+            "protocol": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
+            "points": [
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 629,
+                "retention": 95.3,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q3_K_XL",
+                "gb": 13.1,
+                "score": 643,
+                "retention": 97.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ4_XS",
+                "gb": 14.3,
+                "score": 650,
+                "retention": 98.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_M",
+                "gb": 16.5,
+                "score": 652,
+                "retention": 98.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 17.6,
+                "score": 660,
+                "retention": 100.0,
+                "tag": "阶梯最高"
+              },
+              {
+                "q": "FP8",
+                "gb": 30.9,
+                "score": 647,
+                "retention": 98.0,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 6
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "aime",
+      "name": "AIME 25+26",
+      "nameEn": "AIME 25+26",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-klx",
+            "provider": "KarLexAI",
+            "primary": false,
+            "baselineLabel": "BF16",
+            "baselineScore": 96.0,
+            "baselineGb": 54.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+            "caveat": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+            "protocol": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+            "points": [
+              {
+                "q": "KLX IQ1_S",
+                "gb": 6.19,
+                "score": 53.8,
+                "retention": 56.0,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XXS",
+                "gb": 7.21,
+                "score": 82.7,
+                "retention": 86.1,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XS",
+                "gb": 8.0,
+                "score": 89.4,
+                "retention": 93.1,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ3_XXS",
+                "gb": 10.93,
+                "score": 94.2,
+                "retention": 98.1,
+                "tag": "近满血"
+              },
+              {
+                "q": "KLX IQ4_XS",
+                "gb": 14.25,
+                "score": 95.2,
+                "retention": 99.2,
+                "tag": "最接近"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 5
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "bfcl",
+      "name": "BFCL v3 工具调用",
+      "nameEn": "BFCL v3 tool use",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-ud",
+            "provider": "Unsloth",
+            "primary": true,
+            "baselineLabel": "BF16 / UD-Q8_K_XL",
+            "baselineScore": null,
+            "baselineGb": 70.1,
+            "unit": "分",
+            "better": "high",
+            "source": "https://unsloth.ai/docs/models/qwen4",
+            "caveat": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+            "protocol": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+            "points": [
+              {
+                "q": "UD-IQ1_S",
+                "gb": 9.8,
+                "score": 0.818,
+                "retention": 94.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ1_M",
+                "gb": 10.8,
+                "score": 0.84,
+                "retention": 96.6,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XXS",
+                "gb": 11.9,
+                "score": 0.86,
+                "retention": 98.9,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XS",
+                "gb": 13.0,
+                "score": 0.875,
+                "retention": 100.6,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 14.0,
+                "score": 0.873,
+                "retention": 100.3,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_M",
+                "gb": 15.1,
+                "score": 0.868,
+                "retention": 99.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 16.2,
+                "score": 0.873,
+                "retention": 100.3,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_XXS",
+                "gb": 17.2,
+                "score": 0.868,
+                "retention": 99.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 18.3,
+                "score": 0.863,
+                "retention": 99.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q3_K_XL",
+                "gb": 19.4,
+                "score": 0.868,
+                "retention": 99.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ4_XS",
+                "gb": 20.5,
+                "score": 0.868,
+                "retention": 99.8,
+                "tag": "24GB 首选"
+              },
+              {
+                "q": "UD-IQ4_NL",
+                "gb": 21.6,
+                "score": 0.885,
+                "retention": 101.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 24.7,
+                "score": 0.863,
+                "retention": 99.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q8_K_XL",
+                "gb": 40.5,
+                "score": 0.87,
+                "retention": 100.0,
+                "tag": "参考"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen4-35B-A3B"
+        ],
+        "quantTiers": 14
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "gsm",
+      "name": "GSM8K",
+      "nameEn": "GSM8K",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 96.9,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 96.8,
+                "retention": 99.9,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 97.0,
+                "retention": 100.1,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 97.3,
+                "retention": 100.4,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 96.7,
+                "retention": 99.8,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 97.0,
+                "retention": 100.1,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 96.4,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 96.5,
+                "retention": 99.6,
+                "tag": ""
+              }
+            ]
+          },
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-lamq",
+            "provider": "ShinMegamiBoson",
+            "primary": true,
+            "baselineLabel": "BF16 教师",
+            "baselineScore": 73.5,
+            "baselineGb": 18.89,
+            "unit": "%",
+            "better": "high",
+            "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+            "points": [
+              {
+                "q": "LAMQ 5.4GB",
+                "gb": 5.38,
+                "score": 67.0,
+                "retention": 91.2,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "UD-IQ1_S",
+                "gb": 7.76,
+                "score": 63.5,
+                "retention": 86.4,
+                "tag": "Unsloth"
+              },
+              {
+                "q": "LAMQ 8.9GB",
+                "gb": 8.87,
+                "score": 74.0,
+                "retention": 100.7,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.14,
+                "score": 66.0,
+                "retention": 89.8,
+                "tag": "Unsloth"
+              },
+              {
+                "q": "UD-IQ3_XXS",
+                "gb": 11.66,
+                "score": 74.0,
+                "retention": 100.7,
+                "tag": "Unsloth"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Inkling2 Mini"
+        ],
+        "quantTiers": 12
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "he",
+      "name": "HumanEval+",
+      "nameEn": "HumanEval+",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 94.5,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 91.5,
+                "retention": 96.8,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 93.3,
+                "retention": 98.7,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 93.3,
+                "retention": 98.7,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 95.7,
+                "retention": 101.3,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 92.7,
+                "retention": 98.1,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 93.9,
+                "retention": 99.4,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 93.9,
+                "retention": 99.4,
+                "tag": ""
+              }
+            ]
+          },
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-lamq",
+            "provider": "ShinMegamiBoson",
+            "primary": true,
+            "baselineLabel": "BF16 教师",
+            "baselineScore": 40.2,
+            "baselineGb": 18.89,
+            "unit": "%",
+            "better": "high",
+            "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+            "points": [
+              {
+                "q": "LAMQ 5.4GB",
+                "gb": 5.38,
+                "score": 36.6,
+                "retention": 91.0,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "UD-IQ1_S",
+                "gb": 7.76,
+                "score": 28.0,
+                "retention": 69.7,
+                "tag": "Unsloth"
+              },
+              {
+                "q": "LAMQ 8.9GB",
+                "gb": 8.87,
+                "score": 35.4,
+                "retention": 88.1,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.14,
+                "score": 29.9,
+                "retention": 74.4,
+                "tag": "Unsloth"
+              },
+              {
+                "q": "UD-IQ3_XXS",
+                "gb": 11.66,
+                "score": 41.5,
+                "retention": 103.2,
+                "tag": "Unsloth"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 2,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Inkling2 Mini"
+        ],
+        "quantTiers": 12
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "math",
+      "name": "MATH-500",
+      "nameEn": "MATH-500",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-klx",
+            "provider": "KarLexAI",
+            "primary": false,
+            "baselineLabel": "BF16",
+            "baselineScore": 99.2,
+            "baselineGb": 54.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+            "caveat": "AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。",
+            "protocol": "同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。",
+            "points": [
+              {
+                "q": "KLX IQ1_S",
+                "gb": 6.19,
+                "score": 87.8,
+                "retention": 88.5,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XXS",
+                "gb": 7.21,
+                "score": 98.4,
+                "retention": 99.2,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ2_XS",
+                "gb": 8.0,
+                "score": 97.8,
+                "retention": 98.6,
+                "tag": ""
+              },
+              {
+                "q": "KLX IQ3_XXS",
+                "gb": 10.93,
+                "score": 99.0,
+                "retention": 99.8,
+                "tag": "近满血"
+              },
+              {
+                "q": "KLX IQ4_XS",
+                "gb": 14.25,
+                "score": 98.8,
+                "retention": 99.6,
+                "tag": "最接近"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 5
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "mbpp",
+      "name": "MBPP+",
+      "nameEn": "MBPP+",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 81.7,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 82.5,
+                "retention": 101.0,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 81.7,
+                "retention": 100.0,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 81.2,
+                "retention": 99.4,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 81.5,
+                "retention": 99.8,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 83.6,
+                "retention": 102.3,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 81.0,
+                "retention": 99.1,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 82.5,
+                "retention": 101.0,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Inkling2 Mini"
+        ],
+        "quantTiers": 7
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "mmlu",
+      "name": "MMLU-Pro",
+      "nameEn": "MMLU-Pro",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Inkling2 Mini",
+            "panel": "ink-quasar",
+            "provider": "QUASAR-QAT",
+            "primary": false,
+            "baselineLabel": "Q8_0",
+            "baselineScore": 82.4,
+            "baselineGb": 27.82,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+            "caveat": "参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。",
+            "protocol": "6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。",
+            "points": [
+              {
+                "q": "IQ3_XXS",
+                "gb": 11.66,
+                "score": 81.5,
+                "retention": 98.9,
+                "tag": ""
+              },
+              {
+                "q": "Q3_K_M",
+                "gb": 13.63,
+                "score": 81.8,
+                "retention": 99.3,
+                "tag": ""
+              },
+              {
+                "q": "IQ4_XS",
+                "gb": 15.68,
+                "score": 82.8,
+                "retention": 100.5,
+                "tag": "甜点"
+              },
+              {
+                "q": "Q4_K_M",
+                "gb": 16.61,
+                "score": 80.7,
+                "retention": 97.9,
+                "tag": ""
+              },
+              {
+                "q": "Q4_K_XL",
+                "gb": 17.63,
+                "score": 82.3,
+                "retention": 99.9,
+                "tag": ""
+              },
+              {
+                "q": "Q5_K_M",
+                "gb": 19.37,
+                "score": 82.0,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "Q6_K",
+                "gb": 21.83,
+                "score": 82.1,
+                "retention": 99.6,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Inkling2 Mini"
+        ],
+        "quantTiers": 7
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "pass",
+      "name": "300任务通过率",
+      "nameEn": "300-task pass rate",
+      "unit": "%",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-superalesha",
+            "provider": "@superalesha",
+            "primary": false,
+            "baselineLabel": "BF16 / 阶梯最高档",
+            "baselineScore": 80.3,
+            "baselineGb": 54.7,
+            "unit": "%",
+            "better": "high",
+            "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+            "caveat": "agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。",
+            "protocol": "300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。",
+            "points": [
+              {
+                "q": "UD-IQ1_M",
+                "gb": 6.7,
+                "score": 43.0,
+                "retention": 53.5,
+                "tag": "非压缩模型"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 79.4,
+                "retention": 98.9,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q3_K_XL",
+                "gb": 13.1,
+                "score": 79.9,
+                "retention": 99.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 17.6,
+                "score": 79.6,
+                "retention": 99.1,
+                "tag": "阶梯最高"
+              },
+              {
+                "q": "UD-Q6_K_M",
+                "gb": 23.1,
+                "score": 80.8,
+                "retention": 100.6,
+                "tag": ""
+              },
+              {
+                "q": "FP8",
+                "gb": 30.9,
+                "score": 81.3,
+                "retention": 101.2,
+                "tag": ""
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 6
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "taskavg",
+      "name": "三项任务均值",
+      "nameEn": "Three-task mean",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 93.12,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 89.07,
+                "retention": 95.7,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 89.16,
+                "retention": 95.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 92.57,
+                "retention": 99.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 83.6,
+                "score": 93.26,
+                "retention": 100.2,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-Flash-Next"
+        ],
+        "quantTiers": 4
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "top1",
+      "name": "Top-1 一致率",
+      "nameEn": "Top-1 agreement",
+      "unit": "%",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-ud",
+            "provider": "Unsloth",
+            "primary": true,
+            "baselineLabel": "BF16 / UD-Q8_K_XL",
+            "baselineScore": 100.0,
+            "baselineGb": 70.1,
+            "unit": "%",
+            "better": "high",
+            "source": "https://unsloth.ai/docs/models/qwen4",
+            "caveat": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+            "protocol": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+            "points": [
+              {
+                "q": "UD-IQ1_S",
+                "gb": 9.8,
+                "score": 80.1,
+                "retention": 80.1,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ1_M",
+                "gb": 10.8,
+                "score": 81.99,
+                "retention": 82.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XXS",
+                "gb": 11.9,
+                "score": 84.0,
+                "retention": 84.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_XS",
+                "gb": 13.0,
+                "score": 85.42,
+                "retention": 85.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 14.0,
+                "score": 86.8,
+                "retention": 86.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ2_M",
+                "gb": 15.1,
+                "score": 88.0,
+                "retention": 88.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 16.2,
+                "score": 88.98,
+                "retention": 89.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_XXS",
+                "gb": 17.2,
+                "score": 89.96,
+                "retention": 90.0,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 18.3,
+                "score": 90.66,
+                "retention": 90.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q3_K_XL",
+                "gb": 19.4,
+                "score": 91.39,
+                "retention": 91.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-IQ4_XS",
+                "gb": 20.5,
+                "score": 91.83,
+                "retention": 91.8,
+                "tag": "24GB 首选"
+              },
+              {
+                "q": "UD-IQ4_NL",
+                "gb": 21.6,
+                "score": 92.34,
+                "retention": 92.3,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_S",
+                "gb": 22.7,
+                "score": 92.72,
+                "retention": 92.7,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_M",
+                "gb": 23.7,
+                "score": 93.2,
+                "retention": 93.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 24.7,
+                "score": 93.2,
+                "retention": 93.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_S",
+                "gb": 25.9,
+                "score": 93.78,
+                "retention": 93.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_M",
+                "gb": 27.0,
+                "score": 94.0,
+                "retention": 94.0,
+                "tag": "视觉最高"
+              },
+              {
+                "q": "UD-Q5_K_XL",
+                "gb": 27.8,
+                "score": 94.2,
+                "retention": 94.2,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K",
+                "gb": 29.2,
+                "score": 94.35,
+                "retention": 94.3,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K_XL",
+                "gb": 30.5,
+                "score": 94.52,
+                "retention": 94.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q8_K_XL",
+                "gb": 40.5,
+                "score": 95.49,
+                "retention": 95.5,
+                "tag": "参考"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen4-35B-A3B"
+        ],
+        "quantTiers": 21
+      },
+      "metricType": "fidelity",
+      "gapNote": "本项是分布保真度指标（token 一致率），不是下游能力分。它的保持率不能当作能力保留率，也不能与其它任务分拼接；这里只按本项自身的基线画曲线，供看形状与拐点。"
+    },
+    {
+      "id": "vis",
+      "name": "视觉3项总分",
+      "nameEn": "Vision 3-test total",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-ud",
+            "provider": "Unsloth",
+            "primary": true,
+            "baselineLabel": "BF16 / UD-Q8_K_XL",
+            "baselineScore": null,
+            "baselineGb": 70.1,
+            "unit": "分",
+            "better": "high",
+            "source": "https://unsloth.ai/docs/models/qwen4",
+            "caveat": "Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。",
+            "protocol": "三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。",
+            "points": [
+              {
+                "q": "UD-Q4_K_M",
+                "gb": 23.7,
+                "score": 0.88,
+                "retention": 100.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q4_K_XL",
+                "gb": 24.7,
+                "score": 0.88,
+                "retention": 100.8,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_S",
+                "gb": 25.9,
+                "score": 0.877,
+                "retention": 100.5,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q5_K_M",
+                "gb": 27.0,
+                "score": 0.888,
+                "retention": 101.7,
+                "tag": "视觉最高"
+              },
+              {
+                "q": "UD-Q5_K_XL",
+                "gb": 27.8,
+                "score": 0.868,
+                "retention": 99.4,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K",
+                "gb": 29.2,
+                "score": 0.883,
+                "retention": 101.1,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q6_K_XL",
+                "gb": 30.5,
+                "score": 0.874,
+                "retention": 100.1,
+                "tag": ""
+              },
+              {
+                "q": "UD-Q8_K_XL",
+                "gb": 40.5,
+                "score": 0.873,
+                "retention": 100.0,
+                "tag": "参考"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen4-35B-A3B"
+        ],
+        "quantTiers": 8
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "c4",
+      "name": "C4 PPL",
+      "nameEn": "C4 PPL",
+      "unit": "PPL↓",
+      "better": "low",
+      "category": "fidelity",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 11.45,
+            "baselineGb": 53.8,
+            "unit": "PPL↓",
+            "better": "low",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 12.98,
+                "retention": 88.2,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 12.78,
+                "retention": 89.6,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 12.4,
+                "retention": 92.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 12.25,
+                "retention": 93.5,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 12.13,
+                "retention": 94.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 11.76,
+                "retention": 97.4,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 11.75,
+                "retention": 97.4,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 7
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "fwe",
+      "name": "FineWeb-Edu PPL",
+      "nameEn": "FineWeb-Edu PPL",
+      "unit": "PPL↓",
+      "better": "low",
+      "category": "fidelity",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 8.14,
+            "baselineGb": 53.8,
+            "unit": "PPL↓",
+            "better": "low",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 9.19,
+                "retention": 88.6,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 9.08,
+                "retention": 89.6,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 8.8,
+                "retention": 92.5,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 8.69,
+                "retention": 93.7,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 8.59,
+                "retention": 94.8,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 8.34,
+                "retention": 97.6,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 8.34,
+                "retention": 97.6,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 7
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "wiki2",
+      "name": "WikiText-2 PPL",
+      "nameEn": "WikiText-2 PPL",
+      "unit": "PPL↓",
+      "better": "low",
+      "category": "fidelity",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 7.05,
+            "baselineGb": 53.8,
+            "unit": "PPL↓",
+            "better": "low",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 7.69,
+                "retention": 91.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 8.02,
+                "retention": 87.9,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 7.39,
+                "retention": 95.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 7.54,
+                "retention": 93.5,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 7.2,
+                "retention": 97.9,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 7.07,
+                "retention": 99.7,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 7.16,
+                "retention": 98.5,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 1,
+        "quantModels": 1,
+        "quantModelsList": [
+          "Qwen3.8-27B"
+        ],
+        "quantTiers": 7
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    }
+  ]
+}

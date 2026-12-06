@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Quant Benchmarks — 本地模型量化质量前沿分析</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#1b1f24; --muted:#606c7b;
+  --border:#e2e7ee; --accent:#2563eb; --accent-soft:#eef4ff;
+  --tag:#eef1f5; --warn-bg:#fff8e7; --warn-border:#e8c46a; --warn-text:#6a4d00;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116; --card:#181c23; --text:#e9ecf1; --muted:#98a3b2;
+    --border:#2a303a; --accent:#82aaff; --accent-soft:#1b2535;
+    --tag:#232a34; --warn-bg:#2b2416; --warn-border:#6b5628; --warn-text:#e6c982;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 24px 72px}
+header h1{font-size:34px;letter-spacing:-.5px;margin:0 0 8px}
+header .sub{color:var(--muted);font-size:16px;max-width:760px;margin:0}
+header .en{display:block;color:var(--muted);font-size:13px;margin-top:4px;letter-spacing:.02em}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 36px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:12px 18px;min-width:104px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:19px;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;padding:18px 20px;
+  box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13.5px;min-height:42px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--tag);border-radius:5px;padding:2px 8px;font-size:11.5px;color:var(--muted)}
+.tag.hi{background:var(--accent-soft);color:var(--accent)}
+.note{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);
+  border-radius:10px;padding:14px 18px;font-size:13.5px;margin:18px 0}
+.note b{font-weight:600}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.docs a{flex:1 1 240px;background:var(--card);border:1px solid var(--border);
+  border-radius:9px;padding:12px 16px;text-decoration:none;color:var(--text);font-size:13.5px}
+.docs a:hover{border-color:var(--accent)}
+.docs a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:12.5px}
+code{background:var(--tag);padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>LLM Quant Benchmarks</h1>
+  <p class="sub">本地可运行大模型的量化质量对比、帕累托前沿（Pareto frontier）与斩杀区（kill zone）分析。</p>
+  <span class="en">Quantization quality, efficiency frontier and kill-zone analysis for locally runnable open models.</span>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>交互探索器</span></div>
+    <div class="stat"><b>4</b><span>双语报告</span></div>
+    <div class="stat"><b>24</b><span>测试项</span></div>
+    <div class="stat"><b>262</b><span>数据点</span></div>
+    <div class="stat"><b>66</b><span>量化版本</span></div>
+    <div class="stat"><b>16</b><span>量化组织</span></div>
+  </div>
+</header>
+
+<h2>选型决策 · Decision</h2>
+<div class="grid">
+  <a class="card" href="decision.html">
+    <h3>选型对决器 <span class="tag hi">拍板用</span></h3>
+    <p>官方 12 项定模型强弱 × 逐档保真度定量化损失，任意两个候选直接对决；不等式判定「量化能不能翻盘」。</p>
+    <div class="tags"><span class="tag">两级估算</span><span class="tag">55 档</span><span class="tag">双口径</span></div>
+  </a>
+  <a class="card" href="test-explorer.html">
+    <h3>测试维度探索器</h3>
+    <p>32 个测试逐个成页：官方四模型绝对分 + 各机构量化档相对基线保持率；缺的一侧照实留空并写明原因。</p>
+    <div class="tags"><span class="tag">32 测试</span><span class="tag">1 项交集</span><span class="tag">缺口标注</span></div>
+  </a>
+</div>
+
+<h2>交互探索器 · Explorers</h2>
+<div class="grid">
+  <a class="card" href="model-family.html">
+    <h3>模型家族全景观 <span class="tag hi">最全</span></h3>
+    <p>四主模型 + 派生模型 + 量化版本，24 个测试每个单独一张图，横轴体积、纵轴得分。</p>
+    <div class="tags"><span class="tag">24 测试</span><span class="tag">262 点</span><span class="tag">13 模型</span></div>
+  </a>
+  <a class="card" href="benchmark-matrix.html">
+    <h3>同测试绝对分数矩阵</h3>
+    <p>8 个同协议面板，连线图 / 原始分表 / 相对基线表三视图，加粗标记每列最优。</p>
+    <div class="tags"><span class="tag">8 面板</span><span class="tag">66 版本</span><span class="tag">4 模型</span></div>
+  </a>
+  <a class="card" href="quality-explorer.html">
+    <h3>跨模型量化质量曲线</h3>
+    <p>Top-1 / KLD / 保持率 / 准确率四指标切换，Artificial Analysis 风格的体积–质量曲线。</p>
+    <div class="tags"><span class="tag">4 指标</span><span class="tag">人工分析风格</span></div>
+  </a>
+  <a class="card" href="single-metric.html">
+    <h3>单测试容量 × 得分</h3>
+    <p>一次只看一个测试，20 项可切换，默认 LiveCodeBench；对数/线性轴与覆盖度排行。</p>
+    <div class="tags"><span class="tag">20 测试</span><span class="tag">默认 LCB</span></div>
+  </a>
+  <a class="card" href="unsloth-compare.html">
+    <h3>Unsloth 同源对比</h3>
+    <p>同一发布方、同一 V3.1 算法下三模型的体积–质量曲线，含逐档协议说明与 27B 缺口标注。</p>
+    <div class="tags"><span class="tag">单一协议</span><span class="tag">口径最干净</span></div>
+  </a>
+  <a class="card" href="quant-orgs.html">
+    <h3>量化组织协议地图</h3>
+    <p>16 家发布方 × 19 个测试的共同性矩阵，找出「一致性测试」，并给出不可比警告。</p>
+    <div class="tags"><span class="tag">16 组织</span><span class="tag">19 测试</span></div>
+  </a>
+</div>
+
+<h2>双语报告 · Reports</h2>
+<div class="docs">
+  <a href="QUALITY_COMPARISON.md">QUALITY_COMPARISON.md<span>跨模型量化质量：完整数据表与来源 · 中文</span></a>
+  <a href="QUALITY_COMPARISON.en.md">QUALITY_COMPARISON.en.md<span>Cross-model quantization quality · English</span></a>
+  <a href="BENCHMARK_MATRIX.md">BENCHMARK_MATRIX.md<span>同测试绝对分数矩阵明细 · 中文</span></a>
+  <a href="BENCHMARK_MATRIX.en.md">BENCHMARK_MATRIX.en.md<span>Same-benchmark absolute score matrix · English</span></a>
+  <a href="sources.html">数据来源台账<span>18 组数据 / 425 个数值 / 6 项缺口 · 逐条可回溯</span></a>
+  <a href="SOURCES.md">SOURCES.md<span>台账文本版 · 中文 / English</span></a>
+  <a href="METHODS.md">METHODS.md<span>方法台账 · 指标定义、估算公式与适用边界</span></a>
+  <a href="TOOLS.md">TOOLS.md<span>工具台账 · 10 个生成器的输入输出与重跑命令</span></a>
+  <a href="ABOUT.md">ABOUT.md<span>仓库 About / Topics 元数据与关键词</span></a>
+  <a href="LICENSE-DATA.md">开源协议<span>代码 MIT · 数据 CC BY 4.0 · 含署名要求</span></a>
+</div>
+
+<div class="note">
+  <b>读图铁律：</b>一条曲线锁定一个发布方的单一协议。跨曲线只看形状、拐点与相对位置，不比绝对高度。
+  Unsloth 用 11 个评测集、AtomicChat 用 7 个 domain、ISTA 用 Wikitext-2/C4/FineWeb + 论文级推理基准，
+  参照基线也分 BF16 / Q8_0 / UD-Q8_K_XL 三种——同一档位的数值能差 3–5 倍。
+  少数真正同 harness 的派生对照已在报告中单独标注。
+</div>
+
+<h2>复现 · Reproduce</h2>
+<p style="color:var(--muted);font-size:13.5px;margin-top:0">
+  数据位于 <code>assets/</code>，生成器位于 <code>tools/</code>。在仓库根目录运行 <code>python tools/gen_model_family_data.py</code> 等脚本即可重建。
+  所有 HTML 均内嵌数据，离线双击即可打开。
+</p>
+
+<footer>
+  数据核对：2026-12-06 · 内容已从跑分资料仓库独立，仓库 llm-quant-benchmarks · MIT 代码 / CC BY 4.0 数据
+</footer>
+</div>
+</body>
+</html>
