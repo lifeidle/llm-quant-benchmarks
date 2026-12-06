@@ -16,6 +16,7 @@
 
 > **How to read**: the best official score on each benchmark is 100; each bar is the model's estimated attainment with its best tier within 24GB. Bars near 100 stay close to the top performance on that benchmark; the average bars below rank models at a glance.
 > **Fidelity protocols differ across models — direction only, not citable absolute scores**. Flash-Next starts at 66GB and cannot run on a single 24GB card; its bars are indicative only.
+> 📊 **For finer per-model / per-provider / per-tier comparisons:** [online benchmark site](https://models.specul.com/benchmark/) — 12 dedicated interactive benchmark pages with the full provenance ledger.
 
 ---
 
@@ -208,6 +209,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 
 ## Interactive tools
 
+- 🌐 [Online benchmark site](https://models.specul.com/benchmark/) — 12 benchmarks, each with its own page; filter by model, provider and VRAM tier, with the full provenance ledger and gap notes
 - [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 55 tiers / 8 panels)
 - [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
 - [`site/index.html`](site/index.html) — entry point for all eight explorers
