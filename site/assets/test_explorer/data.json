@@ -1918,48 +1918,55 @@
             "provider": "ShinMegamiBoson",
             "primary": true,
             "baselineLabel": "BF16 教师",
-            "baselineScore": 73.5,
+            "baselineScore": 94.0,
             "baselineGb": 18.89,
             "unit": "%",
             "better": "high",
             "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
-            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。",
+            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。",
             "points": [
+              {
+                "q": "LAMQ 3.9GB",
+                "gb": 3.85,
+                "score": 86.5,
+                "retention": 92.0,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "LAMQ 4.7GB",
+                "gb": 4.72,
+                "score": 90.5,
+                "retention": 96.3,
+                "tag": "SQYFR"
+              },
               {
                 "q": "LAMQ 5.4GB",
                 "gb": 5.38,
-                "score": 67.0,
-                "retention": 91.2,
+                "score": 92.5,
+                "retention": 98.4,
                 "tag": "SQYFR"
-              },
-              {
-                "q": "UD-IQ1_S",
-                "gb": 7.76,
-                "score": 63.5,
-                "retention": 86.4,
-                "tag": "Unsloth"
               },
               {
                 "q": "LAMQ 8.9GB",
-                "gb": 8.87,
-                "score": 74.0,
-                "retention": 100.7,
+                "gb": 8.85,
+                "score": 95.0,
+                "retention": 101.1,
                 "tag": "SQYFR"
               },
               {
-                "q": "UD-Q2_K_XL",
-                "gb": 9.14,
-                "score": 66.0,
-                "retention": 89.8,
-                "tag": "Unsloth"
+                "q": "LAMQ 11.2GB",
+                "gb": 11.16,
+                "score": 95.0,
+                "retention": 101.1,
+                "tag": "SQYFR"
               },
               {
-                "q": "UD-IQ3_XXS",
-                "gb": 11.66,
-                "score": 74.0,
-                "retention": 100.7,
-                "tag": "Unsloth"
+                "q": "LAMQ 12.8GB",
+                "gb": 12.74,
+                "score": 94.5,
+                "retention": 100.5,
+                "tag": "SQYFR"
               }
             ]
           }
@@ -1973,7 +1980,7 @@
         "quantModelsList": [
           "Inkling2 Mini"
         ],
-        "quantTiers": 12
+        "quantTiers": 13
       },
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },
@@ -2064,48 +2071,55 @@
             "provider": "ShinMegamiBoson",
             "primary": true,
             "baselineLabel": "BF16 教师",
-            "baselineScore": 40.2,
+            "baselineScore": 89.6,
             "baselineGb": 18.89,
             "unit": "%",
             "better": "high",
             "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
-            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+            "caveat": "作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。",
+            "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。",
             "points": [
+              {
+                "q": "LAMQ 3.9GB",
+                "gb": 3.85,
+                "score": 59.2,
+                "retention": 66.1,
+                "tag": "SQYFR"
+              },
+              {
+                "q": "LAMQ 4.7GB",
+                "gb": 4.72,
+                "score": 67.1,
+                "retention": 74.9,
+                "tag": "SQYFR"
+              },
               {
                 "q": "LAMQ 5.4GB",
                 "gb": 5.38,
-                "score": 36.6,
-                "retention": 91.0,
+                "score": 76.8,
+                "retention": 85.7,
                 "tag": "SQYFR"
-              },
-              {
-                "q": "UD-IQ1_S",
-                "gb": 7.76,
-                "score": 28.0,
-                "retention": 69.7,
-                "tag": "Unsloth"
               },
               {
                 "q": "LAMQ 8.9GB",
-                "gb": 8.87,
-                "score": 35.4,
-                "retention": 88.1,
+                "gb": 8.85,
+                "score": 84.8,
+                "retention": 94.6,
                 "tag": "SQYFR"
               },
               {
-                "q": "UD-Q2_K_XL",
-                "gb": 9.14,
-                "score": 29.9,
-                "retention": 74.4,
-                "tag": "Unsloth"
+                "q": "LAMQ 11.2GB",
+                "gb": 11.16,
+                "score": 88.4,
+                "retention": 98.7,
+                "tag": "SQYFR"
               },
               {
-                "q": "UD-IQ3_XXS",
-                "gb": 11.66,
-                "score": 41.5,
-                "retention": 103.2,
-                "tag": "Unsloth"
+                "q": "LAMQ 12.8GB",
+                "gb": 12.74,
+                "score": 90.9,
+                "retention": 101.5,
+                "tag": "SQYFR"
               }
             ]
           }
@@ -2119,7 +2133,7 @@
         "quantModelsList": [
           "Inkling2 Mini"
         ],
-        "quantTiers": 12
+        "quantTiers": 13
       },
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },

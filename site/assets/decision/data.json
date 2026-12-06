@@ -955,13 +955,13 @@
     },
     {
       "model": "Inkling2 Mini",
-      "q": "LAMQ 5.4GB",
-      "gb": 5.38,
-      "fidelity": 91.1,
+      "q": "LAMQ 3.9GB",
+      "gb": 3.85,
+      "fidelity": 77.97,
       "tests": 2,
       "detail": {
-        "gsm": 91.2,
-        "he": 91.0
+        "gsm": 92.0,
+        "he": 66.1
       },
       "tag": "SQYFR",
       "color": "#2f9e44",
@@ -972,15 +972,32 @@
     },
     {
       "model": "Inkling2 Mini",
-      "q": "UD-IQ1_S",
-      "gb": 7.76,
-      "fidelity": 77.57,
+      "q": "LAMQ 4.7GB",
+      "gb": 4.72,
+      "fidelity": 84.91,
       "tests": 2,
       "detail": {
-        "gsm": 86.4,
-        "he": 69.7
+        "gsm": 96.3,
+        "he": 74.9
       },
-      "tag": "Unsloth",
+      "tag": "SQYFR",
+      "color": "#2f9e44",
+      "provider": "LookAtMyQuant（个人仓库）",
+      "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
+      "panel": "ink-lamq",
+      "primary": true
+    },
+    {
+      "model": "Inkling2 Mini",
+      "q": "LAMQ 5.4GB",
+      "gb": 5.38,
+      "fidelity": 91.84,
+      "tests": 2,
+      "detail": {
+        "gsm": 98.4,
+        "he": 85.7
+      },
+      "tag": "SQYFR",
       "color": "#2f9e44",
       "provider": "LookAtMyQuant（个人仓库）",
       "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
@@ -990,12 +1007,12 @@
     {
       "model": "Inkling2 Mini",
       "q": "LAMQ 8.9GB",
-      "gb": 8.87,
-      "fidelity": 94.16,
+      "gb": 8.85,
+      "fidelity": 97.8,
       "tests": 2,
       "detail": {
-        "gsm": 100.7,
-        "he": 88.1
+        "gsm": 101.1,
+        "he": 94.6
       },
       "tag": "SQYFR",
       "color": "#2f9e44",
@@ -1006,15 +1023,15 @@
     },
     {
       "model": "Inkling2 Mini",
-      "q": "UD-Q2_K_XL",
-      "gb": 9.14,
-      "fidelity": 81.72,
+      "q": "LAMQ 11.2GB",
+      "gb": 11.16,
+      "fidelity": 99.86,
       "tests": 2,
       "detail": {
-        "gsm": 89.8,
-        "he": 74.4
+        "gsm": 101.1,
+        "he": 98.7
       },
-      "tag": "Unsloth",
+      "tag": "SQYFR",
       "color": "#2f9e44",
       "provider": "LookAtMyQuant（个人仓库）",
       "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
@@ -1023,15 +1040,15 @@
     },
     {
       "model": "Inkling2 Mini",
-      "q": "UD-IQ3_XXS",
-      "gb": 11.66,
-      "fidelity": 101.95,
+      "q": "LAMQ 12.8GB",
+      "gb": 12.74,
+      "fidelity": 100.99,
       "tests": 2,
       "detail": {
-        "gsm": 100.7,
-        "he": 103.2
+        "gsm": 100.5,
+        "he": 101.5
       },
-      "tag": "Unsloth",
+      "tag": "SQYFR",
       "color": "#2f9e44",
       "provider": "LookAtMyQuant（个人仓库）",
       "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
@@ -1248,7 +1265,7 @@
       "note": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
       "primary": true,
       "baseline": "BF16 教师",
-      "tiers": 5
+      "tiers": 6
     },
     {
       "model": "Inkling2 Mini",
@@ -1513,77 +1530,77 @@
         "color": "#7048e8",
         "ref": "Q8_0",
         "evalSets": null,
-        "protocol": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
+        "protocol": "BF16 full reference; mean KLD & Top-1 recovery over 10 quants (official qwen3.8-next table, 3-dec top-1 / 6-dec KLD)",
         "source": "https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
         "points": [
           {
             "q": "IQ1_S",
             "gb": 72.5,
-            "top1": 77.33,
+            "top1": 77.325,
             "kld": 0.39607,
             "acc": null
           },
           {
             "q": "IQ1_M",
             "gb": 74.5,
-            "top1": 79.69,
-            "kld": 0.31474,
+            "top1": 79.691,
+            "kld": 0.314739,
             "acc": null
           },
           {
             "q": "Q2_K_XL",
             "gb": 78.9,
-            "top1": 82.72,
-            "kld": 0.22461,
+            "top1": 82.715,
+            "kld": 0.224607,
             "acc": null
           },
           {
             "q": "IQ3_XXS",
             "gb": 82.0,
-            "top1": 85.41,
+            "top1": 85.414,
             "kld": 0.16512,
             "acc": null
           },
           {
             "q": "Q3_K_XL",
             "gb": 90.0,
-            "top1": 88.32,
-            "kld": 0.1065,
+            "top1": 88.315,
+            "kld": 0.106504,
             "acc": null
           },
           {
             "q": "IQ4_XS",
             "gb": 93.7,
-            "top1": 89.55,
+            "top1": 89.554,
             "kld": 0.08363,
             "acc": null
           },
           {
             "q": "Q4_K_XL",
             "gb": 111.3,
-            "top1": 92.26,
-            "kld": 0.04689,
+            "top1": 92.255,
+            "kld": 0.046893,
             "acc": null
           },
           {
             "q": "Q5_K_XL",
             "gb": 158.3,
             "top1": 93.68,
-            "kld": 0.03042,
+            "kld": 0.030415,
             "acc": null
           },
           {
             "q": "Q6_K_XL",
             "gb": 169.2,
-            "top1": 94.09,
-            "kld": 0.02709,
+            "top1": 94.089,
+            "kld": 0.027091,
             "acc": null
           },
           {
             "q": "Q8_0",
             "gb": 188.2,
-            "top1": 94.12,
-            "kld": 0.02657,
+            "top1": 94.122,
+            "kld": 0.026574,
             "acc": null
           }
         ]

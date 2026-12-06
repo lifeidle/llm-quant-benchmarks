@@ -24,7 +24,7 @@ Two tables serve different needs:
 | 3 | [Qwen4-35B-A3B · Unsloth UD v3.1](#p3) | 4 | 22 | BF16 / UD-Q8_K_XL |
 | 4 | [Four models, original weights · Qwen official benchmarks](#p4) | 12 | 4 | Qwen4-35B-A3B |
 | 5 | [Inkling-2-Mini · QUASAR-QAT](#p5) | 6 | 8 | Q8_0 |
-| 6 | [Inkling-2-Mini · LookAtMyQuant (personal repo)](#p6) | 2 | 6 | BF16 teacher |
+| 6 | [Inkling-2-Mini · LookAtMyQuant (personal repo)](#p6) | 2 | 7 | BF16 teacher |
 | 7 | [Qwen3.8-27B · KLX GGUF (personal repo)](#p7) | 3 | 6 | BF16 |
 | 8 | [Qwen3.8-27B · 300-task + Agentic ladder (community)](#p8) | 2 | 11 | BF16 / top ladder tier |
 
@@ -230,35 +230,37 @@ Two tables serve different needs:
 <a id="p6"></a>
 ## 6. Inkling-2-Mini · LookAtMyQuant (personal repo)
 
-- Protocol：Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.
+- Protocol：Same harness: GSM8K test[:200] and HumanEval (164), greedy; unmodified vs 960 thinking-token cap. This table uses the unmodified column against its own BF16 teacher (18.89 GB).
 - Source：[ShinMegamiBoson](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)
-- Caveat：Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.
+- Caveat：Single-author self-test, only 200/164 items, noisy. The same card also lists a 960 thinking-token cap variant (e.g. 5.4GB at 93.5%/85.4%); this table uses the unmodified column only, never mixing the two.
 
 ### 6.1 Absolute scores
 
 | Quant variant | GSM8K (200)<br><sub>%</sub> | HumanEval (164)<br><sub>%</sub> |
 |---|---:|---:|
-| BF16 teacher <sub>(Baseline)</sub><br><sub>18.89 GB</sub> | 73.5 | 40.2 |
-| LAMQ 5.4GB <sub>(SQYFR)</sub><br><sub>5.38 GB</sub> | 67 | 36.6 |
-| UD-IQ1_S <sub>(Unsloth)</sub><br><sub>7.76 GB</sub> | 63.5 | 28 |
-| LAMQ 8.9GB <sub>(SQYFR)</sub><br><sub>8.87 GB</sub> | **74** | 35.4 |
-| UD-Q2_K_XL <sub>(Unsloth)</sub><br><sub>9.14 GB</sub> | 66 | 29.9 |
-| UD-IQ3_XXS <sub>(Unsloth)</sub><br><sub>11.66 GB</sub> | **74** | **41.5** |
+| BF16 teacher <sub>(Baseline)</sub><br><sub>18.89 GB</sub> | 94 | 89.6 |
+| LAMQ 12.8GB <sub>(SQYFR)</sub><br><sub>12.74 GB</sub> | 94.5 | **90.9** |
+| LAMQ 11.2GB <sub>(SQYFR)</sub><br><sub>11.16 GB</sub> | **95** | 88.4 |
+| LAMQ 8.9GB <sub>(SQYFR)</sub><br><sub>8.85 GB</sub> | **95** | 84.8 |
+| LAMQ 5.4GB <sub>(SQYFR)</sub><br><sub>5.38 GB</sub> | 92.5 | 76.8 |
+| LAMQ 4.7GB <sub>(SQYFR)</sub><br><sub>4.72 GB</sub> | 90.5 | 67.1 |
+| LAMQ 3.9GB <sub>(SQYFR)</sub><br><sub>3.85 GB</sub> | 86.5 | 59.2 |
 
 ### 6.2 Relative to baseline % (chart data)
 
 | Quant variant | GSM8K (200) | HumanEval (164) |
 |---|---:|---:|
 | BF16 teacher | 100.0% | 100.0% |
-| LAMQ 5.4GB | 91.2% | 91.0% |
-| UD-IQ1_S | 86.4% | 69.7% |
-| LAMQ 8.9GB | 100.7% | 88.1% |
-| UD-Q2_K_XL | 89.8% | 74.4% |
-| UD-IQ3_XXS | 100.7% | 103.2% |
+| LAMQ 12.8GB | 100.5% | 101.5% |
+| LAMQ 11.2GB | 101.1% | 98.7% |
+| LAMQ 8.9GB | 101.1% | 94.6% |
+| LAMQ 5.4GB | 98.4% | 85.7% |
+| LAMQ 4.7GB | 96.3% | 74.9% |
+| LAMQ 3.9GB | 92.0% | 66.1% |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bench_matrix/bm-ink-lamq-en-dark.svg"><img src="assets/bench_matrix/bm-ink-lamq-en.svg" alt="Inkling-2-Mini · LookAtMyQuant (personal repo)"></picture>
 
-<p align="center"><sub>Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.</sub></p>
+<p align="center"><sub>Single-author self-test, only 200/164 items, noisy. The same card also lists a 960 thinking-token cap variant (e.g. 5.4GB at 93.5%/85.4%); this table uses the unmodified column only, never mixing the two.</sub></p>
 
 <a id="p7"></a>
 ## 7. Qwen3.8-27B · KLX GGUF (personal repo)
@@ -348,7 +350,7 @@ Two tables serve different needs:
 
 - **4-bit is the knee**: 27B GSQ IQ3_S (3.5bpw, 11.8GB) matches BF16 exactly on AIME25/LCB; Flash-Next IQ3_S task mean 93.26 edges out BF16 93.12.
 - **10 points at the same size**: at 8.4GB, 27B GSQ IQ2_XS scores 96.67 AIME25 vs UD-IQ2_S 86.67 (both sides dispute the harness).
-- **Don't crush small models**: Inkling 5.4GB HumanEval 36.6% vs BF16 40.2%, Unsloth 7.76GB IQ1_S only 28%; 3-bit IQ3_XXS hits 41.5%, just above the teacher.
+- **Don't crush small models**: Inkling LAMQ 5.4GB HumanEval 76.8% vs BF16 89.6%, 8.9GB holds 84.8%; same-harness unmodified column only.
 - **1-bit is not compression**: 27B UD-IQ1_M at 6.7GB scores 43.0% pass vs BF16 80.3% (p<0.0001).
 - **Personal repos shine**: KLX IQ3_XXS 10.93GB beats BF16 on IFEval (94.3 vs 93.4); LAMQ 8.9GB ties BF16 on GSM8K.
 - **Original models**: Qwen4-35B-A3B leads on DeepSWE/NL2Repo/Work360; Flash-Next leads on Terminal Bench/FrontierCode/GPQA/Elo.

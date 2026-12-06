@@ -1,0 +1,58 @@
+[
+  {
+    "id": "qwen4-ngquocvinh",
+    "status": "ok",
+    "checked": 29,
+    "matched": 29,
+    "mismatches": [],
+    "source": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF"
+  },
+  {
+    "id": "qwen4-bartowski",
+    "status": "ok",
+    "checked": 24,
+    "matched": 24,
+    "mismatches": [],
+    "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF"
+  },
+  {
+    "id": "q27-ad",
+    "status": "ok",
+    "checked": 10,
+    "matched": 10,
+    "mismatches": [],
+    "source": "https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF"
+  },
+  {
+    "id": "q27-sinq",
+    "status": "ok",
+    "checked": 12,
+    "matched": 12,
+    "mismatches": [],
+    "source": "https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ"
+  },
+  {
+    "id": "ink-ad",
+    "status": "ok",
+    "checked": 9,
+    "matched": 9,
+    "mismatches": [],
+    "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF"
+  },
+  {
+    "id": "ink-quasar",
+    "status": "ok",
+    "checked": 12,
+    "matched": 12,
+    "mismatches": [],
+    "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
+  },
+  {
+    "id": "ink-unsloth-ud31",
+    "status": "ok",
+    "checked": 9,
+    "matched": 9,
+    "mismatches": [],
+    "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+  }
+]

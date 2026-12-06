@@ -477,6 +477,7 @@ const DATA = {
 
 
 
+
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let metric = 'top1', logAxis = true, hidden = new Set();
@@ -632,5 +633,7 @@ $('axLog').onclick=()=>{logAxis=true;$('axLog').classList.add('on');$('axLin').c
 $('axLin').onclick=()=>{logAxis=false;$('axLin').classList.add('on');$('axLog').classList.remove('on');draw();};
 draw();
 </script>
+<!-- LIVE_SITE_LINK -->
+<div style="margin:18px 0;padding:12px 16px;border:1px solid var(--border,#e2e7ee);border-radius:9px;background:var(--accent-soft,#eef4ff);font-size:13.5px;line-height:1.6">📊 <a href="https://models.specul.com/benchmark/" target="_blank" rel="noopener" style="color:var(--accent,#2563eb);font-weight:600">在线基准分析站 →</a>　更多更详细的对比分析：12 项基准独立交互页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明。</div>
 </body>
 </html>

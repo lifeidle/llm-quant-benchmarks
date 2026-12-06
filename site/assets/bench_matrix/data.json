@@ -1135,9 +1135,9 @@
       "group": "Inkling-2-Mini",
       "color": "#2f9e44",
       "provider": "ShinMegamiBoson",
-      "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。",
+      "protocol": "同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。",
       "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "caveat": "作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。",
+      "caveat": "作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。",
       "baselineLabel": "BF16 教师",
       "tests": [
         {
@@ -1145,7 +1145,7 @@
           "name": "GSM8K (200)",
           "unit": "%",
           "better": "high",
-          "base": 73.5,
+          "base": 94.0,
           "nameEn": "GSM8K (200)",
           "unitEn": "%"
         },
@@ -1154,7 +1154,7 @@
           "name": "HumanEval (164)",
           "unit": "%",
           "better": "high",
-          "base": 40.2,
+          "base": 89.6,
           "nameEn": "HumanEval (164)",
           "unitEn": "%"
         }
@@ -1164,77 +1164,89 @@
           "name": "BF16 教师",
           "tag": "基线",
           "size": 18.89,
-          "bpw": 16.0,
+          "bpw": 5.8,
           "scores": {
-            "gsm": 73.5,
-            "he": 40.2
+            "gsm": 94.0,
+            "he": 89.6
           },
           "nameEn": "BF16 teacher",
           "tagEn": "Baseline"
         },
         {
-          "name": "LAMQ 5.4GB",
+          "name": "LAMQ 12.8GB",
           "tag": "SQYFR",
-          "size": 5.38,
-          "bpw": 1.63,
+          "size": 12.74,
+          "bpw": 3.92,
           "scores": {
-            "gsm": 67.0,
-            "he": 36.6
+            "gsm": 94.5,
+            "he": 90.9
           },
-          "nameEn": "LAMQ 5.4GB",
+          "nameEn": "LAMQ 12.8GB",
           "tagEn": "SQYFR"
         },
         {
-          "name": "UD-IQ1_S",
-          "tag": "Unsloth",
-          "size": 7.76,
-          "bpw": 2.0,
+          "name": "LAMQ 11.2GB",
+          "tag": "SQYFR",
+          "size": 11.16,
+          "bpw": 3.43,
           "scores": {
-            "gsm": 63.5,
-            "he": 28.0
+            "gsm": 95.0,
+            "he": 88.4
           },
-          "nameEn": "UD-IQ1_S",
-          "tagEn": "Unsloth"
+          "nameEn": "LAMQ 11.2GB",
+          "tagEn": "SQYFR"
         },
         {
           "name": "LAMQ 8.9GB",
           "tag": "SQYFR",
-          "size": 8.87,
-          "bpw": 2.69,
+          "size": 8.85,
+          "bpw": 2.72,
           "scores": {
-            "gsm": 74.0,
-            "he": 35.4
+            "gsm": 95.0,
+            "he": 84.8
           },
           "nameEn": "LAMQ 8.9GB",
           "tagEn": "SQYFR"
         },
         {
-          "name": "UD-Q2_K_XL",
-          "tag": "Unsloth",
-          "size": 9.14,
-          "bpw": 2.0,
+          "name": "LAMQ 5.4GB",
+          "tag": "SQYFR",
+          "size": 5.38,
+          "bpw": 1.65,
           "scores": {
-            "gsm": 66.0,
-            "he": 29.9
+            "gsm": 92.5,
+            "he": 76.8
           },
-          "nameEn": "UD-Q2_K_XL",
-          "tagEn": "Unsloth"
+          "nameEn": "LAMQ 5.4GB",
+          "tagEn": "SQYFR"
         },
         {
-          "name": "UD-IQ3_XXS",
-          "tag": "Unsloth",
-          "size": 11.66,
-          "bpw": 3.0,
+          "name": "LAMQ 4.7GB",
+          "tag": "SQYFR",
+          "size": 4.72,
+          "bpw": 1.45,
           "scores": {
-            "gsm": 74.0,
-            "he": 41.5
+            "gsm": 90.5,
+            "he": 67.1
           },
-          "nameEn": "UD-IQ3_XXS",
-          "tagEn": "Unsloth"
+          "nameEn": "LAMQ 4.7GB",
+          "tagEn": "SQYFR"
+        },
+        {
+          "name": "LAMQ 3.9GB",
+          "tag": "SQYFR",
+          "size": 3.85,
+          "bpw": 1.18,
+          "scores": {
+            "gsm": 86.5,
+            "he": 59.2
+          },
+          "nameEn": "LAMQ 3.9GB",
+          "tagEn": "SQYFR"
         }
       ],
-      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164 items), greedy, reasoning off. Compares LAMQ's own 5.4/8.9GB builds with three Unsloth UD tiers; baseline is the BF16 teacher at 18.89GB.",
-      "caveatEn": "Single-author self-test with only 200/164 items, so results are noisy. The HF card also claims 92.5% GSM8K under a different thinking-token cap; do not mix the two.",
+      "protocolEn": "Same harness: GSM8K test[:200] and HumanEval (164), greedy; unmodified vs 960 thinking-token cap. This table uses the unmodified column against its own BF16 teacher (18.89 GB).",
+      "caveatEn": "Single-author self-test, only 200/164 items, noisy. The same card also lists a 960 thinking-token cap variant (e.g. 5.4GB at 93.5%/85.4%); this table uses the unmodified column only, never mixing the two.",
       "baselineLabelEn": "BF16 teacher"
     },
     {

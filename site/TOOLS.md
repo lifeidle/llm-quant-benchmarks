@@ -49,6 +49,8 @@ assets/test_explorer/data.json ──→ test-explorer-template.html ──→ t
 | 11 | `gen_benchmark_est.py` | bench + decision + test_explorer data | `assets/benchmark_est/` 48 张 SVG（12 基准 × 中英 × 明暗） | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
 | 12 | `gen_overview.py` | bench + decision + test_explorer data | `assets/overview/` 4 张 SVG（中英 × 明暗） | 综合选型总览：12 基准 × 4 模型分组柱状图 + 平均达成率排名，归一化到官方最高分=100 |
 | 13 | `gen_png.py` | 全部 SVG | 92 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 92 张 SVG 与 92 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
+| 14 | `sync_site_link.py` | 12 个 HTML + ABOUT.md | 在线基准分析站链接块 | 幂等注入 `https://models.specul.com/benchmark/` 到所有页面、模板与 Website 字段，标记注释防重复；生成器重跑后需再跑本脚本 |
+| 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
 
 ### 页面模板
 

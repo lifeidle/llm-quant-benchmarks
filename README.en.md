@@ -225,7 +225,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 |---|---|
 | [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
 | [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
-| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 18 source groups, 425 verifiable numbers, 6 documented gaps |
+| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 18 source groups, 427 verifiable numbers, 6 documented gaps |
 | [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
 | [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
 | [`site/ABOUT.md`](site/ABOUT.md) | Repository About / Topics metadata and keywords |
@@ -319,6 +319,7 @@ Only a tier-by-tier curve under the same model and the same protocol is a reliab
 - 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 70 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
 - 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 92 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
 - 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 4 models normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
+- 2026-12-06 re-audited all 18 source groups: 15 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).
 - All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
 
 **Cannot be filled (reasons recorded in the ledger)**

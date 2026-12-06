@@ -1186,6 +1186,288 @@ const DATA = {
       ]
     },
     {
+      "key": "gsm",
+      "name": "GSM8K",
+      "unit": "%",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Inkling-2-Mini"
+        ],
+        "modelCount": 1,
+        "seriesCount": 4,
+        "pointCount": 15,
+        "protocols": [
+          "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "Inkling-2-Mini · QUASAR-QAT"
+        ],
+        "protocolCount": 2
+      },
+      "note": "仅 Inkling，12 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，86–95%）两套口径——数值不可直接比，连线仅看各自趋势。",
+      "series": [
+        {
+          "id": "ink-quasar",
+          "model": "Inkling-2-Mini",
+          "label": "QUASAR-QAT",
+          "color": "#2f9e44",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "IQ3_XXS",
+              "size": 11.66,
+              "score": 96.8
+            },
+            {
+              "q": "Q3_K_M",
+              "size": 13.63,
+              "score": 97.0
+            },
+            {
+              "q": "IQ4_XS",
+              "size": 15.68,
+              "score": 97.3
+            },
+            {
+              "q": "Q4_K_M",
+              "size": 16.61,
+              "score": 96.7
+            },
+            {
+              "q": "Q4_K_XL",
+              "size": 17.63,
+              "score": 97.0
+            },
+            {
+              "q": "Q5_K_M",
+              "size": 19.37,
+              "score": 96.4
+            },
+            {
+              "q": "Q6_K",
+              "size": 21.83,
+              "score": 96.5
+            }
+          ]
+        },
+        {
+          "id": "ink-q8",
+          "model": "Inkling-2-Mini",
+          "label": "Q8_0 参考",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "Q8_0",
+              "size": 27.82,
+              "score": 96.9
+            }
+          ]
+        },
+        {
+          "id": "ink-bf16",
+          "model": "Inkling-2-Mini",
+          "label": "BF16 教师",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "points": [
+            {
+              "q": "BF16 教师",
+              "size": 18.89,
+              "score": 94.0
+            }
+          ]
+        },
+        {
+          "id": "ink-lamq",
+          "model": "Inkling-2-Mini",
+          "label": "LAMQ SQYFR",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": false,
+          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "points": [
+            {
+              "q": "LAMQ 3.9GB",
+              "size": 3.85,
+              "score": 86.5
+            },
+            {
+              "q": "LAMQ 4.7GB",
+              "size": 4.72,
+              "score": 90.5
+            },
+            {
+              "q": "LAMQ 5.4GB",
+              "size": 5.38,
+              "score": 92.5
+            },
+            {
+              "q": "LAMQ 8.9GB",
+              "size": 8.85,
+              "score": 95.0
+            },
+            {
+              "q": "LAMQ 11.2GB",
+              "size": 11.16,
+              "score": 95.0
+            },
+            {
+              "q": "LAMQ 12.8GB",
+              "size": 12.74,
+              "score": 94.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "he",
+      "name": "HumanEval",
+      "unit": "%",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Inkling-2-Mini"
+        ],
+        "modelCount": 1,
+        "seriesCount": 4,
+        "pointCount": 15,
+        "protocols": [
+          "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "Inkling-2-Mini · QUASAR-QAT"
+        ],
+        "protocolCount": 2
+      },
+      "note": "仅 Inkling，10 点，混 QUASAR(HumanEval+) 与 LAMQ(reasoning off,164题) 两套口径。",
+      "series": [
+        {
+          "id": "ink-quasar",
+          "model": "Inkling-2-Mini",
+          "label": "QUASAR-QAT",
+          "color": "#2f9e44",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "IQ3_XXS",
+              "size": 11.66,
+              "score": 91.5
+            },
+            {
+              "q": "Q3_K_M",
+              "size": 13.63,
+              "score": 93.3
+            },
+            {
+              "q": "IQ4_XS",
+              "size": 15.68,
+              "score": 93.3
+            },
+            {
+              "q": "Q4_K_M",
+              "size": 16.61,
+              "score": 95.7
+            },
+            {
+              "q": "Q4_K_XL",
+              "size": 17.63,
+              "score": 92.7
+            },
+            {
+              "q": "Q5_K_M",
+              "size": 19.37,
+              "score": 93.9
+            },
+            {
+              "q": "Q6_K",
+              "size": 21.83,
+              "score": 93.9
+            }
+          ]
+        },
+        {
+          "id": "ink-q8",
+          "model": "Inkling-2-Mini",
+          "label": "Q8_0 参考",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "Q8_0",
+              "size": 27.82,
+              "score": 94.5
+            }
+          ]
+        },
+        {
+          "id": "ink-bf16",
+          "model": "Inkling-2-Mini",
+          "label": "BF16 教师",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "points": [
+            {
+              "q": "BF16 教师",
+              "size": 18.89,
+              "score": 89.6
+            }
+          ]
+        },
+        {
+          "id": "ink-lamq",
+          "model": "Inkling-2-Mini",
+          "label": "LAMQ SQYFR",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": false,
+          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
+          "points": [
+            {
+              "q": "LAMQ 3.9GB",
+              "size": 3.85,
+              "score": 59.2
+            },
+            {
+              "q": "LAMQ 4.7GB",
+              "size": 4.72,
+              "score": 67.1
+            },
+            {
+              "q": "LAMQ 5.4GB",
+              "size": 5.38,
+              "score": 76.8
+            },
+            {
+              "q": "LAMQ 8.9GB",
+              "size": 8.85,
+              "score": 84.8
+            },
+            {
+              "q": "LAMQ 11.2GB",
+              "size": 11.16,
+              "score": 88.4
+            },
+            {
+              "q": "LAMQ 12.8GB",
+              "size": 12.74,
+              "score": 90.9
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "bfcl",
       "name": "BFCL v3 工具调用",
       "unit": "分",
@@ -1282,300 +1564,6 @@ const DATA = {
               "q": "UD-Q8_K_XL",
               "size": 40.5,
               "score": 0.87
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "gsm",
-      "name": "GSM8K",
-      "unit": "%",
-      "better": "high",
-      "coverage": {
-        "models": [
-          "Inkling-2-Mini"
-        ],
-        "modelCount": 1,
-        "seriesCount": 5,
-        "pointCount": 14,
-        "protocols": [
-          "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "Inkling-2-Mini · QUASAR-QAT"
-        ],
-        "protocolCount": 2
-      },
-      "note": "仅 Inkling，10 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，63–74%）两套口径——数值不可直接比，连线仅看各自趋势。",
-      "series": [
-        {
-          "id": "ink-quasar",
-          "model": "Inkling-2-Mini",
-          "label": "QUASAR-QAT",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
-          "points": [
-            {
-              "q": "IQ3_XXS",
-              "size": 11.66,
-              "score": 96.8
-            },
-            {
-              "q": "Q3_K_M",
-              "size": 13.63,
-              "score": 97.0
-            },
-            {
-              "q": "IQ4_XS",
-              "size": 15.68,
-              "score": 97.3
-            },
-            {
-              "q": "Q4_K_M",
-              "size": 16.61,
-              "score": 96.7
-            },
-            {
-              "q": "Q4_K_XL",
-              "size": 17.63,
-              "score": 97.0
-            },
-            {
-              "q": "Q5_K_M",
-              "size": 19.37,
-              "score": 96.4
-            },
-            {
-              "q": "Q6_K",
-              "size": 21.83,
-              "score": 96.5
-            }
-          ]
-        },
-        {
-          "id": "ink-q8",
-          "model": "Inkling-2-Mini",
-          "label": "Q8_0 参考",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
-          "points": [
-            {
-              "q": "Q8_0",
-              "size": 27.82,
-              "score": 96.9
-            }
-          ]
-        },
-        {
-          "id": "ink-bf16",
-          "model": "Inkling-2-Mini",
-          "label": "BF16 教师",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "BF16 教师",
-              "size": 18.89,
-              "score": 73.5
-            }
-          ]
-        },
-        {
-          "id": "ink-lamq",
-          "model": "Inkling-2-Mini",
-          "label": "LAMQ SQYFR",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "LAMQ 5.4GB",
-              "size": 5.38,
-              "score": 67.0
-            },
-            {
-              "q": "LAMQ 8.9GB",
-              "size": 8.87,
-              "score": 74.0
-            }
-          ]
-        },
-        {
-          "id": "ink-ud",
-          "model": "Inkling-2-Mini",
-          "label": "Unsloth UD 3.1",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "UD-IQ1_S",
-              "size": 7.76,
-              "score": 63.5
-            },
-            {
-              "q": "UD-Q2_K_XL",
-              "size": 9.14,
-              "score": 66.0
-            },
-            {
-              "q": "UD-IQ3_XXS",
-              "size": 11.66,
-              "score": 74.0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "he",
-      "name": "HumanEval",
-      "unit": "%",
-      "better": "high",
-      "coverage": {
-        "models": [
-          "Inkling-2-Mini"
-        ],
-        "modelCount": 1,
-        "seriesCount": 5,
-        "pointCount": 14,
-        "protocols": [
-          "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "Inkling-2-Mini · QUASAR-QAT"
-        ],
-        "protocolCount": 2
-      },
-      "note": "仅 Inkling，10 点，混 QUASAR(HumanEval+) 与 LAMQ(reasoning off,164题) 两套口径。",
-      "series": [
-        {
-          "id": "ink-quasar",
-          "model": "Inkling-2-Mini",
-          "label": "QUASAR-QAT",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
-          "points": [
-            {
-              "q": "IQ3_XXS",
-              "size": 11.66,
-              "score": 91.5
-            },
-            {
-              "q": "Q3_K_M",
-              "size": 13.63,
-              "score": 93.3
-            },
-            {
-              "q": "IQ4_XS",
-              "size": 15.68,
-              "score": 93.3
-            },
-            {
-              "q": "Q4_K_M",
-              "size": 16.61,
-              "score": 95.7
-            },
-            {
-              "q": "Q4_K_XL",
-              "size": 17.63,
-              "score": 92.7
-            },
-            {
-              "q": "Q5_K_M",
-              "size": 19.37,
-              "score": 93.9
-            },
-            {
-              "q": "Q6_K",
-              "size": 21.83,
-              "score": 93.9
-            }
-          ]
-        },
-        {
-          "id": "ink-q8",
-          "model": "Inkling-2-Mini",
-          "label": "Q8_0 参考",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
-          "points": [
-            {
-              "q": "Q8_0",
-              "size": 27.82,
-              "score": 94.5
-            }
-          ]
-        },
-        {
-          "id": "ink-bf16",
-          "model": "Inkling-2-Mini",
-          "label": "BF16 教师",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "BF16 教师",
-              "size": 18.89,
-              "score": 40.2
-            }
-          ]
-        },
-        {
-          "id": "ink-lamq",
-          "model": "Inkling-2-Mini",
-          "label": "LAMQ SQYFR",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "LAMQ 5.4GB",
-              "size": 5.38,
-              "score": 36.6
-            },
-            {
-              "q": "LAMQ 8.9GB",
-              "size": 8.87,
-              "score": 35.4
-            }
-          ]
-        },
-        {
-          "id": "ink-ud",
-          "model": "Inkling-2-Mini",
-          "label": "Unsloth UD 3.1",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "UD-IQ1_S",
-              "size": 7.76,
-              "score": 28.0
-            },
-            {
-              "q": "UD-Q2_K_XL",
-              "size": 9.14,
-              "score": 29.9
-            },
-            {
-              "q": "UD-IQ3_XXS",
-              "size": 11.66,
-              "score": 41.5
             }
           ]
         }
@@ -2396,6 +2384,7 @@ const DATA = {
 
 
 
+
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let cur = DATA.metrics[0], logAxis = true, hidden = new Set();
@@ -2550,5 +2539,7 @@ $('axLog').onclick=()=>{ logAxis=true; $('axLog').classList.add('on'); $('axLin'
 $('axLin').onclick=()=>{ logAxis=false; $('axLin').classList.add('on'); $('axLog').classList.remove('on'); draw(); };
 initSel(); draw();
 </script>
+<!-- LIVE_SITE_LINK -->
+<div style="margin:18px 0;padding:12px 16px;border:1px solid var(--border,#e2e7ee);border-radius:9px;background:var(--accent-soft,#eef4ff);font-size:13.5px;line-height:1.6">📊 <a href="https://models.specul.com/benchmark/" target="_blank" rel="noopener" style="color:var(--accent,#2563eb);font-weight:600">在线基准分析站 →</a>　更多更详细的对比分析：12 项基准独立交互页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明。</div>
 </body>
 </html>

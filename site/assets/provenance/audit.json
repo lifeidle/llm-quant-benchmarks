@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-06",
+  "method": "逐组访问发布方原始页面（HuggingFace 模型卡直连 / qwak 只读镜像 / Unsloth 官方文档），把本地 JSON 的每个数值与原文表格逐项比对。KLD 按数值容差匹配，top-1 与任务分按原文精度核对。",
+  "method_en": "Visited every publisher's original page (HuggingFace model cards via direct or read-only mirror, Unsloth official docs) and compared each local JSON value against the source table. KLD matched with numeric tolerance; top-1 and task scores checked at source precision.",
+  "summary": {
+    "sources_total": 18,
+    "sources_exact": 15,
+    "sources_precision_fixed": 1,
+    "sources_corrected": 1,
+    "sources_unverifiable": 1,
+    "values_checked": 427
+  },
+  "exact": [
+    {
+      "id": "qwen4-ud31",
+      "name": "Qwen4 · Unsloth UD v3.1",
+      "n": 21,
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "note": "KLD / Top-1 / Accuracy 三列逐档与官方表一致",
+      "noteEn": "KLD / Top-1 / Accuracy columns match the official table tier by tier",
+      "nameEn": "Qwen4 · Unsloth UD v3.1"
+    },
+    {
+      "id": "qwen4-ngquocvinh",
+      "name": "Qwen4 · ngquocvinh imatrix",
+      "n": 29,
+      "source": "https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF",
+      "note": "29 档 KLD/Top-1 全部匹配",
+      "noteEn": "All 29 tiers of KLD/Top-1 matched",
+      "nameEn": "Qwen4 · ngquocvinh imatrix"
+    },
+    {
+      "id": "qwen4-bartowski",
+      "name": "Qwen4 · bartowski imatrix",
+      "n": 24,
+      "source": "https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF",
+      "note": "24 档 KLD/Top-1 全部匹配",
+      "noteEn": "All 24 tiers of KLD/Top-1 matched",
+      "nameEn": "Qwen4 · bartowski imatrix"
+    },
+    {
+      "id": "q27-ad",
+      "name": "Qwen3.8-27B · AtomicChat AD",
+      "n": 10,
+      "source": "https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF",
+      "note": "10 档 KLD/Top-1 全部匹配",
+      "noteEn": "All 10 tiers of KLD/Top-1 matched",
+      "nameEn": "Qwen3.8-27B · AtomicChat AD"
+    },
+    {
+      "id": "q27-sinq",
+      "name": "Qwen3.8-27B · SINQ",
+      "n": 12,
+      "source": "https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ",
+      "note": "12 档 KLD/Top-1 全部匹配",
+      "noteEn": "All 12 tiers of KLD/Top-1 matched",
+      "nameEn": "Qwen3.8-27B · SINQ"
+    },
+    {
+      "id": "ink-ad",
+      "name": "Inkling · AtomicChat AD",
+      "n": 9,
+      "source": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
+      "note": "9 档全部匹配",
+      "noteEn": "All 9 tiers matched",
+      "nameEn": "Inkling · AtomicChat AD"
+    },
+    {
+      "id": "ink-quasar",
+      "name": "Inkling · QUASAR QAT",
+      "n": 12,
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "note": "12 档 KLD/Top-1 全部匹配",
+      "noteEn": "All 12 tiers of KLD/Top-1 matched",
+      "nameEn": "Inkling · QUASAR QAT"
+    },
+    {
+      "id": "ink-unsloth-ud31",
+      "name": "Inkling · Unsloth UD v3.1",
+      "n": 9,
+      "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "note": "9 档全部匹配",
+      "noteEn": "All 9 tiers matched",
+      "nameEn": "Inkling · Unsloth UD v3.1"
+    },
+    {
+      "id": "qwen4-official",
+      "name": "Qwen 官方四模型 12 项基准",
+      "n": 48,
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "note": "4 模型 × 12 项共 48 个分数全部与官方表一致",
+      "noteEn": "All 48 scores (4 models x 12 benchmarks) match the official table",
+      "nameEn": "Qwen official four-model 12 benchmarks"
+    },
+    {
+      "id": "q27-gsq",
+      "name": "27B · ISTA GSQ-RCO 面板",
+      "n": 56,
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "note": "8 档 × 7 项全部匹配",
+      "noteEn": "All 56 values (8 tiers x 7 tests) matched",
+      "nameEn": "27B · ISTA GSQ-RCO panel"
+    },
+    {
+      "id": "flash-gsq",
+      "name": "Flash-Next · ISTA GSQ-RCO 面板",
+      "n": 24,
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "note": "5 档 × 5 项全部匹配，IQ3_S 的 zs 空缺对应官方 n/a",
+      "noteEn": "All 24 values (5 tiers x 5 tests) matched; IQ3_S blank zs = official n/a",
+      "nameEn": "Flash-Next · ISTA GSQ-RCO panel"
+    },
+    {
+      "id": "ink-quasar-panel",
+      "name": "Inkling · QUASAR 六项面板",
+      "n": 48,
+      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
+      "note": "8 档 × 6 项全部匹配",
+      "noteEn": "All 48 values (8 tiers x 6 tests) matched",
+      "nameEn": "Inkling · QUASAR 6-task panel"
+    },
+    {
+      "id": "q27-klx",
+      "name": "27B · KLX 面板",
+      "n": 18,
+      "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+      "note": "6 档 × 3 项全部匹配",
+      "noteEn": "All 18 values (6 tiers x 3 tests) matched",
+      "nameEn": "27B · KLX panel"
+    },
+    {
+      "id": "panel-qwen4-ud",
+      "name": "Qwen4 · Unsloth 4-Bench/BFCL/视觉",
+      "n": 66,
+      "source": "https://unsloth.ai/docs/models/qwen4",
+      "note": "22 档 × 3 类全部匹配",
+      "noteEn": "All 66 values (22 tiers x 3 families) matched",
+      "nameEn": "Qwen4 · Unsloth 4-Bench/BFCL/Vision"
+    },
+    {
+      "id": "fn-gsq-fidelity",
+      "name": "Flash-Next · ISTA GSQ-RCO 保真度",
+      "n": 4,
+      "source": "https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "note": "4 档 KLD/任务均分全部匹配",
+      "noteEn": "All 4 tiers of KLD/task-mean matched",
+      "nameEn": "Flash-Next · ISTA GSQ-RCO fidelity"
+    }
+  ],
+  "fixed": [
+    {
+      "id": "fn-ud31",
+      "name": "Flash-Next · Unsloth D3.1 保真度",
+      "source": "https://www.unsloth.ai/docs/zh/mo-xing/qwen3.8-next",
+      "before": "Top-1 截断 2 位（77.33）、KLD 截断 5 位",
+      "after": "官方 3 位 Top-1（77.325）与 6 位 KLD（0.396070），10 档全部改为官方精确值",
+      "impact": "仅用于质量曲线，不参与估算分；已重跑生成器",
+      "beforeEn": "Top-1 truncated to 2 decimals (77.33), KLD to 5 decimals",
+      "afterEn": "Official 3-decimal Top-1 (77.325) and 6-decimal KLD (0.396070); all 10 tiers replaced with official precise values",
+      "impactEn": "Used in quality curves only, not in estimated scores; generators rerun",
+      "nameEn": "Flash-Next · Unsloth D3.1 fidelity"
+    }
+  ],
+  "corrected": [
+    {
+      "id": "ink-lamq",
+      "name": "Inkling · LookAtMyQuant 面板",
+      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
+      "before": "6 行含 3 行 Unsloth UD 对比，基线 73.5/40.2，全部数值在官方原文中不存在",
+      "after": "按官方 unmodified 列重建为 7 行 LAMQ 自研档，基线 94.0/89.6；移除无出处的 UD 对比行",
+      "impact": "影响 GSM8K/HumanEval 面板与相关文案；已重跑全部生成器；不影响四模型综合估算",
+      "beforeEn": "6 rows including 3 fabricated Unsloth UD comparison rows; baseline 73.5/40.2, none of the values exist in the official source",
+      "afterEn": "Rebuilt as 7 LAMQ in-house tiers from the official unmodified column, baseline 94.0/89.6; removed unsourced UD comparison rows",
+      "impactEn": "Affects GSM8K/HumanEval panels and related text; all generators rerun; four-model overview estimates unaffected",
+      "nameEn": "Inkling · LookAtMyQuant panel"
+    }
+  ],
+  "unverifiable": [
+    {
+      "id": "q27-superalesha",
+      "name": "27B · superalesha 300 任务 + Agentic",
+      "source": "https://vramcalculator.com/qwen-3-8-27b-quantization",
+      "reason": "站点有 Cloudflare 人机验证，直连与只读镜像均无法取得原文；数值保留但在台账标注「未能独立核实」，引用需谨慎",
+      "reasonEn": "Cloudflare bot check blocks both direct access and read-only mirrors; values retained but flagged \"not independently verified\" in the ledger — cite with caution",
+      "nameEn": "27B · superalesha 300-task + Agentic"
+    }
+  ]
+}

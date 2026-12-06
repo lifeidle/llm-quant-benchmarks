@@ -89,13 +89,14 @@
 <circle cx="278.7" cy="147.6" r="3" fill="#4cc9f0"><title>Qwen3.8-27B / UD-Q4_K_XL / 17.6GB / fidelity 99.1% / estimated 88.4</title></circle>
 <circle cx="333.7" cy="138.2" r="3" fill="#4cc9f0"><title>Qwen3.8-27B / UD-Q6_K_M / 23.1GB / fidelity 100.6% / estimated 89.8</title></circle>
 <circle cx="392.6" cy="134.2" r="3" fill="#4cc9f0"><title>Qwen3.8-27B / FP8 / 30.9GB / fidelity 101.2% / estimated 90.3</title></circle>
-<path d="M 92.0,213.4 L 112.9,297.0 L 139.9,194.5 L 146.0,271.4 L 195.3,146.4 L 195.3,163.8 L 226.9,161.5 L 255.3,161.2 L 266.9,160.5 L 279.0,160.7 L 298.1,163.1 L 322.3,161.4" fill="none" stroke="#51cf66" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="92.0" cy="213.4" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 5.4GB / 5.38GB / fidelity 91.1% / estimated 79.2</title></circle>
-<circle cx="112.9" cy="297.0" r="3" fill="#51cf66"><title>Inkling2 Mini / UD-IQ1_S / 7.76GB / fidelity 77.6% / estimated 67.4</title></circle>
-<circle cx="139.9" cy="194.5" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 8.9GB / 8.87GB / fidelity 94.2% / estimated 81.8</title></circle>
-<circle cx="146.0" cy="271.4" r="3" fill="#51cf66"><title>Inkling2 Mini / UD-Q2_K_XL / 9.14GB / fidelity 81.7% / estimated 71.0</title></circle>
-<circle cx="195.3" cy="146.4" r="3" fill="#51cf66"><title>Inkling2 Mini / UD-IQ3_XXS / 11.66GB / fidelity 102.0% / estimated 88.6</title></circle>
+<path d="M 92.0,294.5 L 92.0,251.7 L 92.0,208.9 L 139.5,172.0 L 186.4,159.3 L 195.3,163.8 L 213.2,152.3 L 226.9,161.5 L 255.3,161.2 L 266.9,160.5 L 279.0,160.7 L 298.1,163.1 L 322.3,161.4" fill="none" stroke="#51cf66" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="92.0" cy="294.5" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 3.9GB / 3.85GB / fidelity 78.0% / estimated 67.8</title></circle>
+<circle cx="92.0" cy="251.7" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 4.7GB / 4.72GB / fidelity 84.9% / estimated 73.8</title></circle>
+<circle cx="92.0" cy="208.9" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 5.4GB / 5.38GB / fidelity 91.8% / estimated 79.8</title></circle>
+<circle cx="139.5" cy="172.0" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 8.9GB / 8.85GB / fidelity 97.8% / estimated 85.0</title></circle>
+<circle cx="186.4" cy="159.3" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 11.2GB / 11.16GB / fidelity 99.9% / estimated 86.8</title></circle>
 <circle cx="195.3" cy="163.8" r="3" fill="#51cf66"><title>Inkling2 Mini / IQ3_XXS / 11.66GB / fidelity 99.1% / estimated 86.1</title></circle>
+<circle cx="213.2" cy="152.3" r="3" fill="#51cf66"><title>Inkling2 Mini / LAMQ 12.8GB / 12.74GB / fidelity 101.0% / estimated 87.8</title></circle>
 <circle cx="226.9" cy="161.5" r="3" fill="#51cf66"><title>Inkling2 Mini / Q3_K_M / 13.63GB / fidelity 99.5% / estimated 86.5</title></circle>
 <circle cx="255.3" cy="161.2" r="3" fill="#51cf66"><title>Inkling2 Mini / IQ4_XS / 15.68GB / fidelity 99.5% / estimated 86.5</title></circle>
 <circle cx="266.9" cy="160.5" r="3" fill="#51cf66"><title>Inkling2 Mini / Q4_K_M / 16.61GB / fidelity 99.7% / estimated 86.6</title></circle>

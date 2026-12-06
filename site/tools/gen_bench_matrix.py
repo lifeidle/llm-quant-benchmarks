@@ -257,7 +257,7 @@ def gen_doc(zh):
         L += ['', '## 结论速览', '',
               '- **4bit 是拐点**：27B 的 GSQ IQ3_S（3.5bpw, 11.8GB）在 AIME25/LCB 上与 BF16 完全持平；Flash-Next IQ3_S 三项任务均值 93.26 反超 BF16 93.12。',
               '- **同体积差 10 分**：27B 同为 8.4GB，GSQ IQ2_XS 的 AIME25 96.67 对 UD-IQ2_S 86.67（但双方对测试口径有公开争议）。',
-              '- **小模型别压太狠**：Inkling 5.4GB 的 HumanEval 36.6% 对 BF16 40.2%，而 Unsloth 7.76GB IQ1_S 只有 28%；但 3bit IQ3_XXS 反而 41.5% 略超教师。',
+              '- **小模型别压太狠**：Inkling LAMQ 5.4GB 的 HumanEval 76.8% 对 BF16 89.6%，8.9GB 保持在 84.8%；这是同一 harness 的 unmodified 口径。',
               '- **1bit 不是压缩**：27B UD-IQ1_M 6.7GB 通过率 43.0%，BF16 是 80.3%（p<0.0001）。',
               '- **个人仓库有亮点**：KLX IQ3_XXS 10.93GB 在 IFEval 上 94.3 反超 BF16 93.4；LAMQ 8.9GB 在 GSM8K 追平 BF16。',
               '- **原模型对比**：Qwen4-35B-A3B 在 DeepSWE/NL2Repo/Work360 领先；Flash-Next 在 Terminal Bench/FrontierCode/GPQA/Elo 领先。']
@@ -268,7 +268,7 @@ def gen_doc(zh):
         L += ['', '## Takeaways', '',
               '- **4-bit is the knee**: 27B GSQ IQ3_S (3.5bpw, 11.8GB) matches BF16 exactly on AIME25/LCB; Flash-Next IQ3_S task mean 93.26 edges out BF16 93.12.',
               '- **10 points at the same size**: at 8.4GB, 27B GSQ IQ2_XS scores 96.67 AIME25 vs UD-IQ2_S 86.67 (both sides dispute the harness).',
-              '- **Don\'t crush small models**: Inkling 5.4GB HumanEval 36.6% vs BF16 40.2%, Unsloth 7.76GB IQ1_S only 28%; 3-bit IQ3_XXS hits 41.5%, just above the teacher.',
+              '- **Don\'t crush small models**: Inkling LAMQ 5.4GB HumanEval 76.8% vs BF16 89.6%, 8.9GB holds 84.8%; same-harness unmodified column only.',
               '- **1-bit is not compression**: 27B UD-IQ1_M at 6.7GB scores 43.0% pass vs BF16 80.3% (p<0.0001).',
               '- **Personal repos shine**: KLX IQ3_XXS 10.93GB beats BF16 on IFEval (94.3 vs 93.4); LAMQ 8.9GB ties BF16 on GSM8K.',
               '- **Original models**: Qwen4-35B-A3B leads on DeepSWE/NL2Repo/Work360; Flash-Next leads on Terminal Bench/FrontierCode/GPQA/Elo.']

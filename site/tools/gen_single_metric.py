@@ -27,7 +27,6 @@ def series_of(panel_id, row):
     if panel_id == 'ink-lamq':
         if tag == '基线': return ('ink-bf16', 'Inkling-2-Mini', 'BF16 教师', '#2f9e44', True, True)
         if tag == 'SQYFR': return ('ink-lamq', 'Inkling-2-Mini', 'LAMQ SQYFR', '#2f9e44', True, False)
-        if tag == 'Unsloth': return ('ink-ud', 'Inkling-2-Mini', 'Unsloth UD 3.1', '#2f9e44', False, False)
     if panel_id == 'q27-klx':
         if tag == '基线': return ('q27-bf16', 'Qwen3.8-27B', 'BF16 原权重', '#1c7ed6', True, True)
         return ('q27-klx', 'Qwen3.8-27B', 'KLX GGUF', '#1c7ed6', True, False)
@@ -61,7 +60,7 @@ META = {
     'vis':   ('视觉 3 项总分', '分', 'high',
               '仅 Qwen4，8 点（仅 Q4 及以上档），基线为 UD-Q8_K_XL。'),
     'gsm':   ('GSM8K', '%', 'high',
-              '仅 Inkling，10 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，63–74%）两套口径——数值不可直接比，连线仅看各自趋势。'),
+              '仅 Inkling，12 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，86–95%）两套口径——数值不可直接比，连线仅看各自趋势。'),
     'mmlu':  ('MMLU-Pro', '分', 'high',
               '仅 Inkling QUASAR，4 点（IQ3_XXS / Q3_K_M / IQ4_XS / Q8_0）。'),
     'ifeval':('IFEval', '分', 'high',

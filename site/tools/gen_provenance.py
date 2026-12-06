@@ -202,6 +202,54 @@ def gaps_md(en=False):
         out.append(f"### {g.get('modelEn', g['model']) if en else g['model']} · {title}\n\n- {'Status' if en else '状态'}: {g['statusEn'] if en else g['status']}\n- {'Reason' if en else '原因'}: {reason}\n- {'Source' if en else '出处'}: {g['source']}\n" + (f"- {'Alternative' if en else '替代'}: {alt}\n" if alt else ''))
     return '\n'.join(out)
 
+# ---- Independent re-audit (2026-12-06) -------------------------------------
+AUDIT = json.load(io.open(os.path.join(OUT, 'audit.json'), encoding='utf-8'))
+
+def audit_md(en=False):
+    s = AUDIT['summary']
+    if not en:
+        out = [f"## 逐项复核（{AUDIT['date']}）", '',
+               f"> 复核方法：{AUDIT['method']}", '',
+               f"共复核 {s['sources_total']} 组数据源：{s['sources_exact']} 组数值完全一致，"
+               f"{s['sources_precision_fixed']} 组修正末位精度，{s['sources_corrected']} 组重建错误数据，"
+               f"{s['sources_unverifiable']} 组无法独立核实。", '',
+               '### 完全一致', '']
+        for x in AUDIT['exact']:
+            out.append(f"- `{x['id']}` {x['name']}（{x['n']} 值）— {x['note']} · [出处]({x['source']})")
+        out += ['', '### 已修正', '']
+        for x in AUDIT['fixed'] + AUDIT['corrected']:
+            out.append(f"- `{x['id']}` {x['name']}：原为「{x['before']}」；现为「{x['after']}」。{x['impact']} · [出处]({x['source']})")
+        out += ['', '### 未能独立核实', '']
+        for x in AUDIT['unverifiable']:
+            out.append(f"- `{x['id']}` {x['name']}：{x['reason']} · [出处]({x['source']})")
+    else:
+        out = [f"## Independent re-audit ({AUDIT['date']})", '',
+               f"> Method: {AUDIT['method_en'] if 'method_en' in AUDIT else AUDIT['method']}", '',
+               f"Of {s['sources_total']} sources: {s['sources_exact']} matched exactly, "
+               f"{s['sources_precision_fixed']} precision-corrected, {s['sources_corrected']} rebuilt, "
+               f"{s['sources_unverifiable']} not independently verifiable.", '',
+               '### Exact matches', '']
+        for x in AUDIT['exact']:
+            out.append(f"- `{x['id']}` {x.get('nameEn', x['name'])} ({x['n']} values) — {x.get('noteEn', x['note'])} · [source]({x['source']})")
+        out += ['', '### Corrections', '']
+        for x in AUDIT['fixed'] + AUDIT['corrected']:
+            out.append(f"- `{x['id']}` {x.get('nameEn', x['name'])}: was [{x.get('beforeEn', x['before'])}], now [{x.get('afterEn', x['after'])}]. {x.get('impactEn', x['impact'])} · [source]({x['source']})")
+        out += ['', '### Not independently verified', '']
+        for x in AUDIT['unverifiable']:
+            out.append(f"- `{x['id']}` {x.get('nameEn', x['name'])}: {x.get('reasonEn', x['reason'])} · [source]({x['source']})")
+    return '\n'.join(out) + '\n'
+
+AUDIT_ROWS = ''
+for x in AUDIT['exact']:
+    AUDIT_ROWS += (f"<div class='chip ok'>✓ 一致</div> <b>{x['id']}</b> — {x['name']}（{x['n']} 值）"
+                   f" · <a href='{x['source']}' target='_blank' rel='noopener'>出处</a><br>")
+for x in AUDIT['fixed'] + AUDIT['corrected']:
+    AUDIT_ROWS += (f"<div class='chip warn'>修正</div> <b>{x['id']}</b> — {x['name']}：{x['after']}"
+                   f" · <a href='{x['source']}' target='_blank' rel='noopener'>出处</a><br>")
+for x in AUDIT['unverifiable']:
+    AUDIT_ROWS += (f"<div class='chip warn'>待核</div> <b>{x['id']}</b> — {x['name']}：{x['reason']}"
+                   f" · <a href='{x['source']}' target='_blank' rel='noopener'>出处</a><br>")
+
 zh_md = f"""# LLM Quant Benchmarks · 数据来源台账
 
 > 采集日期：{DATE} · 共 {len(entries)} 组数据、{n_numeric} 个可核对数值、{len(gaps)} 项缺口说明 · 交互版见 [sources.html](sources.html)
@@ -224,6 +272,7 @@ zh_md = f"""# LLM Quant Benchmarks · 数据来源台账
 
 {gaps_md(False)}
 
+{audit_md(False)}
 ## 口径提醒
 
 - Top-1 只看单 token argmax，不能代表推理能力；
@@ -256,6 +305,7 @@ Each row is one publisher + one protocol + one source table. The coverage column
 
 {gaps_md(True)}
 
+{audit_md(True)}
 ## Caveats
 
 - Top-1 is single-token argmax agreement and does not measure reasoning quality;
@@ -345,6 +395,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid va
 </table></div>
 </div>
 <div class="card"><h2>未能补齐的缺口 · Gaps</h2>__GAPS_HTML__</div>
+<div class="card"><h2>逐项复核 · Re-audit __DATE__</h2><div class="note">__AUDIT_SUMMARY__</div><div style="margin-top:12px">__AUDIT_ROWS__</div></div>
 <footer>数据核对 __DATE__ · 引用数字请以「原始出处」链接为准 · 文本版 <a href="SOURCES.md">SOURCES.md</a> / <a href="SOURCES.en.md">English</a></footer>
 </div>
 <script>
@@ -366,6 +417,11 @@ html = (html.replace('__DATE__', DATE)
         .replace('__QUANTS__', str(sum(len(f['points']) for m in q['models'] for f in m['families'])))
         .replace('__ROWS__', '\n'.join(rows))
         .replace('__GAPS_HTML__', '\n'.join(gap_rows))
+        .replace('__AUDIT_SUMMARY__', f"{AUDIT['summary']['sources_exact']} 组完全一致 / "
+                  f"{AUDIT['summary']['sources_precision_fixed']} 组精度修正 / "
+                  f"{AUDIT['summary']['sources_corrected']} 组重建 / "
+                  f"{AUDIT['summary']['sources_unverifiable']} 组待核 · 方法：{AUDIT['method']}")
+        .replace('__AUDIT_ROWS__', AUDIT_ROWS)
         .replace('__PAYLOAD__', payload))
 io.open(os.path.join(ROOT, 'sources.html'), 'w', encoding='utf-8').write(html)
 print('ledger entries', len(entries), 'values', n_numeric, 'gaps', len(gaps))

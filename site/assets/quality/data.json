@@ -950,69 +950,69 @@
         {
           "id": "fn-ud31",
           "name": "Unsloth D3.1",
-          "protocol": "BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)",
-          "source": "https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs",
+          "protocol": "BF16 full reference; mean KLD & Top-1 recovery over 10 quants (official qwen3.8-next table, 3-dec top-1 / 6-dec KLD)",
+          "source": "https://www.unsloth.ai/docs/zh/mo-xing/qwen3.8-next",
           "size_basis": "total size incl. n-gram shard",
           "points": [
             {
               "q": "IQ1_S",
               "gb": 72.5,
-              "top1": 77.33,
+              "top1": 77.325,
               "kld": 0.39607
             },
             {
               "q": "IQ1_M",
               "gb": 74.5,
-              "top1": 79.69,
-              "kld": 0.31474
+              "top1": 79.691,
+              "kld": 0.314739
             },
             {
               "q": "Q2_K_XL",
               "gb": 78.9,
-              "top1": 82.72,
-              "kld": 0.22461
+              "top1": 82.715,
+              "kld": 0.224607
             },
             {
               "q": "IQ3_XXS",
               "gb": 82.0,
-              "top1": 85.41,
+              "top1": 85.414,
               "kld": 0.16512
             },
             {
               "q": "Q3_K_XL",
               "gb": 90.0,
-              "top1": 88.32,
-              "kld": 0.1065
+              "top1": 88.315,
+              "kld": 0.106504
             },
             {
               "q": "IQ4_XS",
               "gb": 93.7,
-              "top1": 89.55,
+              "top1": 89.554,
               "kld": 0.08363
             },
             {
               "q": "Q4_K_XL",
               "gb": 111.3,
-              "top1": 92.26,
-              "kld": 0.04689
+              "top1": 92.255,
+              "kld": 0.046893
             },
             {
               "q": "Q5_K_XL",
               "gb": 158.3,
               "top1": 93.68,
-              "kld": 0.03042
+              "kld": 0.030415
             },
             {
               "q": "Q6_K_XL",
               "gb": 169.2,
-              "top1": 94.09,
-              "kld": 0.02709
+              "top1": 94.089,
+              "kld": 0.027091
             },
             {
               "q": "Q8_0",
               "gb": 188.2,
-              "top1": 94.12,
-              "kld": 0.02657
+              "top1": 94.122,
+              "kld": 0.026574
             }
           ],
           "collected": "2026-12-06"

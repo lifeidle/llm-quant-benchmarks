@@ -159,15 +159,15 @@
 <circle cx="269.6" cy="473.3" r="3.2" fill="#2f9e44"><title>Inkling-2-Mini / Unsloth UD v3.1 / UD-Q4_K_XL / 17.63 GB / kld=0.0107</title></circle>
 <path d="M 520.9,158.8 L 525.8,225.2 L 536.0,298.7 L 542.8,347.3 L 559.4,395.1 L 566.5,413.8 L 597.1,443.7 L 659.8,457.2 L 671.6,459.9 L 690.5,460.3" fill="none" stroke="#7048e8" stroke-width="2.2" stroke-linejoin="round"/>
 <circle cx="520.9" cy="158.8" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / IQ1_S / 72.5 GB / kld=0.39607</title></circle>
-<circle cx="525.8" cy="225.2" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / IQ1_M / 74.5 GB / kld=0.31474</title></circle>
-<circle cx="536.0" cy="298.7" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q2_K_XL / 78.9 GB / kld=0.22461</title></circle>
+<circle cx="525.8" cy="225.2" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / IQ1_M / 74.5 GB / kld=0.314739</title></circle>
+<circle cx="536.0" cy="298.7" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q2_K_XL / 78.9 GB / kld=0.224607</title></circle>
 <circle cx="542.8" cy="347.3" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / IQ3_XXS / 82.0 GB / kld=0.16512</title></circle>
-<circle cx="559.4" cy="395.1" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q3_K_XL / 90.0 GB / kld=0.1065</title></circle>
+<circle cx="559.4" cy="395.1" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q3_K_XL / 90.0 GB / kld=0.106504</title></circle>
 <circle cx="566.5" cy="413.8" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / IQ4_XS / 93.7 GB / kld=0.08363</title></circle>
-<circle cx="597.1" cy="443.7" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q4_K_XL / 111.3 GB / kld=0.04689</title></circle>
-<circle cx="659.8" cy="457.2" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q5_K_XL / 158.3 GB / kld=0.03042</title></circle>
-<circle cx="671.6" cy="459.9" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q6_K_XL / 169.2 GB / kld=0.02709</title></circle>
-<circle cx="690.5" cy="460.3" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q8_0 / 188.2 GB / kld=0.02657</title></circle>
+<circle cx="597.1" cy="443.7" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q4_K_XL / 111.3 GB / kld=0.046893</title></circle>
+<circle cx="659.8" cy="457.2" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q5_K_XL / 158.3 GB / kld=0.030415</title></circle>
+<circle cx="671.6" cy="459.9" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q6_K_XL / 169.2 GB / kld=0.027091</title></circle>
+<circle cx="690.5" cy="460.3" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / Unsloth D3.1 / Q8_0 / 188.2 GB / kld=0.026574</title></circle>
 <path d="M 505.3,135.7 L 509.6,203.5 L 528.9,286.1 L 546.3,363.9" fill="none" stroke="#7048e8" stroke-width="2.2" stroke-dasharray="6,4" stroke-linejoin="round"/>
 <circle cx="505.3" cy="135.7" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / ISTA GSQ-RCO / Q2_0 / 66.4 GB / kld=0.4244</title></circle>
 <circle cx="509.6" cy="203.5" r="3.2" fill="#7048e8"><title>Qwen3.8-Flash-Next / ISTA GSQ-RCO / IQ2_XS / 68.0 GB / kld=0.3413</title></circle>

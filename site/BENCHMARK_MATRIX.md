@@ -24,7 +24,7 @@
 | 3 | [Qwen4-35B-A3B · Unsloth UD v3.1](#p3) | 4 | 22 | BF16 / UD-Q8_K_XL |
 | 4 | [四大模型原权重 · Qwen 官方基准](#p4) | 12 | 4 | Qwen4-35B-A3B |
 | 5 | [Inkling-2-Mini · QUASAR-QAT](#p5) | 6 | 8 | Q8_0 |
-| 6 | [Inkling-2-Mini · LookAtMyQuant（个人仓库）](#p6) | 2 | 6 | BF16 教师 |
+| 6 | [Inkling-2-Mini · LookAtMyQuant（个人仓库）](#p6) | 2 | 7 | BF16 教师 |
 | 7 | [Qwen3.8-27B · KLX GGUF（个人仓库）](#p7) | 3 | 6 | BF16 |
 | 8 | [Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）](#p8) | 2 | 11 | BF16 / 阶梯最高档 |
 
@@ -230,35 +230,37 @@
 <a id="p6"></a>
 ## 6. Inkling-2-Mini · LookAtMyQuant（个人仓库）
 
-- 协议：同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off。对比 LAMQ 自研 5.4/8.9GB 与 Unsloth UD 三档，基线为 BF16 教师 18.89GB。
+- 协议：同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。
 - 来源：[ShinMegamiBoson](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)
-- 注意：作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。
+- 注意：作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。
 
 ### 6.1 绝对分数
 
 | 量化版本 | GSM8K (200)<br><sub>%</sub> | HumanEval (164)<br><sub>%</sub> |
 |---|---:|---:|
-| BF16 教师 <sub>(基线)</sub><br><sub>18.89 GB</sub> | 73.5 | 40.2 |
-| LAMQ 5.4GB <sub>(SQYFR)</sub><br><sub>5.38 GB</sub> | 67 | 36.6 |
-| UD-IQ1_S <sub>(Unsloth)</sub><br><sub>7.76 GB</sub> | 63.5 | 28 |
-| LAMQ 8.9GB <sub>(SQYFR)</sub><br><sub>8.87 GB</sub> | **74** | 35.4 |
-| UD-Q2_K_XL <sub>(Unsloth)</sub><br><sub>9.14 GB</sub> | 66 | 29.9 |
-| UD-IQ3_XXS <sub>(Unsloth)</sub><br><sub>11.66 GB</sub> | **74** | **41.5** |
+| BF16 教师 <sub>(基线)</sub><br><sub>18.89 GB</sub> | 94 | 89.6 |
+| LAMQ 12.8GB <sub>(SQYFR)</sub><br><sub>12.74 GB</sub> | 94.5 | **90.9** |
+| LAMQ 11.2GB <sub>(SQYFR)</sub><br><sub>11.16 GB</sub> | **95** | 88.4 |
+| LAMQ 8.9GB <sub>(SQYFR)</sub><br><sub>8.85 GB</sub> | **95** | 84.8 |
+| LAMQ 5.4GB <sub>(SQYFR)</sub><br><sub>5.38 GB</sub> | 92.5 | 76.8 |
+| LAMQ 4.7GB <sub>(SQYFR)</sub><br><sub>4.72 GB</sub> | 90.5 | 67.1 |
+| LAMQ 3.9GB <sub>(SQYFR)</sub><br><sub>3.85 GB</sub> | 86.5 | 59.2 |
 
 ### 6.2 相对基线 %（连线图数据）
 
 | 量化版本 | GSM8K (200) | HumanEval (164) |
 |---|---:|---:|
 | BF16 教师 | 100.0% | 100.0% |
-| LAMQ 5.4GB | 91.2% | 91.0% |
-| UD-IQ1_S | 86.4% | 69.7% |
-| LAMQ 8.9GB | 100.7% | 88.1% |
-| UD-Q2_K_XL | 89.8% | 74.4% |
-| UD-IQ3_XXS | 100.7% | 103.2% |
+| LAMQ 12.8GB | 100.5% | 101.5% |
+| LAMQ 11.2GB | 101.1% | 98.7% |
+| LAMQ 8.9GB | 101.1% | 94.6% |
+| LAMQ 5.4GB | 98.4% | 85.7% |
+| LAMQ 4.7GB | 96.3% | 74.9% |
+| LAMQ 3.9GB | 92.0% | 66.1% |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/bench_matrix/bm-ink-lamq-dark.svg"><img src="assets/bench_matrix/bm-ink-lamq.svg" alt="Inkling-2-Mini · LookAtMyQuant（个人仓库）"></picture>
 
-<p align="center"><sub>作者单人自测，样本仅 200/164 题，噪声大；HF 模型卡另称 92.5% GSM8K 是不同 thinking token 上限口径，不可混用。</sub></p>
+<p align="center"><sub>作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。</sub></p>
 
 <a id="p7"></a>
 ## 7. Qwen3.8-27B · KLX GGUF（个人仓库）
@@ -348,7 +350,7 @@
 
 - **4bit 是拐点**：27B 的 GSQ IQ3_S（3.5bpw, 11.8GB）在 AIME25/LCB 上与 BF16 完全持平；Flash-Next IQ3_S 三项任务均值 93.26 反超 BF16 93.12。
 - **同体积差 10 分**：27B 同为 8.4GB，GSQ IQ2_XS 的 AIME25 96.67 对 UD-IQ2_S 86.67（但双方对测试口径有公开争议）。
-- **小模型别压太狠**：Inkling 5.4GB 的 HumanEval 36.6% 对 BF16 40.2%，而 Unsloth 7.76GB IQ1_S 只有 28%；但 3bit IQ3_XXS 反而 41.5% 略超教师。
+- **小模型别压太狠**：Inkling LAMQ 5.4GB 的 HumanEval 76.8% 对 BF16 89.6%，8.9GB 保持在 84.8%；这是同一 harness 的 unmodified 口径。
 - **1bit 不是压缩**：27B UD-IQ1_M 6.7GB 通过率 43.0%，BF16 是 80.3%（p<0.0001）。
 - **个人仓库有亮点**：KLX IQ3_XXS 10.93GB 在 IFEval 上 94.3 反超 BF16 93.4；LAMQ 8.9GB 在 GSM8K 追平 BF16。
 - **原模型对比**：Qwen4-35B-A3B 在 DeepSWE/NL2Repo/Work360 领先；Flash-Next 在 Terminal Bench/FrontierCode/GPQA/Elo 领先。

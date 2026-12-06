@@ -225,7 +225,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 |---|---|
 | [`site/QUALITY_COMPARISON.md`](site/QUALITY_COMPARISON.md) / [EN](site/QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
 | [`site/BENCHMARK_MATRIX.md`](site/BENCHMARK_MATRIX.md) / [EN](site/BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
-| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：18 组数据、425 个可核对数值、6 项缺口说明 |
+| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：18 组数据、427 个可核对数值、6 项缺口说明 |
 | [`site/METHODS.md`](site/METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
 | [`site/TOOLS.md`](site/TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
 | [`site/ABOUT.md`](site/ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
@@ -319,6 +319,7 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 - 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 70 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
 - 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 92 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
 - 2026-12-06 新增综合选型总览：12 基准 × 4 模型的分组柱状图，归一化到官方最高分=100，并给出 24GB 内平均达成率排名，放在页面最前便于快速筛选。
+- 2026-12-06 逐项复核全部 18 组数据源：15 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
 **无法补齐（已在台账记录原因）**
