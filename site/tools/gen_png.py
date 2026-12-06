@@ -106,7 +106,7 @@ def convert(src, dst):
 
 
 files = []
-for pat in ['assets/bench_matrix/*.svg', 'assets/quality/*.svg', 'assets/benchmark_est/*.svg']:
+for pat in ['assets/overview/*.svg', 'assets/bench_matrix/*.svg', 'assets/quality/*.svg', 'assets/benchmark_est/*.svg']:
     files += glob.glob(os.path.join(ROOT, pat))
 
 print('SVG to transparent PNG:', len(files))

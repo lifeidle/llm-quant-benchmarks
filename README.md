@@ -6,32 +6,16 @@
 
 ---
 
-## 快速结论
+## 选型总览
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
-  <img alt="跨模型 Top-1 一致率与 GGUF 体积前沿，虚线为 24GB 显存上限" src="site/assets/quality/quality-top1-vs-size.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/overview/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/overview/overview.png">
+  <img alt="四模型 12 项基准综合选型总览：分组柱状图与综合达成率排名" src="site/assets/overview/overview.png">
 </picture>
 
-每条曲线 = 一个发布方 + 一套协议。横轴 GGUF 体积，纵轴 Top-1 一致率，虚线为 24GB 显存上限。
-**跨曲线只看形状、拐点和相对位置，不比绝对高度**——语料、窗口与参考基线各家不同。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
-  <img alt="KLD 与 GGUF 体积关系图" src="site/assets/quality/quality-kld-vs-size.png">
-</picture>
-
-KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / 禁版自身），不可直接横比。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
-  <img alt="Qwen4 全 21 档保真度逐档曲线" src="site/assets/quality/quality-qwen4-21tiers.png">
-</picture>
-
-同一模型、同一协议下的逐档曲线，才是可靠的选型依据。
+> **读法**：每个基准以官方最高分记为 100，柱高是该模型在 24GB 内最优档的估算达成率。柱越接近 100，量化后越接近该基准的顶级表现；底部综合条是 12 项达成率的平均，用于快速筛选。
+> **跨模型保真度口径不同，只判方向，不引用绝对分**。Flash-Next 最低档 66GB，24GB 单卡无法运行，柱高仅供参考。
 
 ---
 
@@ -280,17 +264,47 @@ python tools/gen_model_family_data.py
 python tools/gen_decision.py
 python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
+python tools/gen_overview.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
 python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 ```
 
-- `site/assets/` — 9 组数据源（JSON）、88 张 SVG 与 88 张带仓库水印的透明 PNG
-- `site/tools/` — 12 个 Python 生成器 + 2 个页面模板
+- `site/assets/` — 9 组数据源（JSON）、92 张 SVG 与 92 张带仓库水印的透明 PNG
+- `site/tools/` — 13 个 Python 生成器 + 2 个页面模板
 
 完整逐项说明见 [`site/TOOLS.md`](site/TOOLS.md)。
 
 </details>
+
+---
+
+## 补充：质量与体积曲线
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
+  <img alt="跨模型 Top-1 一致率与 GGUF 体积前沿，虚线为 24GB 显存上限" src="site/assets/quality/quality-top1-vs-size.png">
+</picture>
+
+每条曲线 = 一个发布方 + 一套协议。横轴 GGUF 体积，纵轴 Top-1 一致率，虚线为 24GB 显存上限。
+**跨曲线只看形状、拐点和相对位置，不比绝对高度**——语料、窗口与参考基线各家不同。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
+  <img alt="KLD 与 GGUF 体积关系图" src="site/assets/quality/quality-kld-vs-size.png">
+</picture>
+
+KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / 禁版自身），不可直接横比。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
+  <img alt="Qwen4 全 21 档保真度逐档曲线" src="site/assets/quality/quality-qwen4-21tiers.png">
+</picture>
+
+同一模型、同一协议下的逐档曲线，才是可靠的选型依据。
 
 ---
 
@@ -301,7 +315,8 @@ python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 - 中英报告与静态 SVG 快照同步；英文矩阵报告使用独立英文 SVG，双语字段写在数据源中，重跑生成器不退化。
 - 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
 - 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 70 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
-- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 88 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
+- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 92 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
+- 2026-12-06 新增综合选型总览：12 基准 × 4 模型的分组柱状图，归一化到官方最高分=100，并给出 24GB 内平均达成率排名，放在页面最前便于快速筛选。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
 **无法补齐（已在台账记录原因）**

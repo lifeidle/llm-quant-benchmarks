@@ -6,32 +6,16 @@
 
 ---
 
-## Key findings
+## Selection overview
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
-  <img alt="Cross-model Top-1 agreement versus GGUF file size, with the 24GB VRAM ceiling marked" src="site/assets/quality/quality-top1-vs-size.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/overview/overview-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/overview/overview-en.png">
+  <img alt="Cross-model overview across 12 benchmarks: grouped bars and average attainment ranking" src="site/assets/overview/overview-en.png">
 </picture>
 
-Each curve is one publisher plus one protocol. X-axis: GGUF size; Y-axis: Top-1 agreement; dashed line: 24GB VRAM ceiling.
-**Across curves, read only shape, knees and relative position — never absolute height**: corpora, context windows and reference baselines differ.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
-  <img alt="KLD versus GGUF file size across quantization tiers" src="site/assets/quality/quality-kld-vs-size.png">
-</picture>
-
-Lower KLD means closer to the source model. The reference itself differs (BF16 / FP16 / Q8_0 / the banned release itself), so direct comparison is not valid.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
-  <img alt="Tier-by-tier fidelity curve for all 21 Qwen4 quantization tiers" src="site/assets/quality/quality-qwen4-21tiers.png">
-</picture>
-
-Only a tier-by-tier curve under the same model and the same protocol is a reliable basis for a decision.
+> **How to read**: the best official score on each benchmark is 100; each bar is the model's estimated attainment with its best tier within 24GB. Bars near 100 stay close to the top performance on that benchmark; the average bars below rank models at a glance.
+> **Fidelity protocols differ across models — direction only, not citable absolute scores**. Flash-Next starts at 66GB and cannot run on a single 24GB card; its bars are indicative only.
 
 ---
 
@@ -280,17 +264,47 @@ python tools/gen_model_family_data.py
 python tools/gen_decision.py
 python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
+python tools/gen_overview.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
 python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
 ```
 
-- `site/assets/` — 9 data groups (JSON), 88 SVGs and 88 transparent PNGs with the repo watermark
-- `site/tools/` — 12 Python generators and 2 page templates
+- `site/assets/` — 9 data groups (JSON), 92 SVGs and 92 transparent PNGs with the repo watermark
+- `site/tools/` — 13 Python generators and 2 page templates
 
 Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
 
 </details>
+
+---
+
+## Appendix: quality and size curves
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
+  <img alt="Cross-model Top-1 agreement versus GGUF file size, with the 24GB VRAM ceiling marked" src="site/assets/quality/quality-top1-vs-size.png">
+</picture>
+
+Each curve is one publisher plus one protocol. X-axis: GGUF size; Y-axis: Top-1 agreement; dashed line: 24GB VRAM ceiling.
+**Across curves, read only shape, knees and relative position — never absolute height**: corpora, context windows and reference baselines differ.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
+  <img alt="KLD versus GGUF file size across quantization tiers" src="site/assets/quality/quality-kld-vs-size.png">
+</picture>
+
+Lower KLD means closer to the source model. The reference itself differs (BF16 / FP16 / Q8_0 / the banned release itself), so direct comparison is not valid.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
+  <img alt="Tier-by-tier fidelity curve for all 21 Qwen4 quantization tiers" src="site/assets/quality/quality-qwen4-21tiers.png">
+</picture>
+
+Only a tier-by-tier curve under the same model and the same protocol is a reliable basis for a decision.
 
 ---
 
@@ -301,7 +315,8 @@ Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
 - Chinese/English reports and static SVG snapshots stay in sync; the English matrix report uses its own English SVGs, bilingual fields live in the data sources, and rerunning generators does not regress them.
 - 2026-12-06 data fill: QUASAR Inkling expanded to 8 tiers across six benchmarks and 12 fidelity tiers; four new verifiable text tables (bartowski 27B, Unsloth Inkling, ngquocvinh / bartowski Qwen4).
 - 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 70 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
-- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 88 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 92 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 4 models normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
 - All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
 
 **Cannot be filled (reasons recorded in the ledger)**
