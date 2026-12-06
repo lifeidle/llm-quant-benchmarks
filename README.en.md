@@ -1,19 +1,8 @@
-<div align="right">
-
-[Chinese](README.md) · **English**
-
-</div>
-
 # LLM Quant Benchmarks
 
-> Quantized LLM selection: fidelity · capability retention · Pareto frontier · the **kill zone**
->
-> `GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `local LLM` `provenance ledger`
+[Chinese](README.md) · **English** · Quantized LLM selection: fidelity · capability retention · Pareto frontier · the **kill zone**
 
-<!-- Replace {{SITE_URL}} with the final site URL to activate this link -->
-🌐 **Live site**: [Open the interactive site]({{SITE_URL}}) · or double-click `site/index.html` for a fully offline copy
-
-> Every chart is a **transparent PNG** with the repository address stamped below it, and switches automatically between light and dark GitHub themes. Safe to share on WeChat.
+`GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `local LLM` `provenance ledger`
 
 ---
 

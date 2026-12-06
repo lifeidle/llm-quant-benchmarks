@@ -48,7 +48,7 @@ data-provenance  open-source-llm  model-compression  llm-benchmarks  kill-zone
 
 ## 三、Website 字段
 
-仓库 Settings → General → Website 字段留空即可。**等在线站点地址确定后**，把地址填进这里，同时把 `README.md` 里的 `{{SITE_URL}}` 占位符替换掉。
+仓库 Settings → General → Website 字段留空即可。**等在线站点地址确定后**，把地址填进这里即可。README 已刻意不放站点链接，保持顶部紧凑，让读者第一屏就看到图表；站点入口放在 `site/index.html` 与各交互页面里。
 
 ---
 

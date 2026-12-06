@@ -1,19 +1,8 @@
-<div align="right">
-
-**中文** · [English](README.en.md)
-
-</div>
-
 # LLM Quant Benchmarks
 
-> 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
->
-> `GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账`
+**中文** · [English](README.en.md) · 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
 
-<!-- 网站地址占位：把 {{SITE_URL}} 替换为最终网址后，下面这行即可点击 -->
-🌐 **在线站点**：[打开交互网站]({{SITE_URL}}) · 本地可直接双击 `site/index.html` 离线浏览
-
-> 所有图片均为**透明背景 PNG**，每张底部标注仓库地址，并随 GitHub 亮/暗主题自动切换；可直接转发微信。
+`GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账`
 
 ---
 
