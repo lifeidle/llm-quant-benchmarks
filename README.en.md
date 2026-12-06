@@ -226,6 +226,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 | [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
 | [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
 | [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 18 source groups, 427 verifiable numbers, 6 documented gaps |
+| [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **Authoritative data ledger (single file)**: every adopted number with its official source, audit corrections, and an online-site sync checklist — for direct AI cross-checking |
 | [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
 | [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
 | [`site/ABOUT.md`](site/ABOUT.md) | Repository About / Topics metadata and keywords |
@@ -269,6 +270,7 @@ python tools/gen_benchmark_est.py
 python tools/gen_overview.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
+python tools/gen_ledger.py    # builds DATA-LEDGER.md, the authoritative data ledger
 python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
 ```
 

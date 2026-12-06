@@ -51,6 +51,7 @@ assets/test_explorer/data.json ──→ test-explorer-template.html ──→ t
 | 13 | `gen_png.py` | 全部 SVG | 92 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 92 张 SVG 与 92 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
 | 14 | `sync_site_link.py` | 12 个 HTML + ABOUT.md | 在线基准分析站链接块 | 幂等注入 `https://models.specul.com/benchmark/` 到所有页面、模板与 Website 字段，标记注释防重复；生成器重跑后需再跑本脚本 |
 | 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
+| 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、56 档保真度、8 面板逐格值、质量曲线、18 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 56 档 tiers JSON）；供外部 AI 直接核对 |
 
 ### 页面模板
 

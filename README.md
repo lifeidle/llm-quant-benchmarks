@@ -226,6 +226,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 | [`site/QUALITY_COMPARISON.md`](site/QUALITY_COMPARISON.md) / [EN](site/QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
 | [`site/BENCHMARK_MATRIX.md`](site/BENCHMARK_MATRIX.md) / [EN](site/BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
 | [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：18 组数据、427 个可核对数值、6 项缺口说明 |
+| [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **权威数据总台账（单一文件）**：全部准确数值 + 每项官方出处 + 复核修正记录 + 在线站点同步清单；供外部 AI 直接核对使用 |
 | [`site/METHODS.md`](site/METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
 | [`site/TOOLS.md`](site/TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
 | [`site/ABOUT.md`](site/ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
@@ -269,6 +270,7 @@ python tools/gen_benchmark_est.py
 python tools/gen_overview.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
+python tools/gen_ledger.py    # 生成 DATA-LEDGER.md 权威数据总台账
 python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 ```
 
