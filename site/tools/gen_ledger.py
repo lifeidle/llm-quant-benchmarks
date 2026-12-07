@@ -26,6 +26,7 @@ SRC = {e['id']: e.get('source', '') for e in P['entries']}
 # panel id used by decision -> provenance entry id
 PANEL_SRC = {
     'qwen4-ud': 'qwen4-ud31',
+    'qwen4-gsq': 'panel-qwen4-gsq',
     'q27-gsq': 'panel-q27-gsq',
     'q27-gsq-ud': 'panel-q27-gsq',
     'q27-klx': 'panel-q27-klx',
@@ -46,17 +47,17 @@ w = out.append
 w('# LLM Quant Benchmarks · 权威数据总台账 (DATA-LEDGER)')
 w('')
 w('> **这是本项目的唯一权威数据文件**：包含全部采纳的准确数值、每个数值的官方出处、复核与修正记录，以及在线站点的数据同步清单。')
-w('> 采集与复核日期：2026-12-06 · 18 组数据源 · 427 个可核对数值 · 6 项缺口说明。')
+w(f"> 采集与复核日期：{A['date']} · {len(P['entries'])} 组数据源 · {A['summary']['values_checked']} 个可核对数值 · {len(P['gaps'])} 项缺口说明。")
 w('> 本文件由 `tools/gen_ledger.py` 从仓库内 JSON 自动生成，请勿手工编辑；引用数字请以文末「来源台账」中的原始链接为准。')
 w('')
 w('## 目录')
 w('')
 w('1. [核心方法](#1-核心方法)')
 w('2. [四模型官方基准分（12 项）](#2-四模型官方基准分12-项)')
-w('3. [量化档保真度全集（56 档）](#3-量化档保真度全集56-档)')
+w(f'3. [量化档保真度全集（{len(D["quants"])} 档）](#3-量化档保真度全集{len(D["quants"])}-档)')
 w('4. [同测试基准面板（逐格数值）](#4-同测试基准面板逐格数值)')
 w('5. [量化保真度曲线（逐档 KLD / Top-1）](#5-量化保真度曲线逐档-kld--top-1)')
-w('6. [数据来源台账（18 组）](#6-数据来源台账18-组)')
+w(f'6. [数据来源台账（{len(P["entries"])} 组）](#6-数据来源台账{len(P["entries"])}-组)')
 w('7. [缺口说明（6 项）](#7-缺口说明6-项)')
 w('8. [复核与修正记录](#8-复核与修正记录)')
 w('9. [在线站点数据同步清单](#9-在线站点数据同步清单)')
@@ -108,7 +109,7 @@ w('> 说明：`brief` 为 Elo 分（越高越好），其余为百分制。表�
 w('')
 
 # 3. decision quant tiers
-w('## 3. 量化档保真度全集（56 档）')
+w(f'## 3. 量化档保真度全集（{len(D["quants"])} 档）')
 w('')
 w('> 这是生成估算分的档位清单。**在线站点应与此表完全一致**：注意「同步标记」列。')
 w('')
@@ -185,7 +186,7 @@ for m in Q['models']:
         w('')
 
 # 6. provenance
-w('## 6. 数据来源台账（18 组）')
+w(f'## 6. 数据来源台账（{len(P["entries"])} 组）')
 w('')
 w('| 模型 | 发布方 | 数据集 | 覆盖 / 数字 | 协议 | 原始出处 | 核验镜像 | 状态 |')
 w('|' + '---|' * 8)
@@ -214,7 +215,7 @@ w('')
 w(f"> 复核方法：{A['method']}")
 w('')
 s = A['summary']
-w(f"共复核 {s.get('total',18)} 组：{s.get('exact_n',15)} 组完全一致、{s.get('fixed_n',1)} 组修正末位精度、{s.get('corrected_n',1)} 组重建错误数据、{s.get('unverifiable_n',1)} 组无法独立核实。")
+w(f"共复核 {s['sources_total']} 组：{s['sources_exact']} 组完全一致、{s['sources_precision_fixed']} 组修正末位精度、{s['sources_corrected']} 组重建错误数据、{s['sources_unverifiable']} 组无法独立核实。")
 w('')
 w('### 已修正 / 重建（在线站点必须采用修正后的值）')
 w('')
@@ -226,7 +227,7 @@ w('')
 for x in A['unverifiable']:
     w(f"- **{x['id']}** {x['name']}：{x['reason']} · [出处]({x['source']})")
 w('')
-w('### 完全一致（15 组）')
+w(f'### 完全一致（{len(A["exact"])} 组）')
 w('')
 for x in A['exact']:
     w(f"- `{x['id']}` {x['name']}（{x['n']} 值）— {x['note']} · [出处]({x['source']})")
@@ -261,7 +262,7 @@ w('直接用下方 9.5 的完整 `tiers` 数组替换在线 `bwData.tiers`，即
 w('')
 w('### 9.4 同步来源台账与文案')
 w('')
-w('- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计由 425 改为 **427**。')
+w(f'- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计改为 **{A["summary"]["values_checked"]}**。')
 w('- Inkling LAMQ 面板文案须改为「官方 unmodified 列、基线 94.0/89.6」，删除原「Unsloth UD 对比」表述。')
 w('- Flash-Next D3.1 保真度须用官方精确值（Top-1 三位、KLD 六位）。')
 w('')

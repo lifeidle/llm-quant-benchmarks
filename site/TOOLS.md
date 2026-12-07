@@ -9,7 +9,7 @@
 
 ```
 assets/bench_matrix/data.json
-   ├─→ gen_bench_matrix.py ──→ 8 面板 SVG（中英 × 明暗）+ BENCHMARK_MATRIX.md/.en.md
+   ├─→ gen_bench_matrix.py ──→ 9 面板 SVG（中英 × 明暗）+ BENCHMARK_MATRIX.md/.en.md
    ├─→ gen_single_metric.py ──→ assets/single_metric/data.json
    │      └─→ gen_model_family_data.py ──→ assets/model_family/data.json
    └─→ gen_decision.py ──→ assets/decision/data.json → decision.html
@@ -38,20 +38,20 @@ assets/test_explorer/data.json ──→ test-explorer-template.html ──→ t
 |---|---|---|---|---|
 | 1 | `gen_quality_charts.py` | `assets/quality/data.json` | 4 组质量 SVG（明暗各 4）+ `quality-explorer.html` | 跨模型 Top-1 / KLD / 保持率 / 准确率曲线；超轴档位断线跳过 |
 | 2 | `gen_quality_doc.py` | `assets/quality/data.json` | `QUALITY_COMPARISON.md` / `.en.md` | 双语质量明细表，按语言取 `caveats` / `caveatsEn` 等字段 |
-| 3 | `gen_bench_matrix.py` | `assets/bench_matrix/data.json` | 16 张基准 SVG + `BENCHMARK_MATRIX.md` / `.en.md` | 8 面板绝对分矩阵 + 相对基线表 + 连线图；PPL 方向单独处理 |
+| 3 | `gen_bench_matrix.py` | `assets/bench_matrix/data.json` | 36 张基准 SVG + `BENCHMARK_MATRIX.md` / `.en.md` | 9 面板绝对分矩阵 + 相对基线表 + 连线图；PPL 方向单独处理 |
 | 4 | `gen_single_metric.py` | `assets/bench_matrix/data.json` | `assets/single_metric/data.json` | 重排为「单测试 → 体积 × 得分多模型曲线」 |
 | 5 | `gen_unsloth_compare.py` | 脚本内核实数据 | `assets/unsloth_compare/data.json` | Unsloth 同源四模型量化质量对比 |
 | 6 | `gen_model_family_data.py` | `assets/single_metric/data.json` | `assets/model_family/data.json` | 四主模型 + 第三方派生模型逐测试图数据 |
-| 7 | `gen_decision.py` | bench + quality data | `assets/decision/data.json` + `decision.html` | 两级估算对决器，4 模型 / 55 档 / 8 面板 / 40 同源点 |
+| 7 | `gen_decision.py` | bench + quality data | `assets/decision/data.json` + `decision.html` | 两级估算对决器，4 模型 / 60 档 / 9 面板 / 40 同源点 |
 | 8 | `gen_test_explorer.py` | bench + quality data | `assets/test_explorer/data.json` + `test-explorer.html` | 32 测试逐个成页，官方分与量化保持率分图展示 |
 | 9 | `sync_embedded_data.py` | 6 组 JSON | 6 个 HTML 的 `const DATA` 块 | 保证离线页面与数据源不脱节；同时做页脚文案修复 |
 | 10 | `gen_provenance.py` | 全部数据 JSON | `assets/provenance/data.json` + `SOURCES.md` / `.en.md` + `sources.html` | 数据来源与缺口台账 |
 | 11 | `gen_benchmark_est.py` | bench + decision + test_explorer data | `assets/benchmark_est/` 48 张 SVG（12 基准 × 中英 × 明暗） | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
-| 12 | `gen_overview.py` | bench + decision + test_explorer data | `assets/overview/` 4 张 SVG（中英 × 明暗） | 综合选型总览：12 基准 × 4 模型分组柱状图 + 平均达成率排名，归一化到官方最高分=100 |
-| 13 | `gen_png.py` | 全部 SVG | 92 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 92 张 SVG 与 92 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
+| 12 | `gen_overview.py` | bench + decision + test_explorer data | `assets/overview/` 4 张 SVG（中英 × 明暗） | 综合选型总览：12 基准 × 5 系列（四原模型 + 新增粉红 Qwen4 ISTA GSQ）分组柱状图 + 平均达成率排名，归一化到官方最高分=100 |
+| 13 | `gen_png.py` | 全部 SVG | 96 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 96 张 SVG 与 96 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
 | 14 | `sync_site_link.py` | 12 个 HTML + ABOUT.md | 在线基准分析站链接块 | 幂等注入 `https://models.specul.com/benchmark/` 到所有页面、模板与 Website 字段，标记注释防重复；生成器重跑后需再跑本脚本 |
 | 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
-| 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、56 档保真度、8 面板逐格值、质量曲线、18 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 56 档 tiers JSON）；供外部 AI 直接核对 |
+| 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、60 档保真度、9 面板逐格值、质量曲线、19 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 60 档 tiers JSON）；供外部 AI 直接核对 |
 
 ### 页面模板
 
@@ -90,15 +90,15 @@ python tools/gen_png.py      # 需 Chrome/Edge + Pillow
 
 | 数据组 | 文件 | 内容 |
 |---|---|---|
-| 基准矩阵 | `assets/bench_matrix/data.json` | 8 面板、66 量化版本的绝对分 |
+| 基准矩阵 | `assets/bench_matrix/data.json` | 9 面板、76 版本行的绝对分（含新增粉红 Qwen4 ISTA GSQ-RCO） |
 | 质量曲线 | `assets/quality/data.json` | 4 模型 × 多发布方保真度曲线 |
-| 单测试 | `assets/single_metric/data.json` | 20 测试项容量 × 得分 |
+| 单测试 | `assets/single_metric/data.json` | 21 测试项容量 × 得分 |
 | 模型家族 | `assets/model_family/data.json` | 24 测试 × 四模型 + 派生 |
 | Unsloth 对比 | `assets/unsloth_compare/data.json` | 同源四模型逐档 |
 | 组织协议 | `assets/quant_orgs/data.json` | 16 家 × 19 项评测协议共同性 |
-| 决策 | `assets/decision/data.json` | 55 档两级估算数据 |
+| 决策 | `assets/decision/data.json` | 60 档两级估算数据 |
 | 测试探索 | `assets/test_explorer/data.json` | 32 测试聚合数据 |
-| 台账 | `assets/provenance/data.json` | 18 组数据、425 数值、6 缺口 |
+| 台账 | `assets/provenance/data.json` | 19 组数据、447 数值、6 缺口 |
 
 ---
 

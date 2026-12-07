@@ -139,6 +139,14 @@ Elo scores (~1200–1600) use a different scale from percentages; proportional c
   <img alt="Measured scores for Qwen4 Unsloth UD quantization tiers" src="site/assets/bench_matrix/bm-qwen4-ud-en.png">
 </picture>
 
+### Qwen4-35B-A3B · ISTA GSQ-RCO (new, pink)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-gsq-en.png">
+  <img alt="Measured scores for four Qwen4 ISTA GSQ-RCO tiers, shown in pink" src="site/assets/bench_matrix/bm-qwen4-gsq-en.png">
+</picture>
+
 ### Qwen4 official four-model same-protocol table
 
 <picture>
@@ -210,7 +218,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 ## Interactive tools
 
 - 🌐 [Online benchmark site](https://models.specul.com/benchmark/) — 12 benchmarks, each with its own page; filter by model, provider and VRAM tier, with the full provenance ledger and gap notes
-- [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 55 tiers / 8 panels)
+- [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 60 tiers / 9 panels)
 - [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
 - [`site/index.html`](site/index.html) — entry point for all eight explorers
 
@@ -225,7 +233,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 |---|---|
 | [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
 | [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
-| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 18 source groups, 427 verifiable numbers, 6 documented gaps |
+| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 19 source groups, 447 verifiable numbers, 6 documented gaps |
 | [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **Authoritative data ledger (single file)**: every adopted number with its official source, audit corrections, and an online-site sync checklist — for direct AI cross-checking |
 | [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
 | [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
@@ -274,7 +282,7 @@ python tools/gen_ledger.py    # builds DATA-LEDGER.md, the authoritative data le
 python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
 ```
 
-- `site/assets/` — 9 data groups (JSON), 92 SVGs and 92 transparent PNGs with the repo watermark
+- `site/assets/` — 9 data groups (JSON), 96 SVGs and 96 transparent PNGs with the repo watermark
 - `site/tools/` — 13 Python generators and 2 page templates
 
 Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
@@ -318,10 +326,11 @@ Only a tier-by-tier curve under the same model and the same protocol is a reliab
 
 - Chinese/English reports and static SVG snapshots stay in sync; the English matrix report uses its own English SVGs, bilingual fields live in the data sources, and rerunning generators does not regress them.
 - 2026-12-06 data fill: QUASAR Inkling expanded to 8 tiers across six benchmarks and 12 fidelity tiers; four new verifiable text tables (bartowski 27B, Unsloth Inkling, ngquocvinh / bartowski Qwen4).
-- 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 70 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
-- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 92 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
-- 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 4 models normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
-- 2026-12-06 re-audited all 18 source groups: 15 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).
+- 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 76 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
+- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 96 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 5 series (four original models plus the new pink Qwen4 ISTA GSQ-RCO) normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
+- 2026-12-06 added `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` with four measured tiers (IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S), drawn in pink `#d6336c` to distinguish it from the orange Unsloth UD line across every chart; sizes are On GPU weights, with the n-gram table listed separately as system-RAM demand.
+- 2026-12-06 re-audited all 19 source groups: 16 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).
 - All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
 
 **Cannot be filled (reasons recorded in the ledger)**

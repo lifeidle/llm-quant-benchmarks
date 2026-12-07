@@ -25,6 +25,7 @@ COLORS = {
 # Which physical model each quant panel belongs to, and which panel-level note applies.
 PANEL_MODEL = {
     'qwen4-ud': 'Qwen4-35B-A3B',
+    'qwen4-gsq': 'Qwen4-35B-A3B',
     'q27-gsq': 'Qwen3.8-27B',
     'q27-klx': 'Qwen3.8-27B',
     'q27-superalesha': 'Qwen3.8-27B',
@@ -113,7 +114,8 @@ def build():
             tests[key]['quant']['present'] = True
             tests[key]['quant']['lines'].append(dict(
                 model=model, panel=pid, provider=p['provider'],
-                primary=(pid in ('qwen4-ud', 'q27-gsq', 'flash-gsq', 'ink-lamq')),
+                color=p.get('color'),
+                primary=(pid in ('qwen4-ud', 'qwen4-gsq', 'q27-gsq', 'flash-gsq', 'ink-lamq')),
                 baselineLabel=p['baselineLabel'],
                 baselineScore=base['scores'].get(key) if base else None,
                 baselineGb=base.get('size') if base else None,

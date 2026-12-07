@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" width="980" height="470" role="img" aria-label="Qwen4-35B-A3B · ISTA GSQ-RCO GGUF profile chart">
+<rect width="980" height="470" fill="#0d1117"/>
+<text x="96" y="30" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="700" fill="#e6edf3">Qwen4-35B-A3B · ISTA GSQ-RCO GGUF</text>
+<text x="96" y="49" font-family="system-ui,sans-serif" font-size="11.5" fill="#8b949e">Relative to baseline % · 100 = parity with the original model · higher is better</text>
+<line x1="96" y1="374.6" x2="730" y2="374.6" stroke="#30363d" stroke-width="1"/>
+<text x="86" y="378.6" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e">90</text>
+<line x1="96" y1="292.1" x2="730" y2="292.1" stroke="#30363d" stroke-width="1"/>
+<text x="86" y="296.1" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e">95</text>
+<line x1="96" y1="209.6" x2="730" y2="209.6" stroke="#30363d" stroke-width="1"/>
+<text x="86" y="213.6" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e">100</text>
+<line x1="96" y1="127.1" x2="730" y2="127.1" stroke="#30363d" stroke-width="1"/>
+<text x="86" y="131.1" text-anchor="end" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e">105</text>
+<line x1="96" y1="209.6" x2="730" y2="209.6" stroke="#f08c00" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="734" y="213.6" font-family="system-ui,sans-serif" font-size="10.5" fill="#f08c00">100 baseline</text>
+<text x="175.2" y="410.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">AIME25</text>
+<text x="333.8" y="410.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">GPQA-Diamond</text>
+<text x="492.2" y="410.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">LiveCodeBench</text>
+<text x="492.2" y="424.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">v6</text>
+<text x="650.8" y="410.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">3-task</text>
+<text x="650.8" y="424.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" fill="#8b949e">mean</text>
+<path d="M175.2,209.6 L333.8,209.6 L492.2,209.6 L650.8,209.6" fill="none" stroke="#f08c00" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="175.2" cy="209.6" r="3.4" fill="#f08c00" stroke="#0d1117" stroke-width="1"/>
+<circle cx="333.8" cy="209.6" r="3.4" fill="#f08c00" stroke="#0d1117" stroke-width="1"/>
+<circle cx="492.2" cy="209.6" r="3.4" fill="#f08c00" stroke="#0d1117" stroke-width="1"/>
+<circle cx="650.8" cy="209.6" r="3.4" fill="#f08c00" stroke="#0d1117" stroke-width="1"/>
+<path d="M175.2,261.5 L333.8,259.6 L492.2,267.4 L650.8,262.4" fill="none" stroke="#d6336c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="175.2" cy="261.5" r="3.4" fill="#d6336c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="333.8" cy="259.6" r="3.4" fill="#d6336c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="492.2" cy="267.4" r="3.4" fill="#d6336c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="650.8" cy="262.4" r="3.4" fill="#d6336c" stroke="#0d1117" stroke-width="1"/>
+<path d="M175.2,255.7 L333.8,231.6 L492.2,254.1 L650.8,246.9" fill="none" stroke="#e64980" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="175.2" cy="255.7" r="3.4" fill="#e64980" stroke="#0d1117" stroke-width="1"/>
+<circle cx="333.8" cy="231.6" r="3.4" fill="#e64980" stroke="#0d1117" stroke-width="1"/>
+<circle cx="492.2" cy="254.1" r="3.4" fill="#e64980" stroke="#0d1117" stroke-width="1"/>
+<circle cx="650.8" cy="246.9" r="3.4" fill="#e64980" stroke="#0d1117" stroke-width="1"/>
+<path d="M175.2,215.3 L333.8,231.6 L492.2,200.8 L650.8,217.0" fill="none" stroke="#f06595" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="175.2" cy="215.3" r="3.4" fill="#f06595" stroke="#0d1117" stroke-width="1"/>
+<circle cx="333.8" cy="231.6" r="3.4" fill="#f06595" stroke="#0d1117" stroke-width="1"/>
+<circle cx="492.2" cy="200.8" r="3.4" fill="#f06595" stroke="#0d1117" stroke-width="1"/>
+<circle cx="650.8" cy="217.0" r="3.4" fill="#f06595" stroke="#0d1117" stroke-width="1"/>
+<path d="M175.2,226.9 L333.8,256.5 L492.2,178.6 L650.8,223.8" fill="none" stroke="#c2255c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="175.2" cy="226.9" r="3.4" fill="#c2255c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="333.8" cy="256.5" r="3.4" fill="#c2255c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="492.2" cy="178.6" r="3.4" fill="#c2255c" stroke="#0d1117" stroke-width="1"/>
+<circle cx="650.8" cy="223.8" r="3.4" fill="#c2255c" stroke="#0d1117" stroke-width="1"/>
+<text x="748" y="66" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#e6edf3">Quant variants</text>
+<line x1="748" y1="82" x2="764" y2="82" stroke="#f08c00" stroke-width="2.4"/>
+<circle cx="756" cy="82" r="3" fill="#f08c00"/>
+<text x="770" y="86" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">BF16 original · 69.06GB</text>
+<text x="770" y="97" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">Baseline</text>
+<line x1="748" y1="107" x2="764" y2="107" stroke="#d6336c" stroke-width="2.4"/>
+<circle cx="756" cy="107" r="3" fill="#d6336c"/>
+<text x="770" y="111" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">GSQ-RCO IQ2_S · 11.88GB</text>
+<text x="770" y="122" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">ISTA</text>
+<line x1="748" y1="132" x2="764" y2="132" stroke="#e64980" stroke-width="2.4"/>
+<circle cx="756" cy="132" r="3" fill="#e64980"/>
+<text x="770" y="136" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">GSQ-RCO Q2_K_XL · 12.96GB</text>
+<text x="770" y="147" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">ISTA</text>
+<line x1="748" y1="157" x2="764" y2="157" stroke="#f06595" stroke-width="2.4"/>
+<circle cx="756" cy="157" r="3" fill="#f06595"/>
+<text x="770" y="161" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">GSQ-RCO IQ3_XXS · 14.03GB</text>
+<text x="770" y="172" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">ISTA sweet spot</text>
+<line x1="748" y1="182" x2="764" y2="182" stroke="#c2255c" stroke-width="2.4"/>
+<circle cx="756" cy="182" r="3" fill="#c2255c"/>
+<text x="770" y="186" font-family="system-ui,sans-serif" font-size="11" fill="#e6edf3">GSQ-RCO IQ3_S · 15.11GB</text>
+<text x="770" y="197" font-family="system-ui,sans-serif" font-size="9.5" fill="#8b949e">ISTA recommended</text>
+<text x="96" y="458" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">github.com/lifeidle/llm-quant-benchmarks · data checked 2026-12-06 · SOURCES / METHODS</text>
+</svg>

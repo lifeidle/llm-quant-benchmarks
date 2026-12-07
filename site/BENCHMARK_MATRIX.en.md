@@ -1,12 +1,12 @@
 # Cross-model quantization quality · same-benchmark absolute score matrix
 
-> Collected 2026-12-06 · 8 same-protocol panels · 66 quant variants · 4 models
+> Collected 2026-12-06 · 9 same-protocol panels · 76 version rows · 4 models
 
 ## Why panels instead of one big table
 
 No single publisher has tested every model × every quant with one identical harness. Merging numbers from different sources means **cross-protocol mixing** — a single-run AIME25 100% is not the same as 93–96% over 14 repeats, and LiveCodeBench at 96K context differs from 128K.
 
-So this doc is split into **8 panels**, each locking one publisher and one **test protocol**. Rows inside a panel are strictly comparable; across panels compare only shape and turning points.
+So this doc is split into **9 panels**, each locking one publisher and one **test protocol**. Rows inside a panel are strictly comparable; across panels compare only shape and turning points.
 
 Two tables serve different needs:
 
@@ -22,11 +22,12 @@ Two tables serve different needs:
 | 1 | [Qwen3.8-27B · ISTA GSQ-RCO](#p1) | 7 | 8 | BF16 |
 | 2 | [Qwen3.8-Flash-Next · ISTA GSQ-RCO](#p2) | 5 | 5 | BF16 |
 | 3 | [Qwen4-35B-A3B · Unsloth UD v3.1](#p3) | 4 | 22 | BF16 / UD-Q8_K_XL |
-| 4 | [Four models, original weights · Qwen official benchmarks](#p4) | 12 | 4 | Qwen4-35B-A3B |
-| 5 | [Inkling-2-Mini · QUASAR-QAT](#p5) | 6 | 8 | Q8_0 |
-| 6 | [Inkling-2-Mini · LookAtMyQuant (personal repo)](#p6) | 2 | 7 | BF16 teacher |
-| 7 | [Qwen3.8-27B · KLX GGUF (personal repo)](#p7) | 3 | 6 | BF16 |
-| 8 | [Qwen3.8-27B · 300-task + Agentic ladder (community)](#p8) | 2 | 11 | BF16 / top ladder tier |
+| 4 | [Qwen4-35B-A3B · ISTA GSQ-RCO GGUF](#p4) | 4 | 5 | BF16 |
+| 5 | [Four models, original weights · Qwen official benchmarks](#p5) | 12 | 4 | Qwen4-35B-A3B |
+| 6 | [Inkling-2-Mini · QUASAR-QAT](#p6) | 6 | 8 | Q8_0 |
+| 7 | [Inkling-2-Mini · LookAtMyQuant (personal repo)](#p7) | 2 | 7 | BF16 teacher |
+| 8 | [Qwen3.8-27B · KLX GGUF (personal repo)](#p8) | 3 | 6 | BF16 |
+| 9 | [Qwen3.8-27B · 300-task + Agentic ladder (community)](#p9) | 2 | 11 | BF16 / top ladder tier |
 
 <a id="p1"></a>
 ## 1. Qwen3.8-27B · ISTA GSQ-RCO
@@ -162,13 +163,44 @@ Two tables serve different needs:
 <p align="center"><sub>Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA&#x27;s per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16.</sub></p>
 
 <a id="p4"></a>
-## 4. Four models, original weights · Qwen official benchmarks
+## 4. Qwen4-35B-A3B · ISTA GSQ-RCO GGUF
+
+- Protocol：Publisher self-evaluation: AIME25 (10 runs), GPQA-Diamond and LiveCodeBench v6 (3 runs each), plus the 3-task mean, all at reasoning effort xhigh. Baseline is the same-card BF16 (95.33 / 88.72 / 70.86; task mean 84.97). Size is the On GPU weight under llama.cpp -ngl 99, excluding the 1.02GB token embedding and the 40.96GB n-gram table, both kept in system RAM; the GGUF model file is 1.51GB larger.
+- Source：[ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) · [Unsloth rebuttal](https://github.com/IST-DASLab/GSQ-RCO-eval)
+- Caveat：Every build needs a shared n-gram table: BF16 40.96GB or Q8_0 21.76GB, resident in system RAM rather than VRAM. All card results use the BF16 table; the Q8_0 table was not benchmarked. IQ3_XXS and IQ3_S differ by 0.35 task-average points, within noise. Size is VRAM weight, not download size.
+
+### 4.1 Absolute scores
+
+| Quant variant | AIME25<br><sub>pts</sub> | GPQA-Diamond<br><sub>pts</sub> | LiveCodeBench v6<br><sub>pts</sub> | 3-task mean<br><sub>pts</sub> |
+|---|---:|---:|---:|---:|
+| BF16 original <sub>(Baseline)</sub><br><sub>69.06 GB</sub> | **95.33** | **88.72** | 70.86 | **84.97** |
+| GSQ-RCO IQ2_S <sub>(ISTA)</sub><br><sub>11.88 GB</sub> | 92.33 | 86.03 | 68.38 | 82.25 |
+| GSQ-RCO Q2_K_XL <sub>(ISTA)</sub><br><sub>12.96 GB</sub> | 92.67 | 87.54 | 68.95 | 83.05 |
+| GSQ-RCO IQ3_XXS <sub>(ISTA sweet spot)</sub><br><sub>14.03 GB</sub> | 95 | 87.54 | 71.24 | 84.59 |
+| GSQ-RCO IQ3_S <sub>(ISTA recommended)</sub><br><sub>15.11 GB</sub> | 94.33 | 86.2 | **72.19** | 84.24 |
+
+### 4.2 Relative to baseline % (chart data)
+
+| Quant variant | AIME25 | GPQA-Diamond | LiveCodeBench v6 | 3-task mean |
+|---|---:|---:|---:|---:|
+| BF16 original | 100.0% | 100.0% | 100.0% | 100.0% |
+| GSQ-RCO IQ2_S | 96.9% | 97.0% | 96.5% | 96.8% |
+| GSQ-RCO Q2_K_XL | 97.2% | 98.7% | 97.3% | 97.7% |
+| GSQ-RCO IQ3_XXS | 99.7% | 98.7% | 100.5% | 99.6% |
+| GSQ-RCO IQ3_S | 99.0% | 97.2% | 101.9% | 99.1% |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bench_matrix/bm-qwen4-gsq-en-dark.svg"><img src="assets/bench_matrix/bm-qwen4-gsq-en.svg" alt="Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"></picture>
+
+<p align="center"><sub>Every build needs a shared n-gram table: BF16 40.96GB or Q8_0 21.76GB, resident in system RAM rather than VRAM. All card results use the BF16 table; the Q8_0 table was not benchmarked. IQ3_XXS and IQ3_S differ by 0.35 task-average points, within noise. Size is VRAM weight, not download size.</sub></p>
+
+<a id="p5"></a>
+## 5. Four models, original weights · Qwen official benchmarks
 
 - Protocol：BF16 original weights of four models with one shared agentic/general benchmark suite (published by Qwen, compiled by Unsloth). This is an 'original model reference' panel answering 'which model leads on which test'.
 - Source：[Qwen official](https://unsloth.ai/docs/models/qwen4)
 - Caveat：These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart).
 
-### 4.1 Absolute scores
+### 5.1 Absolute scores
 
 | Quant variant | Terminal Bench 4.1<br><sub>pts</sub> | DeepSWE v1.1<br><sub>pts</sub> | FrontierCode 2.0<br><sub>pts</sub> | NL2Repo<br><sub>pts</sub> | APEX Agents 1.1<br><sub>pts</sub> | Work360<br><sub>pts</sub> | AA-Briefcase (Elo)<br><sub>Elo</sub> | AutomationBench-AA<br><sub>pts</sub> | HealthBench Pro<br><sub>pts</sub> | GPQA<br><sub>pts</sub> | Chartography<br><sub>pts</sub> | VideoIndex<br><sub>pts</sub> |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -177,7 +209,7 @@ Two tables serve different needs:
 | Qwen3.8-27B | 5.6 | 42.2 | 14.9 | 42.3 | 47.5 | 37.1 | 1391 | 48.2 | 29.8 | 89.2 | **27.8** | 51.9 |
 | Inkling2 Mini | 5.6 | 48.2 | 15.1 | 41.8 | 50.9 | 30.4 | 1263 | 41.8 | 45.7 | 86.9 | 22.1 | 44 |
 
-### 4.2 Relative to baseline % (chart data)
+### 5.2 Relative to baseline % (chart data)
 
 | Quant variant | Terminal Bench 4.1 | DeepSWE v1.1 | FrontierCode 2.0 | NL2Repo | APEX Agents 1.1 | Work360 | AA-Briefcase (Elo) | AutomationBench-AA | HealthBench Pro | GPQA | Chartography | VideoIndex |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -190,14 +222,14 @@ Two tables serve different needs:
 
 <p align="center"><sub>These are BF16 original-model scores, not quantized ones; AA-Briefcase is an Elo score (different scale, normalized separately in the profile chart).</sub></p>
 
-<a id="p5"></a>
-## 5. Inkling-2-Mini · QUASAR-QAT
+<a id="p6"></a>
+## 6. Inkling-2-Mini · QUASAR-QAT
 
 - Protocol：Six general benchmarks: GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond. Reference is Q8_0 (27.82GB), not BF16.
 - Source：[QUASAR-QAT](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF)
 - Caveat：Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5).
 
-### 5.1 Absolute scores
+### 6.1 Absolute scores
 
 | Quant variant | GSM8K<br><sub>pts</sub> | MMLU-Pro<br><sub>pts</sub> | IFEval<br><sub>pts</sub> | HumanEval+<br><sub>pts</sub> | MBPP+<br><sub>pts</sub> | GPQA-Diamond<br><sub>pts</sub> |
 |---|---:|---:|---:|---:|---:|---:|
@@ -210,7 +242,7 @@ Two tables serve different needs:
 | Q6_K<br><sub>21.83 GB</sub> | 96.5 | 82.1 | 91.7 | 93.9 | 82.5 | 79.9 |
 | Q8_0 <sub>(Reference)</sub><br><sub>27.82 GB</sub> | 96.9 | 82.4 | **93.5** | 94.5 | 81.7 | 80.3 |
 
-### 5.2 Relative to baseline % (chart data)
+### 6.2 Relative to baseline % (chart data)
 
 | Quant variant | GSM8K | MMLU-Pro | IFEval | HumanEval+ | MBPP+ | GPQA-Diamond |
 |---|---:|---:|---:|---:|---:|---:|
@@ -227,14 +259,14 @@ Two tables serve different needs:
 
 <p align="center"><sub>Reference is Q8_0; IQ4_XS is within error of Q8_0 across the six tasks, but slightly lower on IFEval (91.7 vs 93.5).</sub></p>
 
-<a id="p6"></a>
-## 6. Inkling-2-Mini · LookAtMyQuant (personal repo)
+<a id="p7"></a>
+## 7. Inkling-2-Mini · LookAtMyQuant (personal repo)
 
 - Protocol：Same harness: GSM8K test[:200] and HumanEval (164), greedy; unmodified vs 960 thinking-token cap. This table uses the unmodified column against its own BF16 teacher (18.89 GB).
 - Source：[ShinMegamiBoson](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)
 - Caveat：Single-author self-test, only 200/164 items, noisy. The same card also lists a 960 thinking-token cap variant (e.g. 5.4GB at 93.5%/85.4%); this table uses the unmodified column only, never mixing the two.
 
-### 6.1 Absolute scores
+### 7.1 Absolute scores
 
 | Quant variant | GSM8K (200)<br><sub>%</sub> | HumanEval (164)<br><sub>%</sub> |
 |---|---:|---:|
@@ -246,7 +278,7 @@ Two tables serve different needs:
 | LAMQ 4.7GB <sub>(SQYFR)</sub><br><sub>4.72 GB</sub> | 90.5 | 67.1 |
 | LAMQ 3.9GB <sub>(SQYFR)</sub><br><sub>3.85 GB</sub> | 86.5 | 59.2 |
 
-### 6.2 Relative to baseline % (chart data)
+### 7.2 Relative to baseline % (chart data)
 
 | Quant variant | GSM8K (200) | HumanEval (164) |
 |---|---:|---:|
@@ -262,14 +294,14 @@ Two tables serve different needs:
 
 <p align="center"><sub>Single-author self-test, only 200/164 items, noisy. The same card also lists a 960 thinking-token cap variant (e.g. 5.4GB at 93.5%/85.4%); this table uses the unmodified column only, never mixing the two.</sub></p>
 
-<a id="p7"></a>
-## 7. Qwen3.8-27B · KLX GGUF (personal repo)
+<a id="p8"></a>
+## 8. Qwen3.8-27B · KLX GGUF (personal repo)
 
 - Protocol：Same harness: combined AIME 2025+2026 / IFEval / MATH-500, thinking on. Five KLX tiers + BF16 (~54GB). Paired differences against same-size Unsloth/ISTA files are included (+/-1 SE).
 - Source：[KarLexAI](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF)
 - Caveat：AIME is a combined 2025+2026 set, a different subset from ISTA's AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov.
 
-### 7.1 Absolute scores
+### 8.1 Absolute scores
 
 | Quant variant | AIME 25+26<br><sub>pts</sub> | IFEval<br><sub>pts</sub> | MATH-500<br><sub>pts</sub> |
 |---|---:|---:|---:|
@@ -280,7 +312,7 @@ Two tables serve different needs:
 | KLX IQ3_XXS <sub>(Near-full)</sub><br><sub>10.93 GB</sub> | 94.2 | **94.3** | 99 |
 | KLX IQ4_XS <sub>(Closest)</sub><br><sub>14.25 GB</sub> | 95.2 | **94.3** | 98.8 |
 
-### 7.2 Relative to baseline % (chart data)
+### 8.2 Relative to baseline % (chart data)
 
 | Quant variant | AIME 25+26 | IFEval | MATH-500 |
 |---|---:|---:|---:|
@@ -295,14 +327,14 @@ Two tables serve different needs:
 
 <p align="center"><sub>AIME is a combined 2025+2026 set, a different subset from ISTA&#x27;s AIME25; the paired Unsloth comparison has not been rerun for the three older files after the UD3.1 update in Oct-Nov.</sub></p>
 
-<a id="p8"></a>
-## 8. Qwen3.8-27B · 300-task + Agentic ladder (community)
+<a id="p9"></a>
+## 9. Qwen3.8-27B · 300-task + Agentic ladder (community)
 
 - Protocol：300 frozen-task pass rate (maximum thinking, paired with BF16) plus a separate 240-task agentic ladder (max 720, noise floor about 3 points).
 - Source：[@superalesha](https://vramcalculator.com/qwen-3-8-27b-quantization)
 - Caveat：No BF16 run for the agentic ladder; three tiers are missing from the pass-rate set (not run). p-values show no statistically significant difference from BF16 at 4-bit and above.
 
-### 8.1 Absolute scores
+### 9.1 Absolute scores
 
 | Quant variant | 300-task pass rate<br><sub>%</sub> | Agentic /720<br><sub>pts</sub> |
 |---|---:|---:|
@@ -318,7 +350,7 @@ Two tables serve different needs:
 | UD-IQ2_XXS <sub>(avoid)</sub><br><sub>7.3 GB</sub> | — | — |
 | UD-IQ1_M <sub>(Not compressed)</sub><br><sub>6.7 GB</sub> | 43 | — |
 
-### 8.2 Relative to baseline % (chart data)
+### 9.2 Relative to baseline % (chart data)
 
 | Quant variant | 300-task pass rate | Agentic /720 |
 |---|---:|---:|
@@ -348,6 +380,7 @@ Two tables serve different needs:
 
 ## Takeaways
 
+- **New pink Qwen4 ISTA panel**: GSQ-RCO IQ3_XXS keeps 99.6% of the 3-task mean at 14.03GB VRAM weights, while IQ3_S keeps 99.1% at 15.11GB; the gap is within noise, and a 40.96GB n-gram table stays in system RAM.
 - **4-bit is the knee**: 27B GSQ IQ3_S (3.5bpw, 11.8GB) matches BF16 exactly on AIME25/LCB; Flash-Next IQ3_S task mean 93.26 edges out BF16 93.12.
 - **10 points at the same size**: at 8.4GB, 27B GSQ IQ2_XS scores 96.67 AIME25 vs UD-IQ2_S 86.67 (both sides dispute the harness).
 - **Don't crush small models**: Inkling LAMQ 5.4GB HumanEval 76.8% vs BF16 89.6%, 8.9GB holds 84.8%; same-harness unmodified column only.

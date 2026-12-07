@@ -39,6 +39,9 @@ PANEL_RULES = {
     'qwen4-ud': dict(model='Qwen4-35B-A3B', provider='Unsloth Dynamic v3.1', primary=True,
         baseline='BF16 原模型', note='11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入',
         tests=['acc'], rule='all'),
+    'qwen4-gsq': dict(model='Qwen4-35B-A3B', provider='ISTA-DASLab GSQ-RCO', primary=True,
+        baseline='BF16 原模型', note='AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积',
+        tests=['aime25', 'gpqa', 'lcb', 'taskavg'], rule='all', source='qwen4-gsq', color='#d6336c'),
     'q27-gsq': dict(model='Qwen3.8-27B', provider='ISTA-DASLab GSQ-RCO', primary=True,
         baseline='BF16 原模型', note='AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测',
         tests=['aime25', 'gpqa', 'lcb', 'wiki2', 'c4', 'fwe'], rule='gsq', source='q27-gsq'),
@@ -138,13 +141,14 @@ def build_quants():
                 continue
             rows.append(dict(model=rule['model'], q=r['name'], gb=r['size'],
                              fidelity=round(fid, 2), tests=len(vals), detail=detail,
-                             tag=r.get('tag', ''), color=COLORS[rule['model']],
+                             tag=r.get('tag', ''), color=rule.get('color', COLORS[rule['model']]),
                              provider=rule['provider'], testNote=rule['note'],
                              panel=pid, primary=rule['primary']))
         rows.sort(key=lambda x: x['gb'])
         quants.extend(rows)
         panels.append(dict(model=rule['model'], panel=pid, provider=rule['provider'],
                            note=rule['note'], primary=rule['primary'],
+                           color=rule.get('color', COLORS[rule['model']]),
                            baseline=rule['baseline'], tiers=len(rows)))
     return quants, panels
 
@@ -202,7 +206,7 @@ def main():
                 '每个保真度点都标注来源机构、面板与参与测试数；不同机构面板的绝对分绝不互相比大小，只比较"相对各自原模型的保持率"。',
                 '每项归一化=该项四模型最高分，故"最强=100"是相对这四款而言，不是理论满分。Elo（AA-Briefcase）量纲不同，已排除。',
                 'superalesha 面板只有 pass@1 单项可用，噪声大、个别档 >100%；KLX 为个人仓库；Inkling QUASAR 基线是自身 Q8_0 而非 BF16——这些点在悬停提示里都单独标注，权重应低于主机构面板。',
-                'Qwen4-35B-A3B 在任务分口径下只有 Unsloth 一家公布了可逐档换算的保真度实测；其它量化机构虽有仓库，但无同协议实测，未编造补入。',
+                'Qwen4-35B-A3B 现在有 Unsloth UD 3.1 与 ISTA GSQ-RCO（粉红）两家可逐档换算的保真度面板；ISTA 面板体积是 -ngl 99 的 On GPU 权重，另需 40.96GB 系统内存 n-gram 表，不能与下载体积直接混读。其它量化机构虽有仓库，但无同协议实测，未编造补入。',
                 '口径 B（Unsloth 同源）用 Top-1 一致率，只反映 token 级一致性，不是能力保留率，不可与口径 A 的估算可比分混算或相减；只用于看同源曲线形状与拐点。',
             ],
             'testKeys': keys,

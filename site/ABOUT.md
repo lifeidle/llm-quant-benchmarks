@@ -12,19 +12,19 @@ GitHub 的 About 字段上限 **350 字符**。以下三个版本都未超限，
 ### 版本 A · 中文优先（推荐，搜索词最全）
 
 ```
-GGUF 量化模型质量对比与选型决策：保真度（KLD / Top-1 / PPL）、能力保留率、帕累托前沿与「斩杀区 kill zone」分析。覆盖 Qwen4-35B-A3B、Qwen3.8-27B、Flash-Next、Inkling-2-Mini；18 组可核对数据源、427 个数值、中英双语报告与来源台账。
+GGUF 量化模型质量对比与选型决策：保真度（KLD / Top-1 / PPL）、能力保留率、帕累托前沿与「斩杀区 kill zone」分析。覆盖 Qwen4-35B-A3B、Qwen3.8-27B、Flash-Next、Inkling-2-Mini；19 组可核对数据源、447 个数值、中英双语报告与来源台账。
 ```
 
 ### 版本 B · 中英混合（兼顾国内外搜索）
 
 ```
-量化模型选型决策 / LLM quantization benchmarks: KLD, Top-1, PPL 保真度 + 能力保留率 + Pareto frontier 帕累托前沿 + 斩杀区 kill zone。GGUF 四模型 55 档，18 组可核对数据源与 427 个数值，中英双语报告 + 来源台账。
+量化模型选型决策 / LLM quantization benchmarks: KLD, Top-1, PPL 保真度 + 能力保留率 + Pareto frontier 帕累托前沿 + 斩杀区 kill zone。GGUF 四模型 60 档，19 组可核对数据源与 447 个数值，中英双语报告 + 来源台账。
 ```
 
 ### 版本 C · 英文优先（国际受众）
 
 ```
-GGUF quantization quality & model selection: KLD / Top-1 / PPL fidelity, benchmark retention, Pareto frontier and kill-zone analysis. 4 local LLMs, 55 quant tiers, 18 verified sources, 427 numbers, bilingual reports + provenance ledger.
+GGUF quantization quality & model selection: KLD / Top-1 / PPL fidelity, benchmark retention, Pareto frontier and kill-zone analysis. 4 local LLMs, 60 quant tiers, 19 verified sources, 447 numbers, bilingual reports + provenance ledger.
 ```
 
 **关键词覆盖检查**（三个版本合起来）：`GGUF` `量化` `quantization` `KLD` `Top-1` `PPL` `保真度` `能力保留` `benchmark` `帕累托前沿` `Pareto frontier` `斩杀区` `kill zone` `选型决策` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账` `provenance ledger`。

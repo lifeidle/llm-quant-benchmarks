@@ -16,19 +16,21 @@
         "models": [
           "Inkling-2-Mini",
           "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
         ],
-        "modelCount": 3,
-        "seriesCount": 7,
-        "pointCount": 21,
+        "modelCount": 4,
+        "seriesCount": 8,
+        "pointCount": 25,
         "protocols": [
           "Inkling-2-Mini · QUASAR-QAT",
           "Qwen3.8-27B · ISTA GSQ-RCO",
-          "Qwen3.8-Flash-Next · ISTA GSQ-RCO"
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
         ],
-        "protocolCount": 3
+        "protocolCount": 4
       },
-      "note": "覆盖最广：27B + Flash-Next + Inkling 三个模型、17 个版本。但混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16），Qwen4 仅有原权重分、无体积故未入图。",
+      "note": "覆盖 27B + Flash-Next + Inkling + Qwen4 ISTA GSQ-RCO。混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16）；Qwen4 新面板用粉红区分，体积为 VRAM 权重。",
       "series": [
         {
           "id": "q27-bf16",
@@ -151,6 +153,37 @@
           ]
         },
         {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 86.03
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 87.54
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 87.54
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 86.2
+            }
+          ]
+        },
+        {
           "id": "ink-quasar",
           "model": "Inkling-2-Mini",
           "label": "QUASAR-QAT",
@@ -209,6 +242,358 @@
               "q": "Q8_0",
               "size": 27.82,
               "score": 80.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lcb",
+      "name": "LiveCodeBench v6",
+      "unit": "分",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
+        ],
+        "modelCount": 3,
+        "seriesCount": 6,
+        "pointCount": 17,
+        "protocols": [
+          "Qwen3.8-27B · ISTA GSQ-RCO",
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
+        ],
+        "protocolCount": 3
+      },
+      "note": "覆盖 Qwen3.8-27B + Flash-Next + Qwen4 ISTA GSQ-RCO 三个模型。前两家为 ISTA 同协议；Qwen4 新面板体积是 On GPU 权重，另需系统内存 n-gram 表，只比同面板趋势。",
+      "series": [
+        {
+          "id": "q27-bf16",
+          "model": "Qwen3.8-27B",
+          "label": "BF16 原权重",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 53.8,
+              "score": 85.71
+            }
+          ]
+        },
+        {
+          "id": "q27-gsq",
+          "model": "Qwen3.8-27B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#1c7ed6",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 8.4,
+              "score": 76.57
+            },
+            {
+              "q": "GSQ IQ2_S",
+              "size": 9.3,
+              "score": 82.29
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 10.1,
+              "score": 84.57
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 11.8,
+              "score": 85.71
+            }
+          ]
+        },
+        {
+          "id": "q27-ud",
+          "model": "Qwen3.8-27B",
+          "label": "Unsloth UD 3.1 (@ISTA 复测)",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "UD-IQ2_S",
+              "size": 8.4,
+              "score": 72.0
+            },
+            {
+              "q": "UD-Q2_K_XL",
+              "size": 9.8,
+              "score": 82.28
+            },
+            {
+              "q": "UD-IQ3_S",
+              "size": 12.0,
+              "score": 84.0
+            }
+          ]
+        },
+        {
+          "id": "flash-bf16",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "BF16 原权重",
+          "color": "#7048e8",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 354.0,
+              "score": 87.43
+            }
+          ]
+        },
+        {
+          "id": "flash-gsq",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ Q2_0",
+              "size": 66.4,
+              "score": 81.14
+            },
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 68.0,
+              "score": 83.43
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 75.8,
+              "score": 86.29
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 83.6,
+              "score": 86.86
+            }
+          ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 68.38
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 68.95
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 71.24
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 72.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "aime25",
+      "name": "AIME25",
+      "unit": "分",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
+        ],
+        "modelCount": 3,
+        "seriesCount": 6,
+        "pointCount": 17,
+        "protocols": [
+          "Qwen3.8-27B · ISTA GSQ-RCO",
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
+        ],
+        "protocolCount": 3
+      },
+      "note": "覆盖 27B + Flash-Next + Qwen4 ISTA GSQ-RCO。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。",
+      "series": [
+        {
+          "id": "q27-bf16",
+          "model": "Qwen3.8-27B",
+          "label": "BF16 原权重",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 53.8,
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "id": "q27-gsq",
+          "model": "Qwen3.8-27B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#1c7ed6",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 8.4,
+              "score": 96.67
+            },
+            {
+              "q": "GSQ IQ2_S",
+              "size": 9.3,
+              "score": 100.0
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 10.1,
+              "score": 100.0
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 11.8,
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "id": "q27-ud",
+          "model": "Qwen3.8-27B",
+          "label": "Unsloth UD 3.1 (@ISTA 复测)",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "UD-IQ2_S",
+              "size": 8.4,
+              "score": 86.67
+            },
+            {
+              "q": "UD-Q2_K_XL",
+              "size": 9.8,
+              "score": 100.0
+            },
+            {
+              "q": "UD-IQ3_S",
+              "size": 12.0,
+              "score": 96.67
+            }
+          ]
+        },
+        {
+          "id": "flash-bf16",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "BF16 原权重",
+          "color": "#7048e8",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 354.0,
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "id": "flash-gsq",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ Q2_0",
+              "size": 66.4,
+              "score": 96.67
+            },
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 68.0,
+              "score": 96.67
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 75.8,
+              "score": 100.0
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 83.6,
+              "score": 100.0
+            }
+          ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 92.33
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 92.67
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 95.0
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 94.33
             }
           ]
         }
@@ -352,292 +737,6 @@
       ]
     },
     {
-      "key": "lcb",
-      "name": "LiveCodeBench v6",
-      "unit": "分",
-      "better": "high",
-      "coverage": {
-        "models": [
-          "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
-        ],
-        "modelCount": 2,
-        "seriesCount": 5,
-        "pointCount": 13,
-        "protocols": [
-          "Qwen3.8-27B · ISTA GSQ-RCO",
-          "Qwen3.8-Flash-Next · ISTA GSQ-RCO"
-        ],
-        "protocolCount": 2
-      },
-      "note": "覆盖 Qwen3.8-27B + Flash-Next 两个模型、13 个版本，全部来自 ISTA-DASLab 同一协议——口径最干净。缺 Qwen4 与 Inkling。",
-      "series": [
-        {
-          "id": "q27-bf16",
-          "model": "Qwen3.8-27B",
-          "label": "BF16 原权重",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 53.8,
-              "score": 85.71
-            }
-          ]
-        },
-        {
-          "id": "q27-gsq",
-          "model": "Qwen3.8-27B",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#1c7ed6",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 8.4,
-              "score": 76.57
-            },
-            {
-              "q": "GSQ IQ2_S",
-              "size": 9.3,
-              "score": 82.29
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 10.1,
-              "score": 84.57
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 11.8,
-              "score": 85.71
-            }
-          ]
-        },
-        {
-          "id": "q27-ud",
-          "model": "Qwen3.8-27B",
-          "label": "Unsloth UD 3.1 (@ISTA 复测)",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "UD-IQ2_S",
-              "size": 8.4,
-              "score": 72.0
-            },
-            {
-              "q": "UD-Q2_K_XL",
-              "size": 9.8,
-              "score": 82.28
-            },
-            {
-              "q": "UD-IQ3_S",
-              "size": 12.0,
-              "score": 84.0
-            }
-          ]
-        },
-        {
-          "id": "flash-bf16",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "BF16 原权重",
-          "color": "#7048e8",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 354.0,
-              "score": 87.43
-            }
-          ]
-        },
-        {
-          "id": "flash-gsq",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#7048e8",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ Q2_0",
-              "size": 66.4,
-              "score": 81.14
-            },
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 68.0,
-              "score": 83.43
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 75.8,
-              "score": 86.29
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 83.6,
-              "score": 86.86
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "aime25",
-      "name": "AIME25",
-      "unit": "分",
-      "better": "high",
-      "coverage": {
-        "models": [
-          "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
-        ],
-        "modelCount": 2,
-        "seriesCount": 5,
-        "pointCount": 13,
-        "protocols": [
-          "Qwen3.8-27B · ISTA GSQ-RCO",
-          "Qwen3.8-Flash-Next · ISTA GSQ-RCO"
-        ],
-        "protocolCount": 2
-      },
-      "note": "同 LCB：2 模型 13 版本、ISTA 同协议。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。",
-      "series": [
-        {
-          "id": "q27-bf16",
-          "model": "Qwen3.8-27B",
-          "label": "BF16 原权重",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 53.8,
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "id": "q27-gsq",
-          "model": "Qwen3.8-27B",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#1c7ed6",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 8.4,
-              "score": 96.67
-            },
-            {
-              "q": "GSQ IQ2_S",
-              "size": 9.3,
-              "score": 100.0
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 10.1,
-              "score": 100.0
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 11.8,
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "id": "q27-ud",
-          "model": "Qwen3.8-27B",
-          "label": "Unsloth UD 3.1 (@ISTA 复测)",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "UD-IQ2_S",
-              "size": 8.4,
-              "score": 86.67
-            },
-            {
-              "q": "UD-Q2_K_XL",
-              "size": 9.8,
-              "score": 100.0
-            },
-            {
-              "q": "UD-IQ3_S",
-              "size": 12.0,
-              "score": 96.67
-            }
-          ]
-        },
-        {
-          "id": "flash-bf16",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "BF16 原权重",
-          "color": "#7048e8",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 354.0,
-              "score": 100.0
-            }
-          ]
-        },
-        {
-          "id": "flash-gsq",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#7048e8",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ Q2_0",
-              "size": 66.4,
-              "score": 96.67
-            },
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 68.0,
-              "score": 96.67
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 75.8,
-              "score": 100.0
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 83.6,
-              "score": 100.0
-            }
-          ]
-        }
-      ]
-    },
-    {
       "key": "zs",
       "name": "Zero-shot 5 项均分",
       "unit": "分",
@@ -770,6 +869,107 @@
               "q": "GSQ IQ3_XXS",
               "size": 75.8,
               "score": 77.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "taskavg",
+      "name": "三项任务均值",
+      "unit": "分",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
+        ],
+        "modelCount": 2,
+        "seriesCount": 3,
+        "pointCount": 9,
+        "protocols": [
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
+        ],
+        "protocolCount": 2
+      },
+      "note": "仅 Qwen4 ISTA GSQ-RCO 新面板：AIME25 / GPQA-Diamond / LCB v6 三项均值，4 档 + BF16。不同机构的任务均值口径不同，只比同一面板内的趋势。",
+      "series": [
+        {
+          "id": "flash-bf16",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "BF16 原权重",
+          "color": "#7048e8",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 354.0,
+              "score": 93.12
+            }
+          ]
+        },
+        {
+          "id": "flash-gsq",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ Q2_0",
+              "size": 66.4,
+              "score": 89.07
+            },
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 68.0,
+              "score": 89.16
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 75.8,
+              "score": 92.57
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 83.6,
+              "score": 93.26
+            }
+          ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 82.25
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 83.05
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 84.59
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 84.24
             }
           ]
         }

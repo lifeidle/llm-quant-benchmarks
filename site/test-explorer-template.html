@@ -140,7 +140,7 @@ function qChart(t){
   h+='<text x="'+(ml-4)+'" y="'+(mt-14)+'" class="lbl">相对基线保持率</text>';
   const CMAP={'Qwen4-35B-A3B':'#e8590c','Qwen3.8-27B':'#1c7ed6','Qwen3.8-Flash-Next':'#7048e8','Inkling2 Mini':'#2f9e44'};
   t.quant.lines.forEach((l,li)=>{
-    const col=CMAP[l.model]||'#888', pts=[...l.points].sort((a,b)=>a.gb-b.gb);
+    const col=l.color||CMAP[l.model]||'#888', pts=[...l.points].sort((a,b)=>a.gb-b.gb);
     if(pts.length>1) h+='<polyline points="'+pts.map(p=>lx(p.gb).toFixed(1)+','+ly(p.retention).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+(l.primary?2.2:1.6)+'" stroke-opacity="'+(l.primary?.85:.6)+'"'+(l.primary?'':' stroke-dasharray="5 3"')+' stroke-linejoin="round"/>';
     pts.forEach(p=>{
       const x=lx(p.gb),y=ly(p.retention),nm=l.model+'|'+l.panel+'|'+p.q;

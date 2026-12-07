@@ -13,7 +13,7 @@
       "每个保真度点都标注来源机构、面板与参与测试数；不同机构面板的绝对分绝不互相比大小，只比较\"相对各自原模型的保持率\"。",
       "每项归一化=该项四模型最高分，故\"最强=100\"是相对这四款而言，不是理论满分。Elo（AA-Briefcase）量纲不同，已排除。",
       "superalesha 面板只有 pass@1 单项可用，噪声大、个别档 >100%；KLX 为个人仓库；Inkling QUASAR 基线是自身 Q8_0 而非 BF16——这些点在悬停提示里都单独标注，权重应低于主机构面板。",
-      "Qwen4-35B-A3B 在任务分口径下只有 Unsloth 一家公布了可逐档换算的保真度实测；其它量化机构虽有仓库，但无同协议实测，未编造补入。",
+      "Qwen4-35B-A3B 现在有 Unsloth UD 3.1 与 ISTA GSQ-RCO（粉红）两家可逐档换算的保真度面板；ISTA 面板体积是 -ngl 99 的 On GPU 权重，另需 40.96GB 系统内存 n-gram 表，不能与下载体积直接混读。其它量化机构虽有仓库，但无同协议实测，未编造补入。",
       "口径 B（Unsloth 同源）用 Top-1 一致率，只反映 token 级一致性，不是能力保留率，不可与口径 A 的估算可比分混算或相减；只用于看同源曲线形状与拐点。"
     ],
     "testKeys": [
@@ -542,6 +542,82 @@
       "provider": "Unsloth Dynamic v3.1",
       "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入",
       "panel": "qwen4-ud",
+      "primary": true
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "q": "GSQ-RCO IQ2_S",
+      "gb": 11.88,
+      "fidelity": 96.78,
+      "tests": 4,
+      "detail": {
+        "aime25": 96.9,
+        "gpqa": 97.0,
+        "lcb": 96.5,
+        "taskavg": 96.8
+      },
+      "tag": "ISTA",
+      "color": "#d6336c",
+      "provider": "ISTA-DASLab GSQ-RCO",
+      "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "panel": "qwen4-gsq",
+      "primary": true
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "q": "GSQ-RCO Q2_K_XL",
+      "gb": 12.96,
+      "fidelity": 97.73,
+      "tests": 4,
+      "detail": {
+        "aime25": 97.2,
+        "gpqa": 98.7,
+        "lcb": 97.3,
+        "taskavg": 97.7
+      },
+      "tag": "ISTA",
+      "color": "#d6336c",
+      "provider": "ISTA-DASLab GSQ-RCO",
+      "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "panel": "qwen4-gsq",
+      "primary": true
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "q": "GSQ-RCO IQ3_XXS",
+      "gb": 14.03,
+      "fidelity": 99.6,
+      "tests": 4,
+      "detail": {
+        "aime25": 99.7,
+        "gpqa": 98.7,
+        "lcb": 100.5,
+        "taskavg": 99.6
+      },
+      "tag": "ISTA 甜点",
+      "color": "#d6336c",
+      "provider": "ISTA-DASLab GSQ-RCO",
+      "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "panel": "qwen4-gsq",
+      "primary": true
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "q": "GSQ-RCO IQ3_S",
+      "gb": 15.11,
+      "fidelity": 99.27,
+      "tests": 4,
+      "detail": {
+        "aime25": 99.0,
+        "gpqa": 97.2,
+        "lcb": 101.9,
+        "taskavg": 99.1
+      },
+      "tag": "ISTA 推荐",
+      "color": "#d6336c",
+      "provider": "ISTA-DASLab GSQ-RCO",
+      "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "panel": "qwen4-gsq",
       "primary": true
     },
     {
@@ -1210,8 +1286,19 @@
       "provider": "Unsloth Dynamic v3.1",
       "note": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入",
       "primary": true,
+      "color": "#e8590c",
       "baseline": "BF16 原模型",
       "tiers": 21
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "panel": "qwen4-gsq",
+      "provider": "ISTA-DASLab GSQ-RCO",
+      "note": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "primary": true,
+      "color": "#d6336c",
+      "baseline": "BF16 原模型",
+      "tiers": 4
     },
     {
       "model": "Qwen3.8-27B",
@@ -1219,6 +1306,7 @@
       "provider": "ISTA-DASLab GSQ-RCO",
       "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测",
       "primary": true,
+      "color": "#1c7ed6",
       "baseline": "BF16 原模型",
       "tiers": 4
     },
@@ -1228,6 +1316,7 @@
       "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
       "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
       "primary": true,
+      "color": "#1c7ed6",
       "baseline": "BF16 原模型",
       "tiers": 3
     },
@@ -1237,6 +1326,7 @@
       "provider": "KarLexAI KLX（个人仓库）",
       "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
       "primary": false,
+      "color": "#1c7ed6",
       "baseline": "BF16 原模型",
       "tiers": 5
     },
@@ -1246,6 +1336,7 @@
       "provider": "superalesha（300任务+Agentic，个人评测）",
       "note": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主",
       "primary": false,
+      "color": "#1c7ed6",
       "baseline": "BF16 原模型",
       "tiers": 6
     },
@@ -1255,6 +1346,7 @@
       "provider": "ISTA-DASLab GSQ-RCO",
       "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16",
       "primary": true,
+      "color": "#7048e8",
       "baseline": "BF16 原模型",
       "tiers": 4
     },
@@ -1264,6 +1356,7 @@
       "provider": "LookAtMyQuant（个人仓库）",
       "note": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）",
       "primary": true,
+      "color": "#2f9e44",
       "baseline": "BF16 教师",
       "tiers": 6
     },
@@ -1273,6 +1366,7 @@
       "provider": "QUASAR-QAT",
       "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
       "primary": false,
+      "color": "#2f9e44",
       "baseline": "Q8_0",
       "tiers": 7
     }

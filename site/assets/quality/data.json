@@ -1140,6 +1140,36 @@
           "retention": 99.6
         }
       ]
+    },
+    {
+      "id": "qwen4-gsq-ret",
+      "name": "Qwen4-35B-A3B / ISTA GSQ-RCO",
+      "color": "#d6336c",
+      "protocol": "3-task mean relative to same-card BF16 (84.97); AIME25 10 runs, GPQA-D / LCB v6 3 runs each, xhigh. GB = On GPU weights; GGUF file +1.51GB and a 40.96GB BF16 n-gram table stays in system RAM.",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "points": [
+        {
+          "q": "GSQ IQ2_S",
+          "gb": 11.88,
+          "retention": 96.8
+        },
+        {
+          "q": "GSQ Q2_K_XL",
+          "gb": 12.96,
+          "retention": 97.7
+        },
+        {
+          "q": "GSQ IQ3_XXS",
+          "gb": 14.03,
+          "retention": 99.6
+        },
+        {
+          "q": "GSQ IQ3_S",
+          "gb": 15.11,
+          "retention": 99.1
+        }
+      ],
+      "collected": "2026-12-06"
     }
   ],
   "caveats": [

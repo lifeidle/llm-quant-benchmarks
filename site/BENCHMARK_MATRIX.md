@@ -1,12 +1,12 @@
 # 跨模型量化质量 · 同测试绝对分数矩阵
 
-> 采集：2026-12-06 · 8 个同协议面板 · 66 个量化版本 · 4 个模型
+> 采集：2026-12-06 · 9 个同协议面板 · 76 个版本行 · 4 个模型
 
 ## 为什么是「面板」而不是一张大表
 
 没有任何一个发布方用同一套测试同时测过所有模型 × 所有量化档。把不同来源的分数硬塞进一张表会造成**跨协议混算**——AIME25 单次 100% 和 14 次重复的 93–96% 不是一回事，96K 上下文的 LiveCodeBench 和 128K 的也不是一回事。
 
-因此本文档拆成 **8 个面板**，每个面板锁定一个发布方的**同一测试协议**；面板内可以严格横比，面板间只比形状和拐点。
+因此本文档拆成 **9 个面板**，每个面板锁定一个发布方的**同一测试协议**；面板内可以严格横比，面板间只比形状和拐点。
 
 两张表各有用途：
 
@@ -22,11 +22,12 @@
 | 1 | [Qwen3.8-27B · ISTA GSQ-RCO](#p1) | 7 | 8 | BF16 |
 | 2 | [Qwen3.8-Flash-Next · ISTA GSQ-RCO](#p2) | 5 | 5 | BF16 |
 | 3 | [Qwen4-35B-A3B · Unsloth UD v3.1](#p3) | 4 | 22 | BF16 / UD-Q8_K_XL |
-| 4 | [四大模型原权重 · Qwen 官方基准](#p4) | 12 | 4 | Qwen4-35B-A3B |
-| 5 | [Inkling-2-Mini · QUASAR-QAT](#p5) | 6 | 8 | Q8_0 |
-| 6 | [Inkling-2-Mini · LookAtMyQuant（个人仓库）](#p6) | 2 | 7 | BF16 教师 |
-| 7 | [Qwen3.8-27B · KLX GGUF（个人仓库）](#p7) | 3 | 6 | BF16 |
-| 8 | [Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）](#p8) | 2 | 11 | BF16 / 阶梯最高档 |
+| 4 | [Qwen4-35B-A3B · ISTA GSQ-RCO GGUF](#p4) | 4 | 5 | BF16 |
+| 5 | [四大模型原权重 · Qwen 官方基准](#p5) | 12 | 4 | Qwen4-35B-A3B |
+| 6 | [Inkling-2-Mini · QUASAR-QAT](#p6) | 6 | 8 | Q8_0 |
+| 7 | [Inkling-2-Mini · LookAtMyQuant（个人仓库）](#p7) | 2 | 7 | BF16 教师 |
+| 8 | [Qwen3.8-27B · KLX GGUF（个人仓库）](#p8) | 3 | 6 | BF16 |
+| 9 | [Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）](#p9) | 2 | 11 | BF16 / 阶梯最高档 |
 
 <a id="p1"></a>
 ## 1. Qwen3.8-27B · ISTA GSQ-RCO
@@ -162,13 +163,44 @@
 <p align="center"><sub>Qwen4 官方未发布 AIME25/GPQA 等分项量化分，只有 4 项汇总；故不能与 ISTA 单项面板拼接。BFCL/视觉基线为 UD-Q8_K_XL 非 BF16。</sub></p>
 
 <a id="p4"></a>
-## 4. 四大模型原权重 · Qwen 官方基准
+## 4. Qwen4-35B-A3B · ISTA GSQ-RCO GGUF
+
+- 协议：发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。
+- 来源：[ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) · [Unsloth 反驳](https://github.com/IST-DASLab/GSQ-RCO-eval)
+- 注意：每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。
+
+### 4.1 绝对分数
+
+| 量化版本 | AIME25<br><sub>分</sub> | GPQA-Diamond<br><sub>分</sub> | LiveCodeBench v6<br><sub>分</sub> | 三项任务均值<br><sub>分</sub> |
+|---|---:|---:|---:|---:|
+| BF16 原模型 <sub>(基线)</sub><br><sub>69.06 GB</sub> | **95.33** | **88.72** | 70.86 | **84.97** |
+| GSQ-RCO IQ2_S <sub>(ISTA)</sub><br><sub>11.88 GB</sub> | 92.33 | 86.03 | 68.38 | 82.25 |
+| GSQ-RCO Q2_K_XL <sub>(ISTA)</sub><br><sub>12.96 GB</sub> | 92.67 | 87.54 | 68.95 | 83.05 |
+| GSQ-RCO IQ3_XXS <sub>(ISTA 甜点)</sub><br><sub>14.03 GB</sub> | 95 | 87.54 | 71.24 | 84.59 |
+| GSQ-RCO IQ3_S <sub>(ISTA 推荐)</sub><br><sub>15.11 GB</sub> | 94.33 | 86.2 | **72.19** | 84.24 |
+
+### 4.2 相对基线 %（连线图数据）
+
+| 量化版本 | AIME25 | GPQA-Diamond | LiveCodeBench v6 | 三项任务均值 |
+|---|---:|---:|---:|---:|
+| BF16 原模型 | 100.0% | 100.0% | 100.0% | 100.0% |
+| GSQ-RCO IQ2_S | 96.9% | 97.0% | 96.5% | 96.8% |
+| GSQ-RCO Q2_K_XL | 97.2% | 98.7% | 97.3% | 97.7% |
+| GSQ-RCO IQ3_XXS | 99.7% | 98.7% | 100.5% | 99.6% |
+| GSQ-RCO IQ3_S | 99.0% | 97.2% | 101.9% | 99.1% |
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bench_matrix/bm-qwen4-gsq-dark.svg"><img src="assets/bench_matrix/bm-qwen4-gsq.svg" alt="Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"></picture>
+
+<p align="center"><sub>每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。</sub></p>
+
+<a id="p5"></a>
+## 5. 四大模型原权重 · Qwen 官方基准
 
 - 协议：四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。
 - 来源：[Qwen 官方](https://unsloth.ai/docs/models/qwen4)
 - 注意：这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。
 
-### 4.1 绝对分数
+### 5.1 绝对分数
 
 | 量化版本 | Terminal Bench 4.1<br><sub>分</sub> | DeepSWE v1.1<br><sub>分</sub> | FrontierCode 2.0<br><sub>分</sub> | NL2Repo<br><sub>分</sub> | APEX Agents 1.1<br><sub>分</sub> | Work360<br><sub>分</sub> | AA-Briefcase (Elo)<br><sub>Elo</sub> | AutomationBench-AA<br><sub>分</sub> | HealthBench Pro<br><sub>分</sub> | GPQA<br><sub>分</sub> | Chartography<br><sub>分</sub> | VideoIndex<br><sub>分</sub> |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -177,7 +209,7 @@
 | Qwen3.8-27B | 5.6 | 42.2 | 14.9 | 42.3 | 47.5 | 37.1 | 1391 | 48.2 | 29.8 | 89.2 | **27.8** | 51.9 |
 | Inkling2 Mini | 5.6 | 48.2 | 15.1 | 41.8 | 50.9 | 30.4 | 1263 | 41.8 | 45.7 | 86.9 | 22.1 | 44 |
 
-### 4.2 相对基线 %（连线图数据）
+### 5.2 相对基线 %（连线图数据）
 
 | 量化版本 | Terminal Bench 4.1 | DeepSWE v1.1 | FrontierCode 2.0 | NL2Repo | APEX Agents 1.1 | Work360 | AA-Briefcase (Elo) | AutomationBench-AA | HealthBench Pro | GPQA | Chartography | VideoIndex |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -190,14 +222,14 @@
 
 <p align="center"><sub>这些是 BF16 原模型分数，不是量化版；AA-Briefcase 是 Elo 分（量纲不同，连线图中单独归一化）。</sub></p>
 
-<a id="p5"></a>
-## 5. Inkling-2-Mini · QUASAR-QAT
+<a id="p6"></a>
+## 6. Inkling-2-Mini · QUASAR-QAT
 
 - 协议：6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。
 - 来源：[QUASAR-QAT](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF)
 - 注意：参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。
 
-### 5.1 绝对分数
+### 6.1 绝对分数
 
 | 量化版本 | GSM8K<br><sub>分</sub> | MMLU-Pro<br><sub>分</sub> | IFEval<br><sub>分</sub> | HumanEval+<br><sub>分</sub> | MBPP+<br><sub>分</sub> | GPQA-Diamond<br><sub>分</sub> |
 |---|---:|---:|---:|---:|---:|---:|
@@ -210,7 +242,7 @@
 | Q6_K<br><sub>21.83 GB</sub> | 96.5 | 82.1 | 91.7 | 93.9 | 82.5 | 79.9 |
 | Q8_0 <sub>(参考)</sub><br><sub>27.82 GB</sub> | 96.9 | 82.4 | **93.5** | 94.5 | 81.7 | 80.3 |
 
-### 5.2 相对基线 %（连线图数据）
+### 6.2 相对基线 %（连线图数据）
 
 | 量化版本 | GSM8K | MMLU-Pro | IFEval | HumanEval+ | MBPP+ | GPQA-Diamond |
 |---|---:|---:|---:|---:|---:|---:|
@@ -227,14 +259,14 @@
 
 <p align="center"><sub>参考是 Q8_0；IQ4_XS 在 6 项上与 Q8_0 差异在误差范围内，但 IFEval 略低（91.7 vs 93.5）。</sub></p>
 
-<a id="p6"></a>
-## 6. Inkling-2-Mini · LookAtMyQuant（个人仓库）
+<a id="p7"></a>
+## 7. Inkling-2-Mini · LookAtMyQuant（个人仓库）
 
 - 协议：同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。
 - 来源：[ShinMegamiBoson](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB)
 - 注意：作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。
 
-### 6.1 绝对分数
+### 7.1 绝对分数
 
 | 量化版本 | GSM8K (200)<br><sub>%</sub> | HumanEval (164)<br><sub>%</sub> |
 |---|---:|---:|
@@ -246,7 +278,7 @@
 | LAMQ 4.7GB <sub>(SQYFR)</sub><br><sub>4.72 GB</sub> | 90.5 | 67.1 |
 | LAMQ 3.9GB <sub>(SQYFR)</sub><br><sub>3.85 GB</sub> | 86.5 | 59.2 |
 
-### 6.2 相对基线 %（连线图数据）
+### 7.2 相对基线 %（连线图数据）
 
 | 量化版本 | GSM8K (200) | HumanEval (164) |
 |---|---:|---:|
@@ -262,14 +294,14 @@
 
 <p align="center"><sub>作者单人自测，样本仅 200/164 题，噪声大；同一模型卡另列 thinking 上限 960 的更高分（如 5.4GB 达 93.5%/85.4%），本表统一取 unmodified 列，不混用两种口径。</sub></p>
 
-<a id="p7"></a>
-## 7. Qwen3.8-27B · KLX GGUF（个人仓库）
+<a id="p8"></a>
+## 8. Qwen3.8-27B · KLX GGUF（个人仓库）
 
 - 协议：同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。
 - 来源：[KarLexAI](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF)
 - 注意：AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。
 
-### 7.1 绝对分数
+### 8.1 绝对分数
 
 | 量化版本 | AIME 25+26<br><sub>分</sub> | IFEval<br><sub>分</sub> | MATH-500<br><sub>分</sub> |
 |---|---:|---:|---:|
@@ -280,7 +312,7 @@
 | KLX IQ3_XXS <sub>(近满血)</sub><br><sub>10.93 GB</sub> | 94.2 | **94.3** | 99 |
 | KLX IQ4_XS <sub>(最接近)</sub><br><sub>14.25 GB</sub> | 95.2 | **94.3** | 98.8 |
 
-### 7.2 相对基线 %（连线图数据）
+### 8.2 相对基线 %（连线图数据）
 
 | 量化版本 | AIME 25+26 | IFEval | MATH-500 |
 |---|---:|---:|---:|
@@ -295,14 +327,14 @@
 
 <p align="center"><sub>AIME 是 2025+2026 合并集，与 ISTA 的 AIME25 不同子集；与 Unsloth 的配对在 10–11 月 UD3.1 更新后，三档旧文件对比尚未重跑。</sub></p>
 
-<a id="p8"></a>
-## 8. Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）
+<a id="p9"></a>
+## 9. Qwen3.8-27B · 300任务 + Agentic 阶梯（个人评测）
 
 - 协议：300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。
 - 来源：[@superalesha](https://vramcalculator.com/qwen-3-8-27b-quantization)
 - 注意：agentic 阶梯 BF16 未跑；通过率中三档空缺（未跑该集合）。p 值显示 4bit 以上与 BF16 差异无统计显著性。
 
-### 8.1 绝对分数
+### 9.1 绝对分数
 
 | 量化版本 | 300任务通过率<br><sub>%</sub> | Agentic /720<br><sub>分</sub> |
 |---|---:|---:|
@@ -318,7 +350,7 @@
 | UD-IQ2_XXS <sub>(avoid)</sub><br><sub>7.3 GB</sub> | — | — |
 | UD-IQ1_M <sub>(非压缩模型)</sub><br><sub>6.7 GB</sub> | 43 | — |
 
-### 8.2 相对基线 %（连线图数据）
+### 9.2 相对基线 %（连线图数据）
 
 | 量化版本 | 300任务通过率 | Agentic /720 |
 |---|---:|---:|
@@ -348,6 +380,7 @@
 
 ## 结论速览
 
+- **Qwen4 新增 ISTA 粉红面板**：GSQ-RCO IQ3_XXS 以 14.03GB 显存权重保留 99.6% 三项任务均值，IQ3_S 15.11GB 保留 99.1%；两者差异在误差内，另需系统内存中的 40.96GB n-gram 表。
 - **4bit 是拐点**：27B 的 GSQ IQ3_S（3.5bpw, 11.8GB）在 AIME25/LCB 上与 BF16 完全持平；Flash-Next IQ3_S 三项任务均值 93.26 反超 BF16 93.12。
 - **同体积差 10 分**：27B 同为 8.4GB，GSQ IQ2_XS 的 AIME25 96.67 对 UD-IQ2_S 86.67（但双方对测试口径有公开争议）。
 - **小模型别压太狠**：Inkling LAMQ 5.4GB 的 HumanEval 76.8% 对 BF16 89.6%，8.9GB 保持在 84.8%；这是同一 harness 的 unmodified 口径。

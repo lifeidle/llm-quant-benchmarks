@@ -150,6 +150,8 @@ added = [
      'en': 'Added Unsloth UD v3.1 nine-tier KLD / Top-1 for Inkling-2-Mini (reference UD-Q8_K_XL).'},
     {'id': 'add-q4', 'zh': 'Qwen4-35B-A3B 新增 ngquocvinh 29 档与 bartowski 24 档保真度表；同档位跨发布方数值不可横比。',
      'en': 'Added ngquocvinh 29-tier and bartowski 24-tier fidelity tables for Qwen4-35B-A3B; values for the same tier are not comparable across publishers.'},
+    {'id': 'add-q4-gsq', 'zh': '新增 ISTA-DASLab Qwen4-35B-A3B GSQ-RCO 面板（粉红）：IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S 四档，AIME25 / GPQA-D / LCB v6 / 任务均值；体积为 On GPU 权重，另需系统内存中的 n-gram 表。',
+     'en': 'Added the pink ISTA-DASLab Qwen4-35B-A3B GSQ-RCO panel: IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S on AIME25 / GPQA-D / LCB v6 / task mean. Size is On GPU weights; the n-gram table stays in system RAM.'},
 ]
 
 n_numeric = sum(e['count'] for e in entries)

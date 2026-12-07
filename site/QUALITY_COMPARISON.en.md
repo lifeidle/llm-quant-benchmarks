@@ -237,18 +237,18 @@ The closest view to Artificial Analysis' "intelligence index": size vs capabilit
 | UD-Q4_K_XL | 17.63 | 98 | 0.0107 |
 #### Qwen3.8-Flash-Next / Unsloth D3.1
 
-- Protocol：BF16 full 355GB reference; mean KLD over 10 quants; Top-1 recovery rate (n-gram table fixed >=4bit)
+- Protocol：BF16 full reference; mean KLD & Top-1 recovery over 10 quants (official qwen3.8-next table, 3-dec top-1 / 6-dec KLD)
 - Size basis：total size incl. n-gram shard
-- Source：[www.unsloth.ai](https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs)
+- Source：[www.unsloth.ai](https://www.unsloth.ai/docs/zh/mo-xing/qwen3.8-next)
 | Quant | Size GB | Top-1 % | KLD ↓ |
 |---:|---:|---:|---:|
 | IQ1_S | 72.5 | 77.33 | 0.3961 |
 | IQ1_M | 74.5 | 79.69 | 0.3147 |
 | Q2_K_XL | 78.9 | 82.72 | 0.2246 |
 | IQ3_XXS | 82 | 85.41 | 0.1651 |
-| Q3_K_XL | 90 | 88.32 | 0.1065 |
+| Q3_K_XL | 90 | 88.31 | 0.1065 |
 | IQ4_XS | 93.7 | 89.55 | 0.0836 |
-| Q4_K_XL | 111.3 | 92.26 | 0.0469 |
+| Q4_K_XL | 111.3 | 92.25 | 0.0469 |
 | Q5_K_XL | 158.3 | 93.68 | 0.0304 |
 | Q6_K_XL | 169.2 | 94.09 | 0.0271 |
 | Q8_0 | 188.2 | 94.12 | 0.0266 |
@@ -297,6 +297,17 @@ The closest view to Artificial Analysis' "intelligence index": size vs capabilit
 | IQ3_XXS | 11.66 | 99.1 |
 | Q3_K_M | 13.63 | 99.5 |
 | IQ4_XS | 15.68 | 99.6 |
+
+#### Qwen4-35B-A3B / ISTA GSQ-RCO
+
+- Protocol: 3-task mean relative to same-card BF16 (84.97); AIME25 10 runs, GPQA-D / LCB v6 3 runs each, xhigh. GB = On GPU weights; GGUF file +1.51GB and a 40.96GB BF16 n-gram table stays in system RAM.
+- Source: [link](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
+| Quant | Size GB | Retention % |
+| --- | ---: | ---: |
+| GSQ IQ2_S | 11.88 | 96.8 |
+| GSQ Q2_K_XL | 12.96 | 97.7 |
+| GSQ IQ3_XXS | 14.03 | 99.6 |
+| GSQ IQ3_S | 15.11 | 99.1 |
 
 ## Picking a quant by hardware (speed + quality)
 

@@ -70,9 +70,9 @@ td.name{font-weight:600}
 <body>
 <div class="wrap">
   <h1>同测试绝对分数矩阵</h1>
-  <div class="sub">8 个同协议面板 · 66 个量化版本 · 4 个模型 &nbsp;|&nbsp; 横轴 = 测试项，每条线 = 一个量化版本 &nbsp;|&nbsp; 采集 2026-12-06</div>
+  <div class="sub">9 个同协议面板 · 76 个版本行 · 4 个模型 &nbsp;|&nbsp; 横轴 = 测试项，每条线 = 一个量化版本 &nbsp;|&nbsp; 采集 2026-12-06</div>
   <div class="disclaimer">
-    <b>先看口径：</b>没有任何发布方用同一套测试测过所有模型 × 所有量化档。这里把数据拆成 8 个面板，每个面板锁定一个发布方的同一测试协议——<b>面板内可严格横比，面板间只比形状与拐点</b>。
+    <b>先看口径：</b>没有任何发布方用同一套测试测过所有模型 × 所有量化档。这里把数据拆成 9 个面板，每个面板锁定一个发布方的同一测试协议——<b>面板内可严格横比，面板间只比形状与拐点</b>。
     折线图纵轴是「相对基线 %」（100 = 追平原模型），这样不同量纲（分 / PPL / Elo）能画在同一张图。表格提供原始绝对分。
   </div>
 
@@ -826,6 +826,137 @@ const DATA = {
       "protocolEn": "Three test families under one protocol (A100/B200, thinking on): (1) 4-Bench accuracy = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro aggregated over 300 questions x 4 samples, BF16=95.3; (2) BFCL v3 AST tool use, 200 questions x 2; (3) vision ChartQA/DocVQA/TextVQA, 100 questions each. The latter two use UD-Q8_K_XL as reference.",
       "caveatEn": "Qwen4 publishes no per-task quantized scores for AIME25/GPQA, only the 4-task aggregate; it cannot be joined with ISTA's per-task panels. BFCL/vision baselines are UD-Q8_K_XL, not BF16.",
       "baselineLabelEn": "BF16 / UD-Q8_K_XL"
+    },
+    {
+      "id": "qwen4-gsq",
+      "name": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+      "nameEn": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+      "group": "Qwen4-35B-A3B",
+      "color": "#d6336c",
+      "provider": "ISTA-DASLab",
+      "protocol": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "source2": "https://github.com/IST-DASLab/GSQ-RCO-eval",
+      "caveat": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+      "baselineLabel": "BF16",
+      "tests": [
+        {
+          "key": "aime25",
+          "name": "AIME25",
+          "unit": "分",
+          "better": "high",
+          "base": 95.33,
+          "nameEn": "AIME25",
+          "unitEn": "pts"
+        },
+        {
+          "key": "gpqa",
+          "name": "GPQA-Diamond",
+          "unit": "分",
+          "better": "high",
+          "base": 88.72,
+          "nameEn": "GPQA-Diamond",
+          "unitEn": "pts"
+        },
+        {
+          "key": "lcb",
+          "name": "LiveCodeBench v6",
+          "unit": "分",
+          "better": "high",
+          "base": 70.86,
+          "nameEn": "LiveCodeBench v6",
+          "unitEn": "pts"
+        },
+        {
+          "key": "taskavg",
+          "name": "三项任务均值",
+          "unit": "分",
+          "better": "high",
+          "base": 84.97,
+          "nameEn": "3-task mean",
+          "unitEn": "pts"
+        }
+      ],
+      "rows": [
+        {
+          "name": "BF16 原模型",
+          "tag": "基线",
+          "size": 69.06,
+          "bpw": 16.0,
+          "color": "#f08c00",
+          "scores": {
+            "aime25": 95.33,
+            "gpqa": 88.72,
+            "lcb": 70.86,
+            "taskavg": 84.97
+          },
+          "nameEn": "BF16 original",
+          "tagEn": "Baseline"
+        },
+        {
+          "name": "GSQ-RCO IQ2_S",
+          "tag": "ISTA",
+          "size": 11.88,
+          "bpw": 2.75,
+          "color": "#d6336c",
+          "scores": {
+            "aime25": 92.33,
+            "gpqa": 86.03,
+            "lcb": 68.38,
+            "taskavg": 82.25
+          },
+          "nameEn": "GSQ-RCO IQ2_S",
+          "tagEn": "ISTA"
+        },
+        {
+          "name": "GSQ-RCO Q2_K_XL",
+          "tag": "ISTA",
+          "size": 12.96,
+          "bpw": 3.0,
+          "color": "#e64980",
+          "scores": {
+            "aime25": 92.67,
+            "gpqa": 87.54,
+            "lcb": 68.95,
+            "taskavg": 83.05
+          },
+          "nameEn": "GSQ-RCO Q2_K_XL",
+          "tagEn": "ISTA"
+        },
+        {
+          "name": "GSQ-RCO IQ3_XXS",
+          "tag": "ISTA 甜点",
+          "size": 14.03,
+          "bpw": 3.25,
+          "color": "#f06595",
+          "scores": {
+            "aime25": 95.0,
+            "gpqa": 87.54,
+            "lcb": 71.24,
+            "taskavg": 84.59
+          },
+          "nameEn": "GSQ-RCO IQ3_XXS",
+          "tagEn": "ISTA sweet spot"
+        },
+        {
+          "name": "GSQ-RCO IQ3_S",
+          "tag": "ISTA 推荐",
+          "size": 15.11,
+          "bpw": 3.5,
+          "color": "#c2255c",
+          "scores": {
+            "aime25": 94.33,
+            "gpqa": 86.2,
+            "lcb": 72.19,
+            "taskavg": 84.24
+          },
+          "nameEn": "GSQ-RCO IQ3_S",
+          "tagEn": "ISTA recommended"
+        }
+      ],
+      "protocolEn": "Publisher self-evaluation: AIME25 (10 runs), GPQA-Diamond and LiveCodeBench v6 (3 runs each), plus the 3-task mean, all at reasoning effort xhigh. Baseline is the same-card BF16 (95.33 / 88.72 / 70.86; task mean 84.97). Size is the On GPU weight under llama.cpp -ngl 99, excluding the 1.02GB token embedding and the 40.96GB n-gram table, both kept in system RAM; the GGUF model file is 1.51GB larger.",
+      "caveatEn": "Every build needs a shared n-gram table: BF16 40.96GB or Q8_0 21.76GB, resident in system RAM rather than VRAM. All card results use the BF16 table; the Q8_0 table was not benchmarked. IQ3_XXS and IQ3_S differ by 0.35 task-average points, within noise. Size is VRAM weight, not download size.",
+      "baselineLabelEn": "BF16"
     },
     {
       "id": "qwen4-official",
@@ -1646,6 +1777,8 @@ const DATA = {
 
 
 
+
+
 const P = DATA.panels;
 const PAL = ['#e8590c','#1c7ed6','#2f9e44','#7048e8','#f08c00','#0ca678','#e64980','#495057','#ae3ec9','#1098ad','#c92a2a','#5c7cfa'];
 const $ = id => document.getElementById(id);
@@ -1682,7 +1815,7 @@ function setView(v){
 }
 function buildLegend(p){
   $('legend').innerHTML = p.rows.map((r,i)=>
-    `<span class="lg ${hidden.has(i)?'off':''}" data-i="${i}"><i style="background:${PAL[i%PAL.length]}"></i>${esc(r.name)}${r.size?` <span class="sz">${r.size}g</span>`:''}</span>`
+    `<span class="lg ${hidden.has(i)?'off':''}" data-i="${i}"><i style="background:${r.color||PAL[i%PAL.length]}"></i>${esc(r.name)}${r.size?` <span class="sz">${r.size}g</span>`:''}</span>`
   ).join('');
   $('legend').querySelectorAll('.lg').forEach(el=>el.onclick=()=>{
     const i=+el.dataset.i;
@@ -1735,7 +1868,7 @@ function drawChart(p){
   });
   p.rows.forEach((r,ri)=>{
     if(hidden.has(ri))return;
-    const col=PAL[ri%PAL.length];
+    const col=r.color||PAL[ri%PAL.length];
     const pts=[];
     tests.forEach((t,i)=>{const v=norm(r.scores[t.key],t);if(v!==null)pts.push([xs[i],y(v),t,r.scores[t.key],v]);});
     if(!pts.length)return;
@@ -1750,7 +1883,7 @@ function drawChart(p){
   s+=`<text x="${lx}" y="${ly0}" fill="${fg}" font-size="12.5" font-weight="700">量化版本</text>`;
   let ly=ly0+18;
   p.rows.forEach((r,ri)=>{
-    const col=PAL[ri%PAL.length],off=hidden.has(ri);
+    const col=r.color||PAL[ri%PAL.length],off=hidden.has(ri);
     s+=`<g opacity="${off?.35:1}" style="cursor:pointer" data-lg="${ri}">`;
     s+=`<line x1="${lx}" y1="${ly-4}" x2="${lx+16}" y2="${ly-4}" stroke="${col}" stroke-width="3"/>`;
     s+=`<circle cx="${lx+8}" cy="${ly-4}" r="3.4" fill="${col}"/>`;

@@ -48,9 +48,55 @@
         "present": true,
         "lines": [
           {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-gsq",
+            "provider": "ISTA-DASLab",
+            "color": "#d6336c",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 88.72,
+            "baselineGb": 69.06,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+            "caveat": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+            "protocol": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
+            "points": [
+              {
+                "q": "GSQ-RCO IQ2_S",
+                "gb": 11.88,
+                "score": 86.03,
+                "retention": 97.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO Q2_K_XL",
+                "gb": 12.96,
+                "score": 87.54,
+                "retention": 98.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO IQ3_XXS",
+                "gb": 14.03,
+                "score": 87.54,
+                "retention": 98.7,
+                "tag": "ISTA 甜点"
+              },
+              {
+                "q": "GSQ-RCO IQ3_S",
+                "gb": 15.11,
+                "score": 86.2,
+                "retention": 97.2,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          },
+          {
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 89.9,
@@ -116,6 +162,7 @@
             "model": "Qwen3.8-Flash-Next",
             "panel": "flash-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#7048e8",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 91.92,
@@ -160,6 +207,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 80.3,
@@ -226,14 +274,15 @@
       "scope": "both",
       "coverage": {
         "officialModels": 4,
-        "quantPanels": 3,
-        "quantModels": 3,
+        "quantPanels": 4,
+        "quantModels": 4,
         "quantModelsList": [
           "Inkling2 Mini",
           "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
         ],
-        "quantTiers": 18
+        "quantTiers": 22
       },
       "gapNote": "两侧都有数据，但官方项与机构自测项并非同一评测集（例如官方 GPQA 与 ISTA GPQA-D 题目子集不同），不能把官方分与保持率相除或相减；上方为绝对分、下方为相对各自基线的保持率，两张图分开读。"
     },
@@ -782,9 +831,55 @@
         "present": true,
         "lines": [
           {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-gsq",
+            "provider": "ISTA-DASLab",
+            "color": "#d6336c",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 95.33,
+            "baselineGb": 69.06,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+            "caveat": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+            "protocol": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
+            "points": [
+              {
+                "q": "GSQ-RCO IQ2_S",
+                "gb": 11.88,
+                "score": 92.33,
+                "retention": 96.9,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO Q2_K_XL",
+                "gb": 12.96,
+                "score": 92.67,
+                "retention": 97.2,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO IQ3_XXS",
+                "gb": 14.03,
+                "score": 95.0,
+                "retention": 99.7,
+                "tag": "ISTA 甜点"
+              },
+              {
+                "q": "GSQ-RCO IQ3_S",
+                "gb": 15.11,
+                "score": 94.33,
+                "retention": 99.0,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          },
+          {
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 100.0,
@@ -850,6 +945,7 @@
             "model": "Qwen3.8-Flash-Next",
             "panel": "flash-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#7048e8",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 100.0,
@@ -895,13 +991,202 @@
       "scope": "quant",
       "coverage": {
         "officialModels": 0,
-        "quantPanels": 2,
-        "quantModels": 2,
+        "quantPanels": 3,
+        "quantModels": 3,
         "quantModelsList": [
           "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
         ],
-        "quantTiers": 11
+        "quantTiers": 15
+      },
+      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
+    },
+    {
+      "id": "lcb",
+      "name": "LiveCodeBench v6",
+      "nameEn": "LiveCodeBench v6",
+      "unit": "分",
+      "better": "high",
+      "category": "capability",
+      "official": {
+        "present": false,
+        "scores": [],
+        "source": "https://unsloth.ai/docs/models/qwen4",
+        "note": ""
+      },
+      "quant": {
+        "present": true,
+        "lines": [
+          {
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-gsq",
+            "provider": "ISTA-DASLab",
+            "color": "#d6336c",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 70.86,
+            "baselineGb": 69.06,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+            "caveat": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+            "protocol": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
+            "points": [
+              {
+                "q": "GSQ-RCO IQ2_S",
+                "gb": 11.88,
+                "score": 68.38,
+                "retention": 96.5,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO Q2_K_XL",
+                "gb": 12.96,
+                "score": 68.95,
+                "retention": 97.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ-RCO IQ3_XXS",
+                "gb": 14.03,
+                "score": 71.24,
+                "retention": 100.5,
+                "tag": "ISTA 甜点"
+              },
+              {
+                "q": "GSQ-RCO IQ3_S",
+                "gb": 15.11,
+                "score": 72.19,
+                "retention": 101.9,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "panel": "q27-gsq",
+            "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 85.71,
+            "baselineGb": 53.8,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
+            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "points": [
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 8.4,
+                "score": 76.57,
+                "retention": 89.3,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-IQ2_S",
+                "gb": 8.4,
+                "score": 72.0,
+                "retention": 84.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ2_S",
+                "gb": 9.3,
+                "score": 82.29,
+                "retention": 96.0,
+                "tag": "ISTA"
+              },
+              {
+                "q": "UD-Q2_K_XL",
+                "gb": 9.8,
+                "score": 82.28,
+                "retention": 96.0,
+                "tag": "Unsloth@ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 10.1,
+                "score": 84.57,
+                "retention": 98.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 11.8,
+                "score": 85.71,
+                "retention": 100.0,
+                "tag": "ISTA 推荐"
+              },
+              {
+                "q": "UD-IQ3_S",
+                "gb": 12.0,
+                "score": 84.0,
+                "retention": 98.0,
+                "tag": "Unsloth@ISTA"
+              }
+            ]
+          },
+          {
+            "model": "Qwen3.8-Flash-Next",
+            "panel": "flash-gsq",
+            "provider": "ISTA-DASLab",
+            "color": "#7048e8",
+            "primary": true,
+            "baselineLabel": "BF16",
+            "baselineScore": 87.43,
+            "baselineGb": 354.0,
+            "unit": "分",
+            "better": "high",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
+            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
+            "points": [
+              {
+                "q": "GSQ Q2_0",
+                "gb": 66.4,
+                "score": 81.14,
+                "retention": 92.8,
+                "tag": "吞吐优先"
+              },
+              {
+                "q": "GSQ IQ2_XS",
+                "gb": 68.0,
+                "score": 83.43,
+                "retention": 95.4,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_XXS",
+                "gb": 75.8,
+                "score": 86.29,
+                "retention": 98.7,
+                "tag": "ISTA"
+              },
+              {
+                "q": "GSQ IQ3_S",
+                "gb": 83.6,
+                "score": 86.86,
+                "retention": 99.3,
+                "tag": "ISTA 推荐"
+              }
+            ]
+          }
+        ]
+      },
+      "scope": "quant",
+      "coverage": {
+        "officialModels": 0,
+        "quantPanels": 3,
+        "quantModels": 3,
+        "quantModelsList": [
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
+        ],
+        "quantTiers": 15
       },
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },
@@ -925,6 +1210,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-klx",
             "provider": "KarLexAI",
+            "color": "#1c7ed6",
             "primary": false,
             "baselineLabel": "BF16",
             "baselineScore": 93.4,
@@ -976,6 +1262,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 93.5,
@@ -1053,9 +1340,9 @@
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },
     {
-      "id": "lcb",
-      "name": "LiveCodeBench v6",
-      "nameEn": "LiveCodeBench v6",
+      "id": "taskavg",
+      "name": "三项任务均值",
+      "nameEn": "3-task mean",
       "unit": "分",
       "better": "high",
       "category": "capability",
@@ -1069,67 +1356,47 @@
         "present": true,
         "lines": [
           {
-            "model": "Qwen3.8-27B",
-            "panel": "q27-gsq",
+            "model": "Qwen4-35B-A3B",
+            "panel": "qwen4-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#d6336c",
             "primary": true,
             "baselineLabel": "BF16",
-            "baselineScore": 85.71,
-            "baselineGb": 53.8,
+            "baselineScore": 84.97,
+            "baselineGb": 69.06,
             "unit": "分",
             "better": "high",
-            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-            "caveat": "UD 行数字来自 ISTA 协议，Unsloth 对 AIME25/LCB 结论有异议（见 caveats）。",
-            "protocol": "发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。",
+            "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+            "caveat": "每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。",
+            "protocol": "发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。",
             "points": [
               {
-                "q": "GSQ IQ2_XS",
-                "gb": 8.4,
-                "score": 76.57,
-                "retention": 89.3,
+                "q": "GSQ-RCO IQ2_S",
+                "gb": 11.88,
+                "score": 82.25,
+                "retention": 96.8,
                 "tag": "ISTA"
               },
               {
-                "q": "UD-IQ2_S",
-                "gb": 8.4,
-                "score": 72.0,
-                "retention": 84.0,
-                "tag": "Unsloth@ISTA"
-              },
-              {
-                "q": "GSQ IQ2_S",
-                "gb": 9.3,
-                "score": 82.29,
-                "retention": 96.0,
+                "q": "GSQ-RCO Q2_K_XL",
+                "gb": 12.96,
+                "score": 83.05,
+                "retention": 97.7,
                 "tag": "ISTA"
               },
               {
-                "q": "UD-Q2_K_XL",
-                "gb": 9.8,
-                "score": 82.28,
-                "retention": 96.0,
-                "tag": "Unsloth@ISTA"
+                "q": "GSQ-RCO IQ3_XXS",
+                "gb": 14.03,
+                "score": 84.59,
+                "retention": 99.6,
+                "tag": "ISTA 甜点"
               },
               {
-                "q": "GSQ IQ3_XXS",
-                "gb": 10.1,
-                "score": 84.57,
-                "retention": 98.7,
-                "tag": "ISTA"
-              },
-              {
-                "q": "GSQ IQ3_S",
-                "gb": 11.8,
-                "score": 85.71,
-                "retention": 100.0,
+                "q": "GSQ-RCO IQ3_S",
+                "gb": 15.11,
+                "score": 84.24,
+                "retention": 99.1,
                 "tag": "ISTA 推荐"
-              },
-              {
-                "q": "UD-IQ3_S",
-                "gb": 12.0,
-                "score": 84.0,
-                "retention": 98.0,
-                "tag": "Unsloth@ISTA"
               }
             ]
           },
@@ -1137,9 +1404,10 @@
             "model": "Qwen3.8-Flash-Next",
             "panel": "flash-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#7048e8",
             "primary": true,
             "baselineLabel": "BF16",
-            "baselineScore": 87.43,
+            "baselineScore": 93.12,
             "baselineGb": 354.0,
             "unit": "分",
             "better": "high",
@@ -1150,29 +1418,29 @@
               {
                 "q": "GSQ Q2_0",
                 "gb": 66.4,
-                "score": 81.14,
-                "retention": 92.8,
+                "score": 89.07,
+                "retention": 95.7,
                 "tag": "吞吐优先"
               },
               {
                 "q": "GSQ IQ2_XS",
                 "gb": 68.0,
-                "score": 83.43,
-                "retention": 95.4,
+                "score": 89.16,
+                "retention": 95.7,
                 "tag": "ISTA"
               },
               {
                 "q": "GSQ IQ3_XXS",
                 "gb": 75.8,
-                "score": 86.29,
-                "retention": 98.7,
+                "score": 92.57,
+                "retention": 99.4,
                 "tag": "ISTA"
               },
               {
                 "q": "GSQ IQ3_S",
                 "gb": 83.6,
-                "score": 86.86,
-                "retention": 99.3,
+                "score": 93.26,
+                "retention": 100.2,
                 "tag": "ISTA 推荐"
               }
             ]
@@ -1185,10 +1453,10 @@
         "quantPanels": 2,
         "quantModels": 2,
         "quantModelsList": [
-          "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
         ],
-        "quantTiers": 11
+        "quantTiers": 8
       },
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },
@@ -1212,6 +1480,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 74.34,
@@ -1277,6 +1546,7 @@
             "model": "Qwen3.8-Flash-Next",
             "panel": "flash-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#7048e8",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 76.94,
@@ -1345,6 +1615,7 @@
             "model": "Qwen4-35B-A3B",
             "panel": "qwen4-ud",
             "provider": "Unsloth",
+            "color": "#e8590c",
             "primary": true,
             "baselineLabel": "BF16 / UD-Q8_K_XL",
             "baselineScore": 95.3,
@@ -1538,6 +1809,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-superalesha",
             "provider": "@superalesha",
+            "color": "#1c7ed6",
             "primary": false,
             "baselineLabel": "BF16 / 阶梯最高档",
             "baselineScore": null,
@@ -1626,6 +1898,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-klx",
             "provider": "KarLexAI",
+            "color": "#1c7ed6",
             "primary": false,
             "baselineLabel": "BF16",
             "baselineScore": 96.0,
@@ -1707,6 +1980,7 @@
             "model": "Qwen4-35B-A3B",
             "panel": "qwen4-ud",
             "provider": "Unsloth",
+            "color": "#e8590c",
             "primary": true,
             "baselineLabel": "BF16 / UD-Q8_K_XL",
             "baselineScore": null,
@@ -1851,6 +2125,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 96.9,
@@ -1916,6 +2191,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-lamq",
             "provider": "ShinMegamiBoson",
+            "color": "#2f9e44",
             "primary": true,
             "baselineLabel": "BF16 教师",
             "baselineScore": 94.0,
@@ -2004,6 +2280,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 94.5,
@@ -2069,6 +2346,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-lamq",
             "provider": "ShinMegamiBoson",
+            "color": "#2f9e44",
             "primary": true,
             "baselineLabel": "BF16 教师",
             "baselineScore": 89.6,
@@ -2157,6 +2435,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-klx",
             "provider": "KarLexAI",
+            "color": "#1c7ed6",
             "primary": false,
             "baselineLabel": "BF16",
             "baselineScore": 99.2,
@@ -2238,6 +2517,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 81.7,
@@ -2333,6 +2613,7 @@
             "model": "Inkling2 Mini",
             "panel": "ink-quasar",
             "provider": "QUASAR-QAT",
+            "color": "#2f9e44",
             "primary": false,
             "baselineLabel": "Q8_0",
             "baselineScore": 82.4,
@@ -2428,6 +2709,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-superalesha",
             "provider": "@superalesha",
+            "color": "#1c7ed6",
             "primary": false,
             "baselineLabel": "BF16 / 阶梯最高档",
             "baselineScore": 80.3,
@@ -2497,80 +2779,6 @@
       "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
     },
     {
-      "id": "taskavg",
-      "name": "三项任务均值",
-      "nameEn": "Three-task mean",
-      "unit": "分",
-      "better": "high",
-      "category": "capability",
-      "official": {
-        "present": false,
-        "scores": [],
-        "source": "https://unsloth.ai/docs/models/qwen4",
-        "note": ""
-      },
-      "quant": {
-        "present": true,
-        "lines": [
-          {
-            "model": "Qwen3.8-Flash-Next",
-            "panel": "flash-gsq",
-            "provider": "ISTA-DASLab",
-            "primary": true,
-            "baselineLabel": "BF16",
-            "baselineScore": 93.12,
-            "baselineGb": 354.0,
-            "unit": "分",
-            "better": "high",
-            "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-            "caveat": "IQ3_S 的 zero-shot 未评测；ZS/任务均值略超 100% 属一个标准误内方差，应读作追平。",
-            "protocol": "同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。",
-            "points": [
-              {
-                "q": "GSQ Q2_0",
-                "gb": 66.4,
-                "score": 89.07,
-                "retention": 95.7,
-                "tag": "吞吐优先"
-              },
-              {
-                "q": "GSQ IQ2_XS",
-                "gb": 68.0,
-                "score": 89.16,
-                "retention": 95.7,
-                "tag": "ISTA"
-              },
-              {
-                "q": "GSQ IQ3_XXS",
-                "gb": 75.8,
-                "score": 92.57,
-                "retention": 99.4,
-                "tag": "ISTA"
-              },
-              {
-                "q": "GSQ IQ3_S",
-                "gb": 83.6,
-                "score": 93.26,
-                "retention": 100.2,
-                "tag": "ISTA 推荐"
-              }
-            ]
-          }
-        ]
-      },
-      "scope": "quant",
-      "coverage": {
-        "officialModels": 0,
-        "quantPanels": 1,
-        "quantModels": 1,
-        "quantModelsList": [
-          "Qwen3.8-Flash-Next"
-        ],
-        "quantTiers": 4
-      },
-      "gapNote": "本项只在量化机构自测中出现：机构面板内自带 BF16/Q8_0 基线行，可算逐档保持率；但 Qwen 官方 12 项基准里没有本项，故画不出四模型官方同协议线。若本项出现在多个机构面板，因协议不同只能并列展示，不能合并成一条线。"
-    },
-    {
       "id": "top1",
       "name": "Top-1 一致率",
       "nameEn": "Top-1 agreement",
@@ -2590,6 +2798,7 @@
             "model": "Qwen4-35B-A3B",
             "panel": "qwen4-ud",
             "provider": "Unsloth",
+            "color": "#e8590c",
             "primary": true,
             "baselineLabel": "BF16 / UD-Q8_K_XL",
             "baselineScore": 100.0,
@@ -2784,6 +2993,7 @@
             "model": "Qwen4-35B-A3B",
             "panel": "qwen4-ud",
             "provider": "Unsloth",
+            "color": "#e8590c",
             "primary": true,
             "baselineLabel": "BF16 / UD-Q8_K_XL",
             "baselineScore": null,
@@ -2886,6 +3096,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 11.45,
@@ -2981,6 +3192,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 8.14,
@@ -3076,6 +3288,7 @@
             "model": "Qwen3.8-27B",
             "panel": "q27-gsq",
             "provider": "ISTA-DASLab",
+            "color": "#1c7ed6",
             "primary": true,
             "baselineLabel": "BF16",
             "baselineScore": 7.05,

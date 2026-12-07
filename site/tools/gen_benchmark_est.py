@@ -102,11 +102,12 @@ def esc(s):
 
 
 rows = {r['name']: r for r in official['rows']}
-quants = {}
+quant_groups = {}
 for q in D['quants']:
-    quants.setdefault(q['model'], []).append(q)
-for k in quants:
-    quants[k] = sorted(quants[k], key=lambda x: x['gb'])
+    key = (q['model'], q.get('panel', ''))
+    quant_groups.setdefault(key, []).append(q)
+for k in quant_groups:
+    quant_groups[k] = sorted(quant_groups[k], key=lambda x: x['gb'])
 
 
 def chart(key, lang='zh', dark=False):
@@ -127,13 +128,18 @@ def chart(key, lang='zh', dark=False):
     if len(off) < 4:
         return None
     series = []
-    for m, base in off.items():
+    for (m, pid), qs in quant_groups.items():
+        if m not in off:
+            continue
+        base = off[m]
         pts = []
-        for q in quants.get(m, []):
+        for q in qs:
             pts.append({'gb': q['gb'], 'q': q['q'], 'est': base * q['fidelity'] / 100.0,
                         'fid': q['fidelity'], 'provider': q['provider']})
         if pts:
-            series.append({'model': m, 'base': base, 'pts': pts})
+            series.append({'model': m, 'panel': pid, 'provider': qs[0].get('provider', ''),
+                           'color': qs[0].get('color') or P['series'][m],
+                           'base': base, 'pts': pts})
 
     W, H = 1000, 560
     ml, mr, mt, mb = 92, 210, 92, 92
@@ -176,18 +182,13 @@ def chart(key, lang='zh', dark=False):
     s.append(f'<line x1="{x24:.1f}" y1="{mt}" x2="{x24:.1f}" y2="{mt+ph}" stroke="{P["accent"]}" stroke-width="1.3" stroke-dasharray="4 4"/>')
     s.append(f'<text x="{x24+5:.1f}" y="{mt+14}" font-family="system-ui,sans-serif" font-size="10.5" fill="{P["accent"]}">24GB</text>')
 
-    ref_lines = []
-    for ser in series:
-        ref_lines.append((ly(ser['base']), ser['model'], P['series'][ser['model']], ser['base']))
-    ref_lines.sort()
-    box_y = mt + 4
-    for y, m, c, base in ref_lines:
+    for m, base in off.items():
+        y = ly(base)
+        c = P['series'][m]
         s.append(f'<line x1="{ml}" y1="{y:.1f}" x2="{ml+pw}" y2="{y:.1f}" stroke="{c}" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>')
-        s.append(f'<text x="{ml+6}" y="{box_y:.1f}" font-family="system-ui,sans-serif" font-size="10" fill="{c}" opacity="0.95">{esc(L["official"].format(m, f"{base:g}"))}</text>')
-        box_y += 14
 
     for ser in series:
-        c = P['series'][ser['model']]
+        c = ser['color']
         pts = sorted(ser['pts'], key=lambda p: p['gb'])
         coords = [(lx(p['gb']), ly(p['est'])) for p in pts]
         d = 'M ' + ' L '.join(f'{x:.1f},{y:.1f}' for x, y in coords)
@@ -199,27 +200,20 @@ def chart(key, lang='zh', dark=False):
     s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="{P["title"]}">{esc(L["legend"])}</text>')
     ly0 += 20
     for m in MODELS:
-        s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="11" fill="{P["series"][m]}">● {esc(m)}</text>')
-        ly0 += 17
-        suffix = ' Elo' if is_elo else ''
-        s.append(f'<text x="{lx0+12}" y="{ly0}" font-family="system-ui,sans-serif" font-size="9.5" fill="{P["muted"]}">{esc(L["official_short"].format(f"{off[m]:g}{suffix}"))}</text>')
-        ly0 += 22
-    s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid1"])}</text>')
-    ly0 += 17
-    s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid2"])}</text>')
-    ly0 += 17
-    seen = set()
+        s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="11" fill="{P["series"][m]}">▬ {esc(m)} · {esc(L["official_short"].format(f"{off[m]:g}"))}</text>')
+        ly0 += 16
+    ly0 += 6
+    s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="{P["muted"]}">{"量化线 / 面板" if lang == "zh" else "Quant lines / panels"}</text>')
+    ly0 += 16
     for ser in series:
-        for p in ser['pts']:
-            provider = p['provider']
-            if provider in seen:
-                continue
-            seen.add(provider)
-            if len(seen) > 6 or ly0 > H - 118:
-                break
-            short = provider.split('（')[0].split('(')[0][:26]
-            s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="9" fill="{P["tick"]}">· {esc(short)}</text>')
-            ly0 += 15
+        if ly0 > H - 70:
+            break
+        label = f'{ser["model"]} · {ser["provider"].split("（")[0].split("(")[0][:22]}'
+        s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="9.5" fill="{ser["color"]}">● {esc(label)}</text>')
+        ly0 += 15
+    s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid1"])}</text>')
+    ly0 += 14
+    s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid2"])}</text>')
 
     s.append(f'<text x="{ml}" y="{H-10}" font-family="system-ui,sans-serif" font-size="10" fill="{P["foot"]}">{REPO} {esc(L["foot"].format(DATE))}</text>')
     s.append('</svg>')

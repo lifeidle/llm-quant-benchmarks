@@ -1,17 +1,17 @@
 # LLM Quant Benchmarks · 权威数据总台账 (DATA-LEDGER)
 
 > **这是本项目的唯一权威数据文件**：包含全部采纳的准确数值、每个数值的官方出处、复核与修正记录，以及在线站点的数据同步清单。
-> 采集与复核日期：2026-12-06 · 18 组数据源 · 427 个可核对数值 · 6 项缺口说明。
+> 采集与复核日期：2026-12-06 · 19 组数据源 · 452 个可核对数值 · 6 项缺口说明。
 > 本文件由 `tools/gen_ledger.py` 从仓库内 JSON 自动生成，请勿手工编辑；引用数字请以文末「来源台账」中的原始链接为准。
 
 ## 目录
 
 1. [核心方法](#1-核心方法)
 2. [四模型官方基准分（12 项）](#2-四模型官方基准分12-项)
-3. [量化档保真度全集（56 档）](#3-量化档保真度全集56-档)
+3. [量化档保真度全集（60 档）](#3-量化档保真度全集60-档)
 4. [同测试基准面板（逐格数值）](#4-同测试基准面板逐格数值)
 5. [量化保真度曲线（逐档 KLD / Top-1）](#5-量化保真度曲线逐档-kld--top-1)
-6. [数据来源台账（18 组）](#6-数据来源台账18-组)
+6. [数据来源台账（19 组）](#6-数据来源台账19-组)
 7. [缺口说明（6 项）](#7-缺口说明6-项)
 8. [复核与修正记录](#8-复核与修正记录)
 9. [在线站点数据同步清单](#9-在线站点数据同步清单)
@@ -48,7 +48,7 @@
 
 > 说明：`brief` 为 Elo 分（越高越好），其余为百分制。表中数值已逐格与官方表核对一致（4 × 12 = 48 个值）。
 
-## 3. 量化档保真度全集（56 档）
+## 3. 量化档保真度全集（60 档）
 
 > 这是生成估算分的档位清单。**在线站点应与此表完全一致**：注意「同步标记」列。
 
@@ -75,6 +75,10 @@
 | Qwen4-35B-A3B | UD-Q6_K | 29.2 | 100 | Unsloth Dynamic v3.1 / qwen4-ud | acc=100 | 是 | [出处](https://unsloth.ai/docs/models/qwen4) |  |
 | Qwen4-35B-A3B | UD-Q6_K_XL | 30.5 | 99.58 | Unsloth Dynamic v3.1 / qwen4-ud | acc=99.6 | 是 | [出处](https://unsloth.ai/docs/models/qwen4) |  |
 | Qwen4-35B-A3B | UD-Q8_K_XL | 40.5 | 99.48 | Unsloth Dynamic v3.1 / qwen4-ud | acc=99.5 | 是 | [出处](https://unsloth.ai/docs/models/qwen4) |  |
+| Qwen4-35B-A3B | GSQ-RCO IQ2_S | 11.88 | 96.78 | ISTA-DASLab GSQ-RCO / qwen4-gsq | aime25=96.9, gpqa=97, lcb=96.5, taskavg=96.8 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) |  |
+| Qwen4-35B-A3B | GSQ-RCO Q2_K_XL | 12.96 | 97.73 | ISTA-DASLab GSQ-RCO / qwen4-gsq | aime25=97.2, gpqa=98.7, lcb=97.3, taskavg=97.7 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) |  |
+| Qwen4-35B-A3B | GSQ-RCO IQ3_XXS | 14.03 | 99.6 | ISTA-DASLab GSQ-RCO / qwen4-gsq | aime25=99.7, gpqa=98.7, lcb=100.5, taskavg=99.6 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) |  |
+| Qwen4-35B-A3B | GSQ-RCO IQ3_S | 15.11 | 99.27 | ISTA-DASLab GSQ-RCO / qwen4-gsq | aime25=99, gpqa=97.2, lcb=101.9, taskavg=99.1 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) |  |
 | Qwen3.8-27B | GSQ IQ2_XS | 8.4 | 91.42 | ISTA-DASLab GSQ-RCO / q27-gsq | aime25=96.7, gpqa=94.4, lcb=89.3, wiki2=91.7, c4=88.2, fwe=88.6 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) |  |
 | Qwen3.8-27B | GSQ IQ2_S | 9.3 | 95.35 | ISTA-DASLab GSQ-RCO / q27-gsq | aime25=100, gpqa=96.1, lcb=96, wiki2=95.4, c4=92.3, fwe=92.5 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) |  |
 | Qwen3.8-27B | GSQ IQ3_XXS | 10.1 | 97.41 | ISTA-DASLab GSQ-RCO / q27-gsq | aime25=100, gpqa=98.9, lcb=98.7, wiki2=97.9, c4=94.4, fwe=94.8 | 是 | [出处](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) |  |
@@ -187,6 +191,21 @@
 | UD-Q6_K | 95.3 | — | 0.883 | 94.35 |
 | UD-Q6_K_XL | 94.9 | — | 0.874 | 94.52 |
 | UD-Q8_K_XL | 94.8 | 0.87 | 0.873 | 95.49 |
+
+### Qwen4-35B-A3B · ISTA GSQ-RCO GGUF（`qwen4-gsq`）
+
+- 发布方：ISTA-DASLab
+- 协议：发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。
+- 基线：BF16 · 注意：每个量化档还需一个共享 n-gram 表：BF16 40.96GB 或 Q8_0 21.76GB，常驻系统内存而非显存；本卡所有结果均用 BF16 表，Q8_0 表未评测。IQ3_XXS 与 IQ3_S 的任务均值差 0.35 分，在误差范围内；体积列是 VRAM 权重，不是下载体积。
+- 来源：[原始出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) · [补充](https://github.com/IST-DASLab/GSQ-RCO-eval)
+
+| 档位 | AIME25 (aime25) | GPQA-Diamond (gpqa) | LiveCodeBench v6 (lcb) | 三项任务均值 (taskavg) |
+|---|---|---|---|---|
+| BF16 原模型 | 95.33 | 88.72 | 70.86 | 84.97 |
+| GSQ-RCO IQ2_S | 92.33 | 86.03 | 68.38 | 82.25 |
+| GSQ-RCO Q2_K_XL | 92.67 | 87.54 | 68.95 | 83.05 |
+| GSQ-RCO IQ3_XXS | 95 | 87.54 | 71.24 | 84.59 |
+| GSQ-RCO IQ3_S | 94.33 | 86.2 | 72.19 | 84.24 |
 
 ### 四大模型原权重 · Qwen 官方基准（`qwen4-official`）
 
@@ -508,7 +527,7 @@
 | IQ3_XXS | 75.8 | — | 0.2401 | — |
 | IQ3_S | 83.6 | — | 0.1447 | — |
 
-## 6. 数据来源台账（18 组）
+## 6. 数据来源台账（19 组）
 
 | 模型 | 发布方 | 数据集 | 覆盖 / 数字 | 协议 | 原始出处 | 核验镜像 | 状态 |
 |---|---|---|---|---|---|---|---|
@@ -525,13 +544,14 @@
 | Qwen3.8-27B | ISTA-DASLab | 同测试绝对分数矩阵 | 8 variants x 7 tests / 56 | 发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。 | [原文](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) | https://unsloth.ai/docs/models/qwen3.8.md | 已核对（发布方文本表） |
 | Qwen3.8-Flash-Next | ISTA-DASLab | 同测试绝对分数矩阵 | 5 variants x 5 tests / 24 | 同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。 | [原文](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | 原页直读 | 已核对（发布方文本表） |
 | Qwen4-35B-A3B | Unsloth | 同测试绝对分数矩阵 | 22 variants x 4 tests / 66 | 三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。 | [原文](https://unsloth.ai/docs/models/qwen4) | 原页直读 | 已核对（发布方文本表） |
+| Qwen4-35B-A3B | ISTA-DASLab | 同测试绝对分数矩阵 | 5 variants x 4 tests / 20 | 发布方自评：AIME25（10 次）/ GPQA-Diamond（3 次）/ LiveCodeBench v6（3 次）+ 三项任务均值，reasoning effort xhigh；基线为同卡 BF16（95.33 / 88.72 / 70.86，任务均值 84.97）。体积列取 llama.cpp -ngl 99 的 On GPU 权重，不含系统内存中的 1.02GB token embedding 与 40.96GB n-gram 表；GGUF 模型文件另大 1.51GB。 | [原文](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) | https://github.com/IST-DASLab/GSQ-RCO-eval | 已核对（发布方文本表） |
 | 四大模型原权重 | Qwen 官方 | 同测试绝对分数矩阵 | 4 variants x 12 tests / 48 | 四个模型的 BF16 原权重，同一套 agentic / 通用基准（Qwen 官方发布，Unsloth 整理）。这是「原模型参照」面板，回答「哪个模型在哪个测试上有优势」。 | [原文](https://unsloth.ai/docs/models/qwen4) | 原页直读 | 已核对（发布方文本表） |
 | Inkling-2-Mini | QUASAR-QAT | 同测试绝对分数矩阵 | 8 variants x 6 tests / 48 | 6 项通用基准：GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-Diamond。参考为 Q8_0（27.82GB），非 BF16。 | [原文](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) | 原页直读 | 已核对（发布方文本表） |
 | Inkling-2-Mini | ShinMegamiBoson | 同测试绝对分数矩阵 | 7 variants x 2 tests / 14 | 同一 harness：GSM8K test[:200] 与 HumanEval 164 题，贪心，reasoning off（unmodified）与 thinking 上限 960 两档；基线为 BF16 教师 18.89GB。本表取 unmodified 列，与自身基线同口径。 | [原文](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB) | 原页直读 | 已核对（发布方文本表） |
 | Qwen3.8-27B | KarLexAI | 同测试绝对分数矩阵 | 6 variants x 3 tests / 18 | 同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。 | [原文](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 原页直读 | 已核对（发布方文本表） |
 | Qwen3.8-27B | @superalesha | 同测试绝对分数矩阵 | 11 variants x 2 tests / 13 | 300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。 | [原文](https://vramcalculator.com/qwen-3-8-27b-quantization) | 原页直读 | 已核对（发布方文本表） |
 
-**统计**：18 组数据源 · 427 个可核对数值 · 6 项缺口。
+**统计**：19 组数据源 · 447 个可核对数值 · 6 项缺口。
 
 ## 7. 缺口说明（6 项）
 
@@ -576,7 +596,7 @@
 
 > 复核方法：逐组访问发布方原始页面（HuggingFace 模型卡直连 / qwak 只读镜像 / Unsloth 官方文档），把本地 JSON 的每个数值与原文表格逐项比对。KLD 按数值容差匹配，top-1 与任务分按原文精度核对。
 
-共复核 18 组：15 组完全一致、1 组修正末位精度、1 组重建错误数据、1 组无法独立核实。
+共复核 19 组：16 组完全一致、1 组修正末位精度、1 组重建错误数据、1 组无法独立核实。
 
 ### 已修正 / 重建（在线站点必须采用修正后的值）
 
@@ -587,7 +607,7 @@
 
 - **q27-superalesha** 27B · superalesha 300 任务 + Agentic：站点有 Cloudflare 人机验证，直连与只读镜像均无法取得原文；数值保留但在台账标注「未能独立核实」，引用需谨慎 · [出处](https://vramcalculator.com/qwen-3-8-27b-quantization)
 
-### 完全一致（15 组）
+### 完全一致（16 组）
 
 - `qwen4-ud31` Qwen4 · Unsloth UD v3.1（21 值）— KLD / Top-1 / Accuracy 三列逐档与官方表一致 · [出处](https://unsloth.ai/docs/models/qwen4)
 - `qwen4-ngquocvinh` Qwen4 · ngquocvinh imatrix（29 值）— 29 档 KLD/Top-1 全部匹配 · [出处](https://huggingface.co/ngquocvinh/Qwen4-35B-A3B-GGUF)
@@ -604,6 +624,7 @@
 - `q27-klx` 27B · KLX 面板（18 值）— 6 档 × 3 项全部匹配 · [出处](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF)
 - `panel-qwen4-ud` Qwen4 · Unsloth 4-Bench/BFCL/视觉（66 值）— 22 档 × 3 类全部匹配 · [出处](https://unsloth.ai/docs/models/qwen4)
 - `fn-gsq-fidelity` Flash-Next · ISTA GSQ-RCO 保真度（4 值）— 4 档 KLD/任务均分全部匹配 · [出处](https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)
+- `qwen4-gsq-rco` Qwen4 · ISTA GSQ-RCO GGUF（25 值）— 5 行 × 4 项任务分 + Recovery 共 25 个数值与官方 Results 表逐格一致；体积取 On GPU 列，n-gram 表单列。 · [出处](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
 
 ## 9. 在线站点数据同步清单
 
@@ -633,7 +654,7 @@
 
 ### 9.4 同步来源台账与文案
 
-- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计由 425 改为 **427**。
+- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计改为 **452**。
 - Inkling LAMQ 面板文案须改为「官方 unmodified 列、基线 94.0/89.6」，删除原「Unsloth UD 对比」表述。
 - Flash-Next D3.1 保真度须用官方精确值（Top-1 三位、KLD 六位）。
 
@@ -913,6 +934,70 @@
     "panel": "qwen4-ud",
     "primary": true,
     "testNote": "11 评测集汇总准确率（4-Bench），相对 BF16；该面板 BFCL 无 BF16 基线、Top-1 是 token 指标，均未纳入"
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "q": "GSQ-RCO IQ2_S",
+    "gb": 11.88,
+    "fidelity": 96.78,
+    "detail": {
+      "aime25": 96.9,
+      "gpqa": 97.0,
+      "lcb": 96.5,
+      "taskavg": 96.8
+    },
+    "provider": "ISTA-DASLab GSQ-RCO",
+    "panel": "qwen4-gsq",
+    "primary": true,
+    "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "q": "GSQ-RCO Q2_K_XL",
+    "gb": 12.96,
+    "fidelity": 97.73,
+    "detail": {
+      "aime25": 97.2,
+      "gpqa": 98.7,
+      "lcb": 97.3,
+      "taskavg": 97.7
+    },
+    "provider": "ISTA-DASLab GSQ-RCO",
+    "panel": "qwen4-gsq",
+    "primary": true,
+    "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "q": "GSQ-RCO IQ3_XXS",
+    "gb": 14.03,
+    "fidelity": 99.6,
+    "detail": {
+      "aime25": 99.7,
+      "gpqa": 98.7,
+      "lcb": 100.5,
+      "taskavg": 99.6
+    },
+    "provider": "ISTA-DASLab GSQ-RCO",
+    "panel": "qwen4-gsq",
+    "primary": true,
+    "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
+  },
+  {
+    "model": "Qwen4-35B-A3B",
+    "q": "GSQ-RCO IQ3_S",
+    "gb": 15.11,
+    "fidelity": 99.27,
+    "detail": {
+      "aime25": 99.0,
+      "gpqa": 97.2,
+      "lcb": 101.9,
+      "taskavg": 99.1
+    },
+    "provider": "ISTA-DASLab GSQ-RCO",
+    "panel": "qwen4-gsq",
+    "primary": true,
+    "testNote": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积"
   },
   {
     "model": "Qwen3.8-27B",

@@ -21,6 +21,9 @@ def series_of(panel_id, row):
     if panel_id == 'qwen4-ud':
         if tag.startswith('acc'): return ('q4-bf16', 'Qwen4-35B-A3B', 'BF16 原权重', '#e8590c', True, True)
         return ('q4-ud', 'Qwen4-35B-A3B', 'Unsloth UD 3.1', '#e8590c', False, False)
+    if panel_id == 'qwen4-gsq':
+        if tag == '基线': return None  # 与 UD 面板共用原权重基线，不再重复画一条
+        return ('q4-gsq', 'Qwen4-35B-A3B', 'GSQ-RCO (ISTA)', '#d6336c', False, False)
     if panel_id == 'ink-quasar':
         if tag == '参考': return ('ink-q8', 'Inkling-2-Mini', 'Q8_0 参考', '#2f9e44', True, True)
         return ('ink-quasar', 'Inkling-2-Mini', 'QUASAR-QAT', '#2f9e44', False, False)
@@ -38,11 +41,13 @@ def series_of(panel_id, row):
 # 测试项元信息（key -> name/unit/better/note）；note 说明覆盖与口径
 META = {
     'lcb':   ('LiveCodeBench v6', '分', 'high',
-              '覆盖 Qwen3.8-27B + Flash-Next 两个模型、13 个版本，全部来自 ISTA-DASLab 同一协议——口径最干净。缺 Qwen4 与 Inkling。'),
+              '覆盖 Qwen3.8-27B + Flash-Next + Qwen4 ISTA GSQ-RCO 三个模型。前两家为 ISTA 同协议；Qwen4 新面板体积是 On GPU 权重，另需系统内存 n-gram 表，只比同面板趋势。'),
     'aime25':('AIME25', '分', 'high',
-              '同 LCB：2 模型 13 版本、ISTA 同协议。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。'),
+              '覆盖 27B + Flash-Next + Qwen4 ISTA GSQ-RCO。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。'),
     'gpqa':  ('GPQA-Diamond', '分', 'high',
-              '覆盖最广：27B + Flash-Next + Inkling 三个模型、17 个版本。但混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16），Qwen4 仅有原权重分、无体积故未入图。'),
+              '覆盖 27B + Flash-Next + Inkling + Qwen4 ISTA GSQ-RCO。混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16）；Qwen4 新面板用粉红区分，体积为 VRAM 权重。'),
+    'taskavg':('三项任务均值', '分', 'high',
+              '仅 Qwen4 ISTA GSQ-RCO 新面板：AIME25 / GPQA-Diamond / LCB v6 三项均值，4 档 + BF16。不同机构的任务均值口径不同，只比同一面板内的趋势。'),
     'zs':    ('Zero-shot 5 项均分', '分', 'high',
               '27B + Flash-Next 两个模型、12 个版本，ISTA 同协议。Flash-Next IQ3_S 未评测。'),
     'wiki2': ('WikiText-2 PPL', 'PPL', 'low',

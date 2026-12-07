@@ -103,7 +103,7 @@ def svg_chart(panel, dark=False, en=False):
 
     # limit lines drawn in the chart for readability
     for idx, r in enumerate(panel['rows']):
-        col = PALETTE[idx % len(PALETTE)]
+        col = r.get('color') or PALETTE[idx % len(PALETTE)]
         pts = []
         for i, t in enumerate(tests):
             v = norm(r['scores'].get(t['key']), t)
@@ -122,7 +122,7 @@ def svg_chart(panel, dark=False, en=False):
     s.append(f'<text x="{lx}" y="{ly}" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="{fg}">{"Quant variants" if en else "量化版本"}</text>')
     ly += 20
     for idx, r in enumerate(panel['rows']):
-        col = PALETTE[idx % len(PALETTE)]
+        col = r.get('color') or PALETTE[idx % len(PALETTE)]
         s.append(f'<line x1="{lx}" y1="{ly-4}" x2="{lx+16}" y2="{ly-4}" stroke="{col}" stroke-width="2.4"/>')
         s.append(f'<circle cx="{lx+8}" cy="{ly-4}" r="3" fill="{col}"/>')
         label = rname(r)
@@ -210,20 +210,20 @@ def gen_doc(zh):
     L = []
     if zh:
         L += ['# 跨模型量化质量 · 同测试绝对分数矩阵', '',
-              '> 采集：2026-12-06 · 8 个同协议面板 · 66 个量化版本 · 4 个模型', '',
+              f"> 采集：{D['meta']['collected']} · {len(P)} 个同协议面板 · {sum(len(p['rows']) for p in P)} 个版本行 · {len(set(p['group'] for p in P if p['group'] != '原模型参照'))} 个模型", '',
               '## 为什么是「面板」而不是一张大表', '',
               '没有任何一个发布方用同一套测试同时测过所有模型 × 所有量化档。把不同来源的分数硬塞进一张表会造成**跨协议混算**——AIME25 单次 100% 和 14 次重复的 93–96% 不是一回事，96K 上下文的 LiveCodeBench 和 128K 的也不是一回事。', '',
-              '因此本文档拆成 **8 个面板**，每个面板锁定一个发布方的**同一测试协议**；面板内可以严格横比，面板间只比形状和拐点。', '',
+              f'因此本文档拆成 **{len(P)} 个面板**，每个面板锁定一个发布方的**同一测试协议**；面板内可以严格横比，面板间只比形状和拐点。', '',
               '两张表各有用途：', '',
               '- **绝对分数表**：原始分，格子里的数值就是官方公布的分数（**加粗** = 该列最优）。',
               '- **相对基线表**：每格 = 分数 ÷ 基线（PPL 取倒数）×100，**100% = 追平原模型**，>100% = 反超。连线图用的就是这一套数值，所以不同量纲（分 / PPL / Elo）能画在同一张图上。', '',
               '⚠️ 完整口径警告见文末。', '']
     else:
         L += ['# Cross-model quantization quality · same-benchmark absolute score matrix', '',
-              '> Collected 2026-12-06 · 8 same-protocol panels · 66 quant variants · 4 models', '',
+              f"> Collected {D['meta']['collected']} · {len(P)} same-protocol panels · {sum(len(p['rows']) for p in P)} version rows · {len(set(p['group'] for p in P if p['group'] != '原模型参照'))} models", '',
               '## Why panels instead of one big table', '',
               'No single publisher has tested every model × every quant with one identical harness. Merging numbers from different sources means **cross-protocol mixing** — a single-run AIME25 100% is not the same as 93–96% over 14 repeats, and LiveCodeBench at 96K context differs from 128K.', '',
-              'So this doc is split into **8 panels**, each locking one publisher and one **test protocol**. Rows inside a panel are strictly comparable; across panels compare only shape and turning points.', '',
+              f'So this doc is split into **{len(P)} panels**, each locking one publisher and one **test protocol**. Rows inside a panel are strictly comparable; across panels compare only shape and turning points.', '',
               'Two tables serve different needs:', '',
               '- **Absolute-score table**: raw published numbers (**bold** = best in column).',
               '- **Relative-baseline table**: score ÷ baseline ×100 (PPL inverted); **100% = parity**, >100% = beats the source model. The profile charts use these values so different units (points / PPL / Elo) can share one axis.', '',
@@ -255,6 +255,7 @@ def gen_doc(zh):
         for c in D['meta']['caveats']:
             L.append('- ' + c)
         L += ['', '## 结论速览', '',
+              '- **Qwen4 新增 ISTA 粉红面板**：GSQ-RCO IQ3_XXS 以 14.03GB 显存权重保留 99.6% 三项任务均值，IQ3_S 15.11GB 保留 99.1%；两者差异在误差内，另需系统内存中的 40.96GB n-gram 表。',
               '- **4bit 是拐点**：27B 的 GSQ IQ3_S（3.5bpw, 11.8GB）在 AIME25/LCB 上与 BF16 完全持平；Flash-Next IQ3_S 三项任务均值 93.26 反超 BF16 93.12。',
               '- **同体积差 10 分**：27B 同为 8.4GB，GSQ IQ2_XS 的 AIME25 96.67 对 UD-IQ2_S 86.67（但双方对测试口径有公开争议）。',
               '- **小模型别压太狠**：Inkling LAMQ 5.4GB 的 HumanEval 76.8% 对 BF16 89.6%，8.9GB 保持在 84.8%；这是同一 harness 的 unmodified 口径。',
@@ -266,6 +267,7 @@ def gen_doc(zh):
         for c in D['meta'].get('caveatsEn', D['meta']['caveats']):
             L.append('- ' + c)
         L += ['', '## Takeaways', '',
+              '- **New pink Qwen4 ISTA panel**: GSQ-RCO IQ3_XXS keeps 99.6% of the 3-task mean at 14.03GB VRAM weights, while IQ3_S keeps 99.1% at 15.11GB; the gap is within noise, and a 40.96GB n-gram table stays in system RAM.',
               '- **4-bit is the knee**: 27B GSQ IQ3_S (3.5bpw, 11.8GB) matches BF16 exactly on AIME25/LCB; Flash-Next IQ3_S task mean 93.26 edges out BF16 93.12.',
               '- **10 points at the same size**: at 8.4GB, 27B GSQ IQ2_XS scores 96.67 AIME25 vs UD-IQ2_S 86.67 (both sides dispute the harness).',
               '- **Don\'t crush small models**: Inkling LAMQ 5.4GB HumanEval 76.8% vs BF16 89.6%, 8.9GB holds 84.8%; same-harness unmodified column only.',

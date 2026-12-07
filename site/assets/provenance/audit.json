@@ -3,12 +3,12 @@
   "method": "逐组访问发布方原始页面（HuggingFace 模型卡直连 / qwak 只读镜像 / Unsloth 官方文档），把本地 JSON 的每个数值与原文表格逐项比对。KLD 按数值容差匹配，top-1 与任务分按原文精度核对。",
   "method_en": "Visited every publisher's original page (HuggingFace model cards via direct or read-only mirror, Unsloth official docs) and compared each local JSON value against the source table. KLD matched with numeric tolerance; top-1 and task scores checked at source precision.",
   "summary": {
-    "sources_total": 18,
-    "sources_exact": 15,
+    "sources_total": 19,
+    "sources_exact": 16,
     "sources_precision_fixed": 1,
     "sources_corrected": 1,
     "sources_unverifiable": 1,
-    "values_checked": 427
+    "values_checked": 452
   },
   "exact": [
     {
@@ -145,6 +145,16 @@
       "note": "4 档 KLD/任务均分全部匹配",
       "noteEn": "All 4 tiers of KLD/task-mean matched",
       "nameEn": "Flash-Next · ISTA GSQ-RCO fidelity"
+    },
+    {
+      "id": "qwen4-gsq-rco",
+      "name": "Qwen4 · ISTA GSQ-RCO GGUF",
+      "nameEn": "Qwen4 · ISTA GSQ-RCO GGUF",
+      "n": 25,
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "verified_via": "https://hf-mirror.com/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/raw/main/README.md",
+      "note": "5 行 × 4 项任务分 + Recovery 共 25 个数值与官方 Results 表逐格一致；体积取 On GPU 列，n-gram 表单列。",
+      "noteEn": "All 25 values in the official Results table (5 rows x 4 task scores + recovery) match tier by tier; size uses the On GPU column, n-gram table listed separately."
     }
   ],
   "fixed": [
