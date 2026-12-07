@@ -11,7 +11,7 @@
 2. `DATA-LEDGER.md` 的第 1、3、6、8、9 章：方法、60 档清单、来源、复核修正、在线同步清单。
 3. `METHODS.md` 全文。
 4. `site/tools/gen_bench_matrix.py` 与 `site/tools/gen_decision.py`：理解面板与两级估算怎么落代码。
-5. `site/README.md` / `site/README.en.md`：确认对外呈现形状。
+5. 仓库根目录的 `README.md` / `README.en.md`：确认对外呈现形状。
 
 **不要先动在线站点。** `https://models.specul.com/benchmark/` 截至 2026-12-07 仍是旧数据，不是权威源。
 
@@ -39,7 +39,7 @@ C:/Users/chenhua/Desktop/llm-kill-zone/
 ├── README.md                 中文首页，图片优先
 ├── README.en.md              英文首页
 └── site/
-    ├── index.html            8 个探索器入口
+    ├── index.html            本地探索器入口首页
     ├── decision.html         选型对决器（生成器内嵌 const D）
     ├── test-explorer.html    测试探索器（生成器内嵌 const D）
     ├── benchmark-matrix.html 同协议面板页

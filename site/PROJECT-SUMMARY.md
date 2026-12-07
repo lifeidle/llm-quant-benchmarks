@@ -73,19 +73,20 @@ README.en.md
 site/
 ```
 
-首批 AI 曾多次确认：不要在根目录放项目总结、脚本或临时文档；这类文件放 `site/`。
+项目约定：不要在根目录放项目总结、脚本或临时文档；这类文件放 `site/`。
 
 ### 4.2 主要页面
 
 | 页面 | 作用 |
 |---|---|
-| `site/index.html` | 8 个探索器的入口首页 |
+| `site/index.html` | 本地探索器入口首页 |
 | `site/decision.html` | 选型对决器：任意两档对决，双口径切换，稳健性判定「赢家当前分 > 输家理论上限」 |
 | `site/test-explorer.html` | 32 个测试逐个成页；官方分与量化保持率分图展示，缺口留空并说明 |
 | `site/benchmark-matrix.html` | 9 面板 × 76 版本行的绝对分 / 相对基线 / 连线图 |
 | `site/quality-explorer.html` | KLD / Top-1 / 保持率 / 准确率曲线 |
-| `site/benchmark.html` 等 12 页 | 每项官方基准的独立页，按模型 / 机构 / 显存档位筛选 |
 | `site/sources.html` | 交互式来源台账与逐项复核记录 |
+
+12 项官方基准的独立筛选页在[在线基准分析站](https://models.specul.com/benchmark/)，不在本仓库；仓库内是汇总探索器。
 
 ### 4.3 图片
 
@@ -113,7 +114,7 @@ site/
 ## 6. 关键里程碑
 
 - 项目从 `lifeidle/deepseek-v4.1-flash-5090-laptop-24gb-strata` 重命名并完全替换为 `lifeidle/llm-quant-benchmarks`。
-- 建立 9 组数据源 JSON + 生成器体系，README 产品化为「图片优先」。
+- 建立多组数据源 JSON + 生成器体系，README 产品化为「图片优先」。
 - 补齐 QUASAR Inkling 六项基准至 8 档、保真度至 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 文本表。
 - 落地两级估算方法：decision / test-explorer / 按基准估算图 / 综合总览。
 - 完成 19 组数据源逐项复核并建立 `DATA-LEDGER.md` 单一权威台账。
