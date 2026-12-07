@@ -235,6 +235,8 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 | [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
 | [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 19 source groups, 447 verifiable numbers, 6 documented gaps |
 | [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **Authoritative data ledger (single file)**: every adopted number with its official source, audit corrections, and an online-site sync checklist — for direct AI cross-checking |
+| [`site/PROJECT-SUMMARY.md`](site/PROJECT-SUMMARY.md) | **Project summary** (Chinese): positioning, current snapshot, key conclusions, milestones and gaps |
+| [`site/AI-HANDOFF.md`](site/AI-HANDOFF.md) | **AI handoff** (Chinese): hard rules, data model, rerun commands, task SOPs, checks and historical traps |
 | [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
 | [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
 | [`site/ABOUT.md`](site/ABOUT.md) | Repository About / Topics metadata and keywords |
