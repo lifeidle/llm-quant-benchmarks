@@ -58,7 +58,7 @@ assets/decision/data.json + bench_matrix + provenance
 | 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
 | 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、60 档保真度、9 面板逐格值、质量曲线、19 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 60 档 tiers JSON）；供外部 AI 直接核对 |
 | 17 | `gen_matrix4d.py` | decision + bench_matrix + provenance data | `assets/matrix4d/data.json` | 分层选型矩阵唯一数据源：60 档重组为「模型（前置）× L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径」，只打标签不新增数字 |
-| 18 | `gen_matrix4d_html.py` | `assets/matrix4d/data.json` + `matrix4d_template.html` | `matrix4d.html` | 离线自包含联动页：先选模型，标签组随模型动态重建；层内或、层间且，表头排序，逐行跳同协议图与来源 |
+| 18 | `gen_matrix4d_html.py` | `assets/matrix4d/data.json` + `matrix4d_template.html` | `matrix4d.html` | 离线自包含联动页：先选模型，标签组随模型动态重建；层内或、层间且；筛选结果即时重绘为大型体积×保真度点阵图（甜点区/标签避让/悬停详情/点击锁定表格）；表头排序，逐行跳同协议图与来源 |
 | 19 | `gen_matrix4d_overview.py` | `assets/matrix4d/data.json` | `assets/matrix4d/` 4 张 SVG（中英 × 明暗） | 静态总览：四模型卡 + 三层标签分布 + 口径红线，供 README 与无 JS 场景阅读 |
 
 ### 页面模板

@@ -41,6 +41,23 @@ th:hover{color:var(--accent)}td.num,th.num{text-align:right;white-space:nowrap}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .legend{font-size:12px;color:var(--muted);margin:6px 0}
 @media(max-width:980px){.layers{grid-template-columns:1fr}}
+/* ---- 点阵图 ---- */
+.chart-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.chart-tools b{font-size:15px}
+.chart-tools .stat2{color:var(--muted);font-size:12.5px;margin-left:auto}
+#plot{width:100%;height:auto;display:block;touch-action:none}
+#plot .pt{cursor:pointer;transition:r .1s}
+#plot .lbl{font-size:9.5px;fill:var(--text);pointer-events:none}
+#plot .ax{font-size:11px;fill:var(--muted)}
+#plot .tick{font-size:10px;fill:var(--muted)}
+#plot .ref{font-size:10px;font-weight:700}
+.chart-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.chart-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+#tip{position:fixed;pointer-events:none;z-index:80;display:none;max-width:300px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+#tip .tt{font-weight:700;margin-bottom:5px;font-size:13px}
+#tip .tr{color:var(--muted);margin:1px 0}#tip .tr b{color:var(--text)}
+#detail{display:none}
 </style>
 </head>
 <body>
@@ -61,6 +78,19 @@ th:hover{color:var(--accent)}td.num,th.num{text-align:right;white-space:nowrap}
   <button class="btn" id="primaryOnly">只看主档</button>
   <button class="btn" id="unverifiedOnly">只看未能核实</button>
   <span class="stat" id="stat"></span>
+</div>
+
+<div class="card" style="padding:14px 12px 10px">
+  <div class="chart-tools">
+    <b>点阵总图 · 体积 × 保真度</b>
+    <button class="btn" id="chartReset">重置视角</button>
+    <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="chartLabels" checked> 显示档位标签</label>
+    <span class="stat2" id="chartStat"></span>
+  </div>
+  <div class="sub" style="margin:0 0 4px">横轴 = 体积 GB（越靠左越省显存） · 纵轴 = 保真度 %（越靠上越接近原权重） · <span style="color:var(--l2)">绿区</span> = 24GB 内且保真度 ≥ 98% · 点与上方筛选实时联动，悬停看详情、点击锁定到表格。</div>
+  <svg id="plot" viewBox="0 0 1280 620" role="img" aria-label="筛选结果的体积-保真度点阵散点图"></svg>
+  <div class="chart-legend" id="chartLegend"></div>
+  <div class="hint">⚠ 保真度跨模型/跨发布方口径不同，只判方向不引用绝对分；绿色甜点区按「24GB 内 + 保真度≥98%」的屏幕划分，非跨面板统计结论。</div>
 </div>
 
 <div class="card" style="padding:0;overflow:auto;max-height:72vh">
@@ -138,6 +168,111 @@ function match(r){
   return true;
 }
 function tag(v,cls){return '<span class="tag '+cls+'">'+esc(v)+'</span>'}
+
+/* ---------- 点阵总图：体积 × 保真度 ---------- */
+let chartRows=[], showLabels=true, lockedId=null;
+const PW=1280, PH=620, PL=64, PR=24, PT=24, PB=64;
+const AX={x0:0,x1:90,y0:50,y1:105};
+function escAttr(s){return esc(s)}
+function xpos(gb){return PL+(gb-AX.x0)/(AX.x1-AX.x0)*(PW-PL-PR)}
+function ypos(f){return PT+(AX.y1-f)/(AX.y1-AX.y0)*(PH-PT-PB)}
+function svgGrid(){
+  let s='';
+  for(let g=0;g<=90;g+=10){
+    const x=xpos(g);
+    s+='<line x1="'+x+'" y1="'+PT+'" x2="'+x+'" y2="'+(PH-PB)+'" stroke="var(--border)" stroke-width="1" opacity=".45"/>';
+    s+='<text class="tick" x="'+x+'" y="'+(PH-PB+18)+'" text-anchor="middle">'+g+'</text>';
+  }
+  for(let f=50;f<=105;f+=5){
+    const y=ypos(f);
+    s+='<line x1="'+PL+'" y1="'+y+'" x2="'+(PW-PR)+'" y2="'+y+'" stroke="var(--border)" stroke-width="1" opacity=".45"/>';
+    s+='<text class="tick" x="'+(PL-10)+'" y="'+(y+3.5)+'" text-anchor="end">'+f+'</text>';
+  }
+  // 甜点区：24GB 内 + 保真度 ≥ 98%
+  const xs=xpos(0), xe=xpos(24), ys=ypos(105), ye=ypos(98);
+  s+='<rect x="'+xs+'" y="'+ys+'" width="'+(xe-xs)+'" height="'+(ye-ys)+'" fill="var(--l2)" opacity=".07"/>';
+  s+='<line x1="'+xe+'" y1="'+PT+'" x2="'+xe+'" y2="'+(PH-PB)+'" stroke="var(--l1)" stroke-width="1.4" stroke-dasharray="6 4"/>';
+  s+='<text class="ref" x="'+(xe+6)+'" y="'+(PT+14)+'" fill="var(--l1)">24GB</text>';
+  s+='<line x1="'+PL+'" y1="'+ye+'" x2="'+(PW-PR)+'" y2="'+ye+'" stroke="var(--l2)" stroke-width="1.4" stroke-dasharray="6 4"/>';
+  s+='<text class="ref" x="'+(PL+6)+'" y="'+(ye-6)+'" fill="var(--l2)">98% 甜点线</text>';
+  s+='<text class="ax" x="'+((PL+PW-PR)/2)+'" y="'+(PH-16)+'" text-anchor="middle">体积 GB →</text>';
+  s+='<text class="ax" transform="translate(16 '+((PT+PH-PB)/2)+') rotate(-90)" text-anchor="middle">保真度 % →</text>';
+  return s;
+}
+function drawChart(rows){
+  chartRows=rows;
+  let s=svgGrid();
+  // 标签避让：先按 GB 升序，交错上下放
+  const sorted=rows.slice().sort((a,b)=>a.gb-b.gb||b.fidelity-a.fidelity);
+  const used=[];
+  sorted.forEach((r,i)=>{
+    const cx=xpos(Math.min(r.gb,AX.x1)), cy=ypos(Math.max(AX.y0,Math.min(r.fidelity,AX.y1)));
+    const col=r.modelColor, locked=lockedId===r.id;
+    const rad=r.primary?9:(r.unverified?7:7.5);
+    if(locked) s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad+6)+'" fill="none" stroke="'+col+'" stroke-width="2" opacity=".9"/>';
+    if(r.unverified) s+='<circle class="pt" data-id="'+escAttr(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="var(--card)" stroke="'+col+'" stroke-width="2.6" stroke-dasharray="3 2"/>';
+    else s+='<circle class="pt" data-id="'+escAttr(r.id)+'" cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="'+col+'" stroke="var(--card)" stroke-width="1.8" opacity="'+(r.primary?'1':'.9')+'"/>';
+    if(r.primary) s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="var(--card)"/>';
+    if(showLabels){
+      const txt=r.q;
+      const tw=txt.length*5.9+6, th=11;
+      const cands=[
+        [cx-tw/2, cy-rad-7], [cx-tw/2, cy+rad+th+4],
+        [cx+rad+5, cy-th/2+3], [cx-rad-5-tw, cy-th/2+3],
+        [cx-tw/2, cy-rad-20], [cx-tw/2, cy+rad+th+16],
+      ];
+      let placed=null;
+      for(const [px,py] of cands){
+        if(px<PL+2||px+tw>PW-PR-2||py<PT+2||py>PH-PB-2) continue;
+        const hit=used.some(u=>!(px+tw<u.x||px>u.x+u.w||py< u.y||py+th>u.y+u.h));
+        if(!hit){placed=[px,py];break}
+      }
+      if(placed){
+        used.push({x:placed[0],y:placed[1],w:tw,h:th});
+        s+='<text class="lbl" x="'+placed[0]+'" y="'+(placed[1]+th-2)+'" fill="'+col+'">'+esc(txt)+'</text>';
+      }
+    }
+  });
+  if(!rows.length) s+='<text class="ax" x="'+(PW/2)+'" y="'+(PH/2)+'" text-anchor="middle">没有符合条件的档位，试试清空筛选</text>';
+  $('plot').innerHTML=s;
+  $('chartStat').textContent='图中 '+rows.length+' 个点'+(lockedId?' · 已锁定 '+lockedId:'');
+  const seen={};rows.forEach(r=>{if(!seen[r.modelShort])seen[r.modelShort]=r.modelColor});
+  $('chartLegend').innerHTML='<b style="color:var(--text)">模型色：</b>'+Object.keys(seen).map(m=>'<span><i style="background:'+seen[m]+'"></i>'+esc(m)+'</span>').join('')+
+    '<span>● 实心大点 = 主档</span><span style="color:var(--text)">◌ 虚线空点 = 未核实</span>';
+}
+function showTip(r,ev){
+  const t=$('tip');
+  t.innerHTML='<div class="tt" style="color:'+r.modelColor+'">'+esc(r.modelShort)+' · '+esc(r.q)+'</div>'+
+    '<div class="tr">体积 <b>'+r.gb+'GB</b> · 保真度 <b>'+r.fidelity.toFixed(2)+'%</b></div>'+
+    '<div class="tr">发布方：'+esc(r.provider)+'</div>'+
+    '<div class="tr">口径：'+esc(r.protocol)+'</div>'+
+    '<div class="tr">'+(r.primary?'<b>主档</b> · ':'')+(r.unverified?'<span class="warn">未能独立核实</span>':'')+'</div>'+
+    '<div class="tr">档位编号 '+esc(r.id)+'</div>';
+  t.style.display='block';
+  const w=t.offsetWidth||260;
+  let x=ev.clientX+16, y=ev.clientY+14;
+  if(x+w>window.innerWidth-8) x=ev.clientX-w-16;
+  if(y+t.offsetHeight>window.innerHeight-8) y=ev.clientY-t.offsetHeight-14;
+  t.style.left=x+'px';t.style.top=y+'px';
+}
+$('plot').addEventListener('mousemove',e=>{
+  const c=e.target.closest('.pt');
+  if(!c){$('tip').style.display='none';return}
+  const r=chartRows.find(x=>x.id===c.dataset.id);
+  if(r) showTip(r,e);
+});
+$('plot').addEventListener('mouseleave',()=>{$('tip').style.display='none'});
+$('plot').addEventListener('click',e=>{
+  const c=e.target.closest('.pt');
+  if(!c)return;
+  lockedId=lockedId===c.dataset.id?null:c.dataset.id;
+  render();
+  const row=document.querySelector('#tbody tr[data-id="'+c.dataset.id+'"]');
+  if(row) row.scrollIntoView({block:'center',behavior:'smooth'});
+});
+$('chartReset').onclick=()=>{lockedId=null;drawChart(chartRows)};
+$('chartLabels').onchange=e=>{showLabels=e.target.checked;drawChart(chartRows)};
+
 function render(){
   const rows=R.filter(match);
   rows.sort((a,b)=>{
@@ -146,6 +281,7 @@ function render(){
     return String(a[sortKey]||'').localeCompare(String(b[sortKey]||''),'zh')*sortDir;
   });
   $('stat').textContent='显示 '+rows.length+' / '+scoped().length+' 档'+(currentModel==='ALL'?'':'（'+currentModel+'）');
+  drawChart(rows);
   if(!rows.length){$('tbody').innerHTML='<tr><td colspan="8" class="empty">没有符合条件的档位，试试清空筛选</td></tr>';return}
   $('tbody').innerHTML=rows.map(r=>{
     const src=r.sourceUrl?'<a class="src" href="'+esc(r.sourceUrl)+'" target="_blank" rel="noopener">'+esc(r.source)+'</a>':'<span class="src">'+esc(r.source)+'</span>';
@@ -154,7 +290,7 @@ function render(){
     const pm=r.primary?'<span class="tag">主档</span> ':'';
     const hi=r.fidelity>100?' <span class="tag">追平</span>':'';
     const detail=Object.keys(r.detail||{}).map(k=>k+'='+r.detail[k]).join('，');
-    return '<tr>'+
+    return '<tr data-id="'+escAttr(r.id)+'"'+(lockedId===r.id?' style="background:var(--soft)"':'')+'>'+
       '<td>'+r.id+'</td>'+
       '<td><span class="mdot" style="background:'+esc(r.modelColor)+'"></span> '+esc(r.modelShort)+'</td>'+
       '<td title="'+esc(detail)+'">'+pm+dv+esc(r.q)+'<div>'+tag(r.quantFamily,'L2')+tag(r.bits,'L2')+'</div></td>'+

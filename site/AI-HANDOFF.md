@@ -170,6 +170,7 @@ decision.html 4 模型 / 60 档 / 9 面板
 1. 唯一数据源是 `assets/matrix4d/data.json`，由 `gen_matrix4d.py` 从 decision + bench_matrix + provenance 重组；**不要手改**，也不要在里面新增数字。
 2. 新增档位时先改 `assets/decision/data.json`，再重跑 `gen_matrix4d.py`。新量化族 / 位宽需要补 `gen_matrix4d.py` 的 `quant_tags()`，新面板需要补 `PANEL_PROTOCOL` 与 `PANEL_CHART`。
 3. 模型是前置维度：`matrix4d.html` 切换模型时会清空已选标签并重建标签组，只显示该模型实际有的值。改动模板时务必保留这个联动逻辑。
+3b. 点阵图逻辑写在 `matrix4d_template.html` 内联 JS（`drawChart` / `svgGrid` / `showTip`）：`render()` 在每次筛选后调用 `drawChart(rows)`，坐标轴固定 `AX={x0:0,x1:90,y0:50,y1:105}`，甜点区=24GB 内且保真度≥98%，标签用 6 候选位避让、放不下就不画。改数据范围时需同步 `AX`；点颜色取 `r.modelColor`（粉红 GSQ-RCO 与橙色 UD 保持区分）。
 4. `gen_matrix4d_html.py` 每次重跑都会覆盖 `matrix4d.html`，之后必须重跑 `sync_site_link.py` 重新注入在线站点链接。
 5. 静态总览由 `gen_matrix4d_overview.py` 出中英 × 明暗 4 张 SVG，再由 `gen_png.py` 出 PNG；`gen_png.py` 的 glob 已包含 `assets/matrix4d/*.svg`。
 

@@ -28,7 +28,7 @@
   <img alt="Four-model layered selection matrix: pick a model, then narrow by VRAM tier, quantization and publisher/protocol" src="site/assets/matrix4d/overview-en.png">
 </picture>
 
-> **How to read**: pick a model in the [offline interactive page](site/matrix4d.html) first; the tag groups below then show only values that model actually has. Narrow further by L1 VRAM tier x L2 quant family/bit width x L3 publisher/protocol. Multiple tags inside one layer are OR; across layers are AND. Headers are sortable and every row links back to its same-protocol chart and source.
+> **How to read**: pick a model in the [offline interactive page](site/matrix4d.html) first; the tag groups below then show only values that model actually has. Narrow further by L1 VRAM tier x L2 quant family/bit width x L3 publisher/protocol. Multiple tags inside one layer are OR; across layers are AND. The filtered set is instantly redrawn as a large **size x fidelity dot plot** (green zone = within 24GB and fidelity >= 98%, color-coded points with label avoidance; hover for details, click to lock to the table). Headers are sortable and every row links back to its same-protocol chart and source.
 > All 60 tiers come from the existing authoritative ledger — no new numbers. Fidelity protocols differ across models, so compare direction only.
 
 ---
