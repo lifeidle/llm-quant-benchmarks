@@ -28,6 +28,7 @@
   <img alt="Four-model layered selection matrix: pick a model, then narrow by VRAM tier, quantization and publisher/protocol" src="site/assets/matrix4d/overview-en.png">
 </picture>
 
+> 🚀 **Try it online (recommended)**: [Layered Selection Matrix · live demo](https://models.specul.com/benchmark/matrix4d.html) — no download needed; pick models and filters right in the browser and watch the dot plot redraw in real time.
 > **How to read**: pick a model in the [offline interactive page](site/matrix4d.html) first; the tag groups below then show only values that model actually has. Narrow further by L1 VRAM tier x L2 quant family/bit width x L3 publisher/protocol. Multiple tags inside one layer are OR; across layers are AND. The filtered set is instantly redrawn as a large **size x fidelity dot plot** (green zone = within 24GB and fidelity >= 98%, color-coded points with label avoidance; hover for details, click to lock to the table). Headers are sortable and every row links back to its same-protocol chart and source.
 > All 60 tiers come from the existing authoritative ledger — no new numbers. Fidelity protocols differ across models, so compare direction only.
 
@@ -231,7 +232,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 ## Interactive tools
 
 - 🌐 [Online benchmark site](https://models.specul.com/benchmark/) — 12 benchmarks, each with its own page; filter by model, provider and VRAM tier, with the full provenance ledger and gap notes
-- [`site/matrix4d.html`](site/matrix4d.html) — **layered selection matrix**: pick a model first, then narrow by VRAM tier x quant tier x publisher/protocol; 60 sortable, source-linked tiers
+- 🚀 [Live layered matrix](https://models.specul.com/benchmark/matrix4d.html) / [`site/matrix4d.html`](site/matrix4d.html) — **layered selection matrix**: pick a model first, then narrow by VRAM tier x quant tier x publisher/protocol; filters instantly redraw a size x fidelity dot plot (60 sortable, source-linked tiers)
 - [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 60 tiers / 9 panels)
 - [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
 - [`site/index.html`](site/index.html) — entry point for all eight explorers

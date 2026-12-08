@@ -54,7 +54,15 @@ data-provenance  open-source-llm  model-compression  llm-benchmarks  kill-zone
 https://models.specul.com/benchmark/
 ```
 
-这是本项目的在线基准分析站：12 项基准各有独立交互页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明。README 顶部保持紧凑，让读者第一屏就看到图表；完整站点入口放在 `site/index.html` 与各交互页面里（均已加入在线站点链接）。
+这是本项目的在线基准分析站：12 项基准各有独立交互页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明。
+
+**四维选型矩阵在线直达**（可实际使用，推荐放进 Website 或 README）：
+
+```
+https://models.specul.com/benchmark/matrix4d.html
+```
+
+在线交互页：先选模型，再按显存档位 × 量化档 × 发布方/评测口径逐层收窄，筛选结果即时重绘为体积 × 保真度点阵图。README 顶部保持紧凑，让读者第一屏就看到图表；完整站点入口放在 `site/index.html` 与各交互页面里（均已加入在线站点链接）。
 
 ---
 

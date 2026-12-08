@@ -28,6 +28,7 @@
   <img alt="四模型分层选型矩阵：先选模型，再按显存档位、量化档、发布方与评测口径收窄" src="site/assets/matrix4d/overview.png">
 </picture>
 
+> 🚀 **在线直接体验（推荐）**：[四维选型矩阵 · 在线交互版](https://models.specul.com/benchmark/matrix4d.html) — 无需下载，浏览器里直接选模型与筛选，点阵图实时重绘。
 > **读法**：先在[离线交互页](site/matrix4d.html)选一个模型，下面的标签组只会显示该模型实际有的值；再按 L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径收窄。层内多选为「或」，层间为「且」。筛选结果会即时重绘为一张大型**体积 × 保真度点阵图**（绿区=24GB 内且保真度≥98%，彩色点带标签避让，悬停看详情、点击锁定到表格）；表头可排序，每行都可跳回同协议图与来源。
 > 60 档全部来自现有权威台账，不新增数字；跨模型口径不同，只判方向。
 
@@ -231,7 +232,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 ## 交互工具
 
 - 🌐 [在线基准分析站](https://models.specul.com/benchmark/) — 12 项基准各有独立页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明
-- [`site/matrix4d.html`](site/matrix4d.html) — **分层选型矩阵**：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选（60 档，可排序溯源）
+- 🚀 [在线四维选型矩阵](https://models.specul.com/benchmark/matrix4d.html) / [`site/matrix4d.html`](site/matrix4d.html) — **分层选型矩阵**：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选，筛选即时重绘体积×保真度点阵图（60 档，可排序溯源）
 - [`site/decision.html`](site/decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 60 档 / 9 面板）
 - [`site/test-explorer.html`](site/test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
 - [`site/index.html`](site/index.html) — 全部 8 个探索器的入口
