@@ -292,9 +292,13 @@ python tools/gen_decision.py
 python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
 python tools/gen_overview.py
-python tools/sync_embedded_data.py
 python tools/gen_provenance.py
 python tools/gen_ledger.py    # 生成 DATA-LEDGER.md 权威数据总台账
+python tools/gen_matrix4d.py  # 分层选型矩阵数据（60 档重组）
+python tools/gen_matrix4d_html.py
+python tools/gen_matrix4d_overview.py
+python tools/sync_embedded_data.py
+python tools/sync_site_link.py
 python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 ```
 
@@ -344,10 +348,10 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 - 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
 - 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 76 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
 - 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 100 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
-- 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
 - 2026-12-06 新增综合选型总览：12 基准 × 5 系列（四原模型 + 粉红 Qwen4 ISTA GSQ-RCO）的分组柱状图，归一化到官方最高分=100，并给出 24GB 内平均达成率排名，放在页面最前便于快速筛选。
 - 2026-12-06 新增 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` 四档实测（IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），在所有相关图表中用粉红色 `#d6336c` 与 Unsloth UD 橙色线区分；体积列按 On GPU 权重，n-gram 表单列为系统内存需求。
 - 2026-12-06 逐项复核全部 19 组数据源：16 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
+- 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
 **无法补齐（已在台账记录原因）**
