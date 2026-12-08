@@ -141,6 +141,298 @@ const DATA = {
   },
   "metrics": [
     {
+      "key": "gpqa",
+      "name": "GPQA-Diamond",
+      "unit": "分",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "DaisyRose-27B",
+          "Inkling-2-Mini",
+          "Qwen3.8-27B",
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B",
+          "Ternary-Bonsai-2.5-27B"
+        ],
+        "modelCount": 6,
+        "seriesCount": 10,
+        "pointCount": 29,
+        "protocols": [
+          "Inkling-2-Mini · QUASAR-QAT",
+          "PrismML 白皮书 · 同查询与主模型并列（注：非 simple-evals，跨协议）",
+          "Qwen3.8-27B · ISTA GSQ-RCO",
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "RadixArk · simple-evals 198题×8重复（BF16/FP8取高，差<1分）"
+        ],
+        "protocolCount": 6
+      },
+      "note": "覆盖 27B + Flash-Next + Inkling + Qwen4 ISTA GSQ-RCO。混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16）；Qwen4 新面板用粉红区分，体积为 VRAM 权重。",
+      "series": [
+        {
+          "id": "q27-bf16",
+          "model": "Qwen3.8-27B",
+          "label": "BF16 原权重",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 53.8,
+              "score": 89.9
+            }
+          ]
+        },
+        {
+          "id": "q27-gsq",
+          "model": "Qwen3.8-27B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#1c7ed6",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 8.4,
+              "score": 84.85
+            },
+            {
+              "q": "GSQ IQ2_S",
+              "size": 9.3,
+              "score": 86.36
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 10.1,
+              "score": 88.89
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 11.8,
+              "score": 89.39
+            }
+          ]
+        },
+        {
+          "id": "q27-ud",
+          "model": "Qwen3.8-27B",
+          "label": "Unsloth UD 3.1 (@ISTA 复测)",
+          "color": "#1c7ed6",
+          "dash": true,
+          "isBase": false,
+          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "UD-IQ2_S",
+              "size": 8.4,
+              "score": 76.26
+            },
+            {
+              "q": "UD-Q2_K_XL",
+              "size": 9.8,
+              "score": 86.87
+            },
+            {
+              "q": "UD-IQ3_S",
+              "size": 12.0,
+              "score": 89.9
+            }
+          ]
+        },
+        {
+          "id": "flash-bf16",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "BF16 原权重",
+          "color": "#7048e8",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 354.0,
+              "score": 91.92
+            }
+          ]
+        },
+        {
+          "id": "flash-gsq",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ Q2_0",
+              "size": 66.4,
+              "score": 89.39
+            },
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 68.0,
+              "score": 87.37
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 75.8,
+              "score": 91.41
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 83.6,
+              "score": 92.93
+            }
+          ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 86.03
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 87.54
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 87.54
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 86.2
+            }
+          ]
+        },
+        {
+          "id": "ink-quasar",
+          "model": "Inkling-2-Mini",
+          "label": "QUASAR-QAT",
+          "color": "#2f9e44",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "IQ3_XXS",
+              "size": 11.66,
+              "score": 79.3
+            },
+            {
+              "q": "Q3_K_M",
+              "size": 13.63,
+              "score": 79.7
+            },
+            {
+              "q": "IQ4_XS",
+              "size": 15.68,
+              "score": 80.5
+            },
+            {
+              "q": "Q4_K_M",
+              "size": 16.61,
+              "score": 80.8
+            },
+            {
+              "q": "Q4_K_XL",
+              "size": 17.63,
+              "score": 80.2
+            },
+            {
+              "q": "Q5_K_M",
+              "size": 19.37,
+              "score": 80.7
+            },
+            {
+              "q": "Q6_K",
+              "size": 21.83,
+              "score": 79.9
+            }
+          ]
+        },
+        {
+          "id": "ink-q8",
+          "model": "Inkling-2-Mini",
+          "label": "Q8_0 参考",
+          "color": "#2f9e44",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "points": [
+            {
+              "q": "Q8_0",
+              "size": 27.82,
+              "score": 80.3
+            }
+          ]
+        },
+        {
+          "id": "daisy-gpqa",
+          "model": "DaisyRose-27B",
+          "label": "DaisyRose (RL 派生)",
+          "color": "#e8590c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "RadixArk · simple-evals 198题×8重复（BF16/FP8取高，差<1分）",
+          "group": "derived",
+          "points": [
+            {
+              "q": "BF16 55.6GB",
+              "size": 55.6,
+              "score": 90.7,
+              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
+            },
+            {
+              "q": "FP8 29.4GB",
+              "size": 29.4,
+              "score": 90.7,
+              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
+            },
+            {
+              "q": "NVFP4 16.7GB",
+              "size": 16.7,
+              "score": 90.7,
+              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
+            }
+          ]
+        },
+        {
+          "id": "bonsai25-gpqa",
+          "model": "Ternary-Bonsai-2.5-27B",
+          "label": "Bonsai 2.5 (三值派生)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "PrismML 白皮书 · 同查询与主模型并列（注：非 simple-evals，跨协议）",
+          "group": "derived",
+          "points": [
+            {
+              "q": "PTQ1_0 5.93GB",
+              "size": 5.93,
+              "score": 83.5,
+              "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "mmlu",
       "name": "MMLU-Redux / Pro",
       "unit": "分",
@@ -604,31 +896,31 @@ const DATA = {
       }
     },
     {
-      "key": "gpqa",
-      "name": "GPQA-Diamond",
+      "key": "lcb",
+      "name": "LiveCodeBench v6",
       "unit": "分",
       "better": "high",
       "coverage": {
         "models": [
-          "DaisyRose-27B",
-          "Inkling-2-Mini",
           "Qwen3.8-27B",
           "Qwen3.8-Flash-Next",
-          "Ternary-Bonsai-2.5-27B"
+          "Qwen4-35B-A3B",
+          "Ternary-Bonsai-2.5-27B",
+          "Ternary-Bonsai-8B"
         ],
         "modelCount": 5,
-        "seriesCount": 9,
-        "pointCount": 25,
+        "seriesCount": 8,
+        "pointCount": 19,
         "protocols": [
-          "Inkling-2-Mini · QUASAR-QAT",
-          "PrismML 白皮书 · 同查询与主模型并列（注：非 simple-evals，跨协议）",
+          "PrismML 白皮书 · Coding 2项均值",
+          "PrismML 白皮书 · LiveCodeBench v6",
           "Qwen3.8-27B · ISTA GSQ-RCO",
           "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "RadixArk · simple-evals 198题×8重复（BF16/FP8取高，差<1分）"
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
         ],
         "protocolCount": 5
       },
-      "note": "覆盖最广：27B + Flash-Next + Inkling 三个模型、17 个版本。但混了 ISTA 与 QUASAR 两套口径（Inkling 参考 Q8_0 而非 BF16），Qwen4 仅有原权重分、无体积故未入图。",
+      "note": "覆盖 Qwen3.8-27B + Flash-Next + Qwen4 ISTA GSQ-RCO 三个模型。前两家为 ISTA 同协议；Qwen4 新面板体积是 On GPU 权重，另需系统内存 n-gram 表，只比同面板趋势。",
       "series": [
         {
           "id": "q27-bf16",
@@ -642,7 +934,7 @@ const DATA = {
             {
               "q": "BF16 原模型",
               "size": 53.8,
-              "score": 89.9
+              "score": 85.71
             }
           ]
         },
@@ -658,22 +950,22 @@ const DATA = {
             {
               "q": "GSQ IQ2_XS",
               "size": 8.4,
-              "score": 84.85
+              "score": 76.57
             },
             {
               "q": "GSQ IQ2_S",
               "size": 9.3,
-              "score": 86.36
+              "score": 82.29
             },
             {
               "q": "GSQ IQ3_XXS",
               "size": 10.1,
-              "score": 88.89
+              "score": 84.57
             },
             {
               "q": "GSQ IQ3_S",
               "size": 11.8,
-              "score": 89.39
+              "score": 85.71
             }
           ]
         },
@@ -689,17 +981,17 @@ const DATA = {
             {
               "q": "UD-IQ2_S",
               "size": 8.4,
-              "score": 76.26
+              "score": 72.0
             },
             {
               "q": "UD-Q2_K_XL",
               "size": 9.8,
-              "score": 86.87
+              "score": 82.28
             },
             {
               "q": "UD-IQ3_S",
               "size": 12.0,
-              "score": 89.9
+              "score": 84.0
             }
           ]
         },
@@ -715,7 +1007,7 @@ const DATA = {
             {
               "q": "BF16 原模型",
               "size": 354.0,
-              "score": 91.92
+              "score": 87.43
             }
           ]
         },
@@ -731,131 +1023,88 @@ const DATA = {
             {
               "q": "GSQ Q2_0",
               "size": 66.4,
-              "score": 89.39
+              "score": 81.14
             },
             {
               "q": "GSQ IQ2_XS",
               "size": 68.0,
-              "score": 87.37
+              "score": 83.43
             },
             {
               "q": "GSQ IQ3_XXS",
               "size": 75.8,
-              "score": 91.41
+              "score": 86.29
             },
             {
               "q": "GSQ IQ3_S",
               "size": 83.6,
-              "score": 92.93
+              "score": 86.86
             }
           ]
         },
         {
-          "id": "ink-quasar",
-          "model": "Inkling-2-Mini",
-          "label": "QUASAR-QAT",
-          "color": "#2f9e44",
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
           "dash": false,
           "isBase": false,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
           "points": [
             {
-              "q": "IQ3_XXS",
-              "size": 11.66,
-              "score": 79.3
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 68.38
             },
             {
-              "q": "Q3_K_M",
-              "size": 13.63,
-              "score": 79.7
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 68.95
             },
             {
-              "q": "IQ4_XS",
-              "size": 15.68,
-              "score": 80.5
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 71.24
             },
             {
-              "q": "Q4_K_M",
-              "size": 16.61,
-              "score": 80.8
-            },
-            {
-              "q": "Q4_K_XL",
-              "size": 17.63,
-              "score": 80.2
-            },
-            {
-              "q": "Q5_K_M",
-              "size": 19.37,
-              "score": 80.7
-            },
-            {
-              "q": "Q6_K",
-              "size": 21.83,
-              "score": 79.9
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 72.19
             }
           ]
         },
         {
-          "id": "ink-q8",
-          "model": "Inkling-2-Mini",
-          "label": "Q8_0 参考",
-          "color": "#2f9e44",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Inkling-2-Mini · QUASAR-QAT",
-          "points": [
-            {
-              "q": "Q8_0",
-              "size": 27.82,
-              "score": 80.3
-            }
-          ]
-        },
-        {
-          "id": "daisy-gpqa",
-          "model": "DaisyRose-27B",
-          "label": "DaisyRose (RL 派生)",
-          "color": "#e8590c",
-          "dash": false,
-          "isBase": false,
-          "protocol": "RadixArk · simple-evals 198题×8重复（BF16/FP8取高，差<1分）",
-          "group": "derived",
-          "points": [
-            {
-              "q": "BF16 55.6GB",
-              "size": 55.6,
-              "score": 90.7,
-              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
-            },
-            {
-              "q": "FP8 29.4GB",
-              "size": 29.4,
-              "score": 90.7,
-              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
-            },
-            {
-              "q": "NVFP4 16.7GB",
-              "size": 16.7,
-              "score": 90.7,
-              "src": "https://huggingface.co/RadixArk/DaisyRose-27B"
-            }
-          ]
-        },
-        {
-          "id": "bonsai25-gpqa",
+          "id": "bonsai25-lcb",
           "model": "Ternary-Bonsai-2.5-27B",
           "label": "Bonsai 2.5 (三值派生)",
           "color": "#7048e8",
           "dash": false,
           "isBase": false,
-          "protocol": "PrismML 白皮书 · 同查询与主模型并列（注：非 simple-evals，跨协议）",
+          "protocol": "PrismML 白皮书 · LiveCodeBench v6",
           "group": "derived",
           "points": [
             {
               "q": "PTQ1_0 5.93GB",
               "size": 5.93,
-              "score": 83.5,
+              "score": 83.0,
+              "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+            }
+          ]
+        },
+        {
+          "id": "bonsai8-lcb",
+          "model": "Ternary-Bonsai-8B",
+          "label": "Bonsai 8B (三值派生)",
+          "color": "#9775fa",
+          "dash": false,
+          "isBase": false,
+          "protocol": "PrismML 白皮书 · Coding 2项均值",
+          "group": "derived",
+          "points": [
+            {
+              "q": "Q2_0 1.75GB",
+              "size": 1.75,
+              "score": 74.55,
               "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
             }
           ]
@@ -876,8 +1125,8 @@ const DATA = {
           "Ternary-Bonsai-8B"
         ],
         "modelCount": 5,
-        "seriesCount": 9,
-        "pointCount": 18,
+        "seriesCount": 8,
+        "pointCount": 19,
         "protocols": [
           "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
           "Inkling-2-Mini · QUASAR-QAT",
@@ -886,7 +1135,7 @@ const DATA = {
         ],
         "protocolCount": 4
       },
-      "note": "仅 Inkling，10 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，63–74%）两套口径——数值不可直接比，连线仅看各自趋势。",
+      "note": "仅 Inkling，12 点，但混 QUASAR（reasoning on，96–97%）与 LAMQ（reasoning off，200 题，86–95%）两套口径——数值不可直接比，连线仅看各自趋势。",
       "series": [
         {
           "id": "ink-quasar",
@@ -962,7 +1211,7 @@ const DATA = {
             {
               "q": "BF16 教师",
               "size": 18.89,
-              "score": 73.5
+              "score": 94.0
             }
           ]
         },
@@ -976,40 +1225,34 @@ const DATA = {
           "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
           "points": [
             {
+              "q": "LAMQ 3.9GB",
+              "size": 3.85,
+              "score": 86.5
+            },
+            {
+              "q": "LAMQ 4.7GB",
+              "size": 4.72,
+              "score": 90.5
+            },
+            {
               "q": "LAMQ 5.4GB",
               "size": 5.38,
-              "score": 67.0
+              "score": 92.5
             },
             {
               "q": "LAMQ 8.9GB",
-              "size": 8.87,
-              "score": 74.0
-            }
-          ]
-        },
-        {
-          "id": "ink-ud",
-          "model": "Inkling-2-Mini",
-          "label": "Unsloth UD 3.1",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "UD-IQ1_S",
-              "size": 7.76,
-              "score": 63.5
+              "size": 8.85,
+              "score": 95.0
             },
             {
-              "q": "UD-Q2_K_XL",
-              "size": 9.14,
-              "score": 66.0
+              "q": "LAMQ 11.2GB",
+              "size": 11.16,
+              "score": 95.0
             },
             {
-              "q": "UD-IQ3_XXS",
-              "size": 11.66,
-              "score": 74.0
+              "q": "LAMQ 12.8GB",
+              "size": 12.74,
+              "score": 94.5
             }
           ]
         },
@@ -1607,8 +1850,8 @@ const DATA = {
           "Ternary-Bonsai-8B"
         ],
         "modelCount": 4,
-        "seriesCount": 8,
-        "pointCount": 17,
+        "seriesCount": 7,
+        "pointCount": 18,
         "protocols": [
           "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
           "Inkling-2-Mini · QUASAR-QAT",
@@ -1692,7 +1935,7 @@ const DATA = {
             {
               "q": "BF16 教师",
               "size": 18.89,
-              "score": 40.2
+              "score": 89.6
             }
           ]
         },
@@ -1706,40 +1949,34 @@ const DATA = {
           "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
           "points": [
             {
+              "q": "LAMQ 3.9GB",
+              "size": 3.85,
+              "score": 59.2
+            },
+            {
+              "q": "LAMQ 4.7GB",
+              "size": 4.72,
+              "score": 67.1
+            },
+            {
               "q": "LAMQ 5.4GB",
               "size": 5.38,
-              "score": 36.6
+              "score": 76.8
             },
             {
               "q": "LAMQ 8.9GB",
-              "size": 8.87,
-              "score": 35.4
-            }
-          ]
-        },
-        {
-          "id": "ink-ud",
-          "model": "Inkling-2-Mini",
-          "label": "Unsloth UD 3.1",
-          "color": "#2f9e44",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Inkling-2-Mini · LookAtMyQuant（个人仓库）",
-          "points": [
-            {
-              "q": "UD-IQ1_S",
-              "size": 7.76,
-              "score": 28.0
+              "size": 8.85,
+              "score": 84.8
             },
             {
-              "q": "UD-Q2_K_XL",
-              "size": 9.14,
-              "score": 29.9
+              "q": "LAMQ 11.2GB",
+              "size": 11.16,
+              "score": 88.4
             },
             {
-              "q": "UD-IQ3_XXS",
-              "size": 11.66,
-              "score": 41.5
+              "q": "LAMQ 12.8GB",
+              "size": 12.74,
+              "score": 90.9
             }
           ]
         },
@@ -1794,189 +2031,6 @@ const DATA = {
               "size": 0.7,
               "score": 51.8,
               "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "lcb",
-      "name": "LiveCodeBench v6",
-      "unit": "分",
-      "better": "high",
-      "coverage": {
-        "models": [
-          "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next",
-          "Ternary-Bonsai-2.5-27B",
-          "Ternary-Bonsai-8B"
-        ],
-        "modelCount": 4,
-        "seriesCount": 7,
-        "pointCount": 15,
-        "protocols": [
-          "PrismML 白皮书 · Coding 2项均值",
-          "PrismML 白皮书 · LiveCodeBench v6",
-          "Qwen3.8-27B · ISTA GSQ-RCO",
-          "Qwen3.8-Flash-Next · ISTA GSQ-RCO"
-        ],
-        "protocolCount": 4
-      },
-      "note": "覆盖 Qwen3.8-27B + Flash-Next 两个模型、13 个版本，全部来自 ISTA-DASLab 同一协议——口径最干净。缺 Qwen4 与 Inkling。",
-      "series": [
-        {
-          "id": "q27-bf16",
-          "model": "Qwen3.8-27B",
-          "label": "BF16 原权重",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 53.8,
-              "score": 85.71
-            }
-          ]
-        },
-        {
-          "id": "q27-gsq",
-          "model": "Qwen3.8-27B",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#1c7ed6",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 8.4,
-              "score": 76.57
-            },
-            {
-              "q": "GSQ IQ2_S",
-              "size": 9.3,
-              "score": 82.29
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 10.1,
-              "score": 84.57
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 11.8,
-              "score": 85.71
-            }
-          ]
-        },
-        {
-          "id": "q27-ud",
-          "model": "Qwen3.8-27B",
-          "label": "Unsloth UD 3.1 (@ISTA 复测)",
-          "color": "#1c7ed6",
-          "dash": true,
-          "isBase": false,
-          "protocol": "Qwen3.8-27B · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "UD-IQ2_S",
-              "size": 8.4,
-              "score": 72.0
-            },
-            {
-              "q": "UD-Q2_K_XL",
-              "size": 9.8,
-              "score": 82.28
-            },
-            {
-              "q": "UD-IQ3_S",
-              "size": 12.0,
-              "score": 84.0
-            }
-          ]
-        },
-        {
-          "id": "flash-bf16",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "BF16 原权重",
-          "color": "#7048e8",
-          "dash": true,
-          "isBase": true,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "BF16 原模型",
-              "size": 354.0,
-              "score": 87.43
-            }
-          ]
-        },
-        {
-          "id": "flash-gsq",
-          "model": "Qwen3.8-Flash-Next",
-          "label": "GSQ-RCO (ISTA)",
-          "color": "#7048e8",
-          "dash": false,
-          "isBase": false,
-          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
-          "points": [
-            {
-              "q": "GSQ Q2_0",
-              "size": 66.4,
-              "score": 81.14
-            },
-            {
-              "q": "GSQ IQ2_XS",
-              "size": 68.0,
-              "score": 83.43
-            },
-            {
-              "q": "GSQ IQ3_XXS",
-              "size": 75.8,
-              "score": 86.29
-            },
-            {
-              "q": "GSQ IQ3_S",
-              "size": 83.6,
-              "score": 86.86
-            }
-          ]
-        },
-        {
-          "id": "bonsai25-lcb",
-          "model": "Ternary-Bonsai-2.5-27B",
-          "label": "Bonsai 2.5 (三值派生)",
-          "color": "#7048e8",
-          "dash": false,
-          "isBase": false,
-          "protocol": "PrismML 白皮书 · LiveCodeBench v6",
-          "group": "derived",
-          "points": [
-            {
-              "q": "PTQ1_0 5.93GB",
-              "size": 5.93,
-              "score": 83.0,
-              "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
-            }
-          ]
-        },
-        {
-          "id": "bonsai8-lcb",
-          "model": "Ternary-Bonsai-8B",
-          "label": "Bonsai 8B (三值派生)",
-          "color": "#9775fa",
-          "dash": false,
-          "isBase": false,
-          "protocol": "PrismML 白皮书 · Coding 2项均值",
-          "group": "derived",
-          "points": [
-            {
-              "q": "Q2_0 1.75GB",
-              "size": 1.75,
-              "score": 74.55,
-              "src": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
             }
           ]
         }
@@ -2245,83 +2299,6 @@ const DATA = {
       ]
     },
     {
-      "key": "musr",
-      "name": "MuSR",
-      "unit": "分",
-      "better": "high",
-      "note": "PrismML 白皮书 Table 7-10，同套件同 harness，含 FP16 基线。",
-      "series": [
-        {
-          "id": "bonsai8-musr",
-          "model": "Ternary-Bonsai-8B",
-          "label": "Bonsai 8B (三值派生)",
-          "color": "#7048e8",
-          "dash": false,
-          "isBase": false,
-          "protocol": "PrismML 白皮书",
-          "group": "derived",
-          "points": [
-            {
-              "q": "Q2_0 1.75GB",
-              "size": 1.75,
-              "score": 56.2,
-              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
-            }
-          ]
-        },
-        {
-          "id": "bonsai4-musr",
-          "model": "Ternary-Bonsai-4B",
-          "label": "Bonsai 4B (三值派生)",
-          "color": "#9775fa",
-          "dash": false,
-          "isBase": false,
-          "protocol": "PrismML 白皮书",
-          "group": "derived",
-          "points": [
-            {
-              "q": "Q2_0 0.8GB",
-              "size": 0.8,
-              "score": 45.1,
-              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
-            }
-          ]
-        },
-        {
-          "id": "bonsai17-musr",
-          "model": "Ternary-Bonsai-1.7B",
-          "label": "Bonsai 1.7B (三值派生)",
-          "color": "#b197fc",
-          "dash": false,
-          "isBase": false,
-          "protocol": "PrismML 白皮书",
-          "group": "derived",
-          "points": [
-            {
-              "q": "Q2_0 0.7GB",
-              "size": 0.7,
-              "score": 50.8,
-              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
-            }
-          ]
-        }
-      ],
-      "coverage": {
-        "models": [
-          "Ternary-Bonsai-1.7B",
-          "Ternary-Bonsai-4B",
-          "Ternary-Bonsai-8B"
-        ],
-        "modelCount": 3,
-        "seriesCount": 3,
-        "pointCount": 3,
-        "protocols": [
-          "PrismML 白皮书"
-        ],
-        "protocolCount": 1
-      }
-    },
-    {
       "key": "aime25",
       "name": "AIME25",
       "unit": "分",
@@ -2329,18 +2306,20 @@ const DATA = {
       "coverage": {
         "models": [
           "Qwen3.8-27B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
         ],
-        "modelCount": 2,
-        "seriesCount": 5,
-        "pointCount": 13,
+        "modelCount": 3,
+        "seriesCount": 6,
+        "pointCount": 17,
         "protocols": [
           "Qwen3.8-27B · ISTA GSQ-RCO",
-          "Qwen3.8-Flash-Next · ISTA GSQ-RCO"
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
         ],
-        "protocolCount": 2
+        "protocolCount": 3
       },
-      "note": "同 LCB：2 模型 13 版本、ISTA 同协议。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。",
+      "note": "覆盖 27B + Flash-Next + Qwen4 ISTA GSQ-RCO。注意 BF16=100 为满分上限，多项量化也达 100（天花板效应，难分高下）。",
       "series": [
         {
           "id": "q27-bf16",
@@ -2461,8 +2440,116 @@ const DATA = {
               "score": 100.0
             }
           ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 92.33
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 92.67
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 95.0
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 94.33
+            }
+          ]
         }
       ]
+    },
+    {
+      "key": "musr",
+      "name": "MuSR",
+      "unit": "分",
+      "better": "high",
+      "note": "PrismML 白皮书 Table 7-10，同套件同 harness，含 FP16 基线。",
+      "series": [
+        {
+          "id": "bonsai8-musr",
+          "model": "Ternary-Bonsai-8B",
+          "label": "Bonsai 8B (三值派生)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "PrismML 白皮书",
+          "group": "derived",
+          "points": [
+            {
+              "q": "Q2_0 1.75GB",
+              "size": 1.75,
+              "score": 56.2,
+              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
+            }
+          ]
+        },
+        {
+          "id": "bonsai4-musr",
+          "model": "Ternary-Bonsai-4B",
+          "label": "Bonsai 4B (三值派生)",
+          "color": "#9775fa",
+          "dash": false,
+          "isBase": false,
+          "protocol": "PrismML 白皮书",
+          "group": "derived",
+          "points": [
+            {
+              "q": "Q2_0 0.8GB",
+              "size": 0.8,
+              "score": 45.1,
+              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
+            }
+          ]
+        },
+        {
+          "id": "bonsai17-musr",
+          "model": "Ternary-Bonsai-1.7B",
+          "label": "Bonsai 1.7B (三值派生)",
+          "color": "#b197fc",
+          "dash": false,
+          "isBase": false,
+          "protocol": "PrismML 白皮书",
+          "group": "derived",
+          "points": [
+            {
+              "q": "Q2_0 0.7GB",
+              "size": 0.7,
+              "score": 50.8,
+              "src": "https://github.com/PrismML-Eng/Bonsai-demo/blob/main/ternary-bonsai-8b-whitepaper.pdf"
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "models": [
+          "Ternary-Bonsai-1.7B",
+          "Ternary-Bonsai-4B",
+          "Ternary-Bonsai-8B"
+        ],
+        "modelCount": 3,
+        "seriesCount": 3,
+        "pointCount": 3,
+        "protocols": [
+          "PrismML 白皮书"
+        ],
+        "protocolCount": 1
+      }
     },
     {
       "key": "zs",
@@ -2597,6 +2684,107 @@ const DATA = {
               "q": "GSQ IQ3_XXS",
               "size": 75.8,
               "score": 77.23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "taskavg",
+      "name": "三项任务均值",
+      "unit": "分",
+      "better": "high",
+      "coverage": {
+        "models": [
+          "Qwen3.8-Flash-Next",
+          "Qwen4-35B-A3B"
+        ],
+        "modelCount": 2,
+        "seriesCount": 3,
+        "pointCount": 9,
+        "protocols": [
+          "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF"
+        ],
+        "protocolCount": 2
+      },
+      "note": "仅 Qwen4 ISTA GSQ-RCO 新面板：AIME25 / GPQA-Diamond / LCB v6 三项均值，4 档 + BF16。不同机构的任务均值口径不同，只比同一面板内的趋势。",
+      "series": [
+        {
+          "id": "flash-bf16",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "BF16 原权重",
+          "color": "#7048e8",
+          "dash": true,
+          "isBase": true,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "BF16 原模型",
+              "size": 354.0,
+              "score": 93.12
+            }
+          ]
+        },
+        {
+          "id": "flash-gsq",
+          "model": "Qwen3.8-Flash-Next",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#7048e8",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen3.8-Flash-Next · ISTA GSQ-RCO",
+          "points": [
+            {
+              "q": "GSQ Q2_0",
+              "size": 66.4,
+              "score": 89.07
+            },
+            {
+              "q": "GSQ IQ2_XS",
+              "size": 68.0,
+              "score": 89.16
+            },
+            {
+              "q": "GSQ IQ3_XXS",
+              "size": 75.8,
+              "score": 92.57
+            },
+            {
+              "q": "GSQ IQ3_S",
+              "size": 83.6,
+              "score": 93.26
+            }
+          ]
+        },
+        {
+          "id": "q4-gsq",
+          "model": "Qwen4-35B-A3B",
+          "label": "GSQ-RCO (ISTA)",
+          "color": "#d6336c",
+          "dash": false,
+          "isBase": false,
+          "protocol": "Qwen4-35B-A3B · ISTA GSQ-RCO GGUF",
+          "points": [
+            {
+              "q": "GSQ-RCO IQ2_S",
+              "size": 11.88,
+              "score": 82.25
+            },
+            {
+              "q": "GSQ-RCO Q2_K_XL",
+              "size": 12.96,
+              "score": 83.05
+            },
+            {
+              "q": "GSQ-RCO IQ3_XXS",
+              "size": 14.03,
+              "score": 84.59
+            },
+            {
+              "q": "GSQ-RCO IQ3_S",
+              "size": 15.11,
+              "score": 84.24
             }
           ]
         }
@@ -3487,6 +3675,7 @@ const DATA = {
     }
   ]
 };
+
 
 
 

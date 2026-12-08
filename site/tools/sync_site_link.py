@@ -16,6 +16,7 @@ HTML_FILES = [
     'tools/decision_template.html',
     'benchmark-matrix.html', 'model-family.html', 'quality-explorer.html',
     'quant-orgs.html', 'single-metric.html', 'unsloth-compare.html', 'sources.html',
+    'matrix4d.html',
 ]
 
 BLOCK = (MARK + '\n'

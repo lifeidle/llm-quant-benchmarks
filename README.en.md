@@ -20,6 +20,19 @@
 
 ---
 
+## Layered selection matrix (pick a model first)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/matrix4d/overview-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/matrix4d/overview-en.png">
+  <img alt="Four-model layered selection matrix: pick a model, then narrow by VRAM tier, quantization and publisher/protocol" src="site/assets/matrix4d/overview-en.png">
+</picture>
+
+> **How to read**: pick a model in the [offline interactive page](site/matrix4d.html) first; the tag groups below then show only values that model actually has. Narrow further by L1 VRAM tier x L2 quant family/bit width x L3 publisher/protocol. Multiple tags inside one layer are OR; across layers are AND. Headers are sortable and every row links back to its same-protocol chart and source.
+> All 60 tiers come from the existing authoritative ledger — no new numbers. Fidelity protocols differ across models, so compare direction only.
+
+---
+
 ## Estimated performance by benchmark
 
 > **How to read**: one chart per benchmark. The four models' official BF16 scores are drawn as dashed reference lines; each quantization tier is estimated as *official score × that tier's fidelity*.
@@ -218,6 +231,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 ## Interactive tools
 
 - 🌐 [Online benchmark site](https://models.specul.com/benchmark/) — 12 benchmarks, each with its own page; filter by model, provider and VRAM tier, with the full provenance ledger and gap notes
+- [`site/matrix4d.html`](site/matrix4d.html) — **layered selection matrix**: pick a model first, then narrow by VRAM tier x quant tier x publisher/protocol; 60 sortable, source-linked tiers
 - [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 60 tiers / 9 panels)
 - [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
 - [`site/index.html`](site/index.html) — entry point for all eight explorers
@@ -284,8 +298,8 @@ python tools/gen_ledger.py    # builds DATA-LEDGER.md, the authoritative data le
 python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
 ```
 
-- `site/assets/` — 9 data groups (JSON), 96 SVGs and 96 transparent PNGs with the repo watermark
-- `site/tools/` — 13 Python generators and 2 page templates
+- `site/assets/` — 12 data directories (JSON), 100 SVGs and 100 transparent PNGs with the repo watermark
+- `site/tools/` — 19 Python generators and 3 page templates
 
 Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
 
@@ -329,7 +343,8 @@ Only a tier-by-tier curve under the same model and the same protocol is a reliab
 - Chinese/English reports and static SVG snapshots stay in sync; the English matrix report uses its own English SVGs, bilingual fields live in the data sources, and rerunning generators does not regress them.
 - 2026-12-06 data fill: QUASAR Inkling expanded to 8 tiers across six benchmarks and 12 fidelity tiers; four new verifiable text tables (bartowski 27B, Unsloth Inkling, ngquocvinh / bartowski Qwen4).
 - 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 76 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
-- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 96 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 100 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-08 added the layered selection matrix: borrowing the three-tier approach from `qwen4-35b-a3b-benchmarks` and putting **model** in front, the 60 tiers can now be filtered as model -> VRAM tier -> quant -> publisher/protocol, with an interactive page and static overview. Data is regrouped only; no new numbers.
 - 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 5 series (four original models plus the new pink Qwen4 ISTA GSQ-RCO) normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
 - 2026-12-06 added `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` with four measured tiers (IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S), drawn in pink `#d6336c` to distinguish it from the orange Unsloth UD line across every chart; sizes are On GPU weights, with the n-gram table listed separately as system-RAM demand.
 - 2026-12-06 re-audited all 19 source groups: 16 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).

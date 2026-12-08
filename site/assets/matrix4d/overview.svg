@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 690" width="1320" height="690" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
+<rect width="1320" height="690" fill="#ffffff"/>
+<text x="32" y="42" font-size="23" font-weight="700" fill="#1f2328">四模型 · 分层选型矩阵</text>
+<text x="32" y="66" font-size="12" fill="#57606a">先选模型，再按 显存档位 × 量化档 × 发布方/评测口径 收窄 ｜ 共 60 档</text>
+<text x="32" y="98" font-size="11" font-weight="700" fill="#57606a">第 0 步 · 先选模型</text>
+<text x="188" y="98" font-size="11" fill="#57606a">模型是前置维度；选中后，下面三组标签只显示该模型实际有的值</text>
+<rect x="32" y="110" width="250" height="58" rx="9" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="32" y="110" width="4" height="58" rx="2" fill="#e8590c"/>
+<circle cx="52" cy="139" r="6" fill="#e8590c"/>
+<text x="66" y="136" font-size="13.5" font-weight="700" fill="#1f2328">Qwen4 35B</text>
+<text x="66" y="155" font-size="11" fill="#57606a">25 档位</text>
+<rect x="296" y="110" width="250" height="58" rx="9" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="296" y="110" width="4" height="58" rx="2" fill="#1c7ed6"/>
+<circle cx="316" cy="139" r="6" fill="#1c7ed6"/>
+<text x="330" y="136" font-size="13.5" font-weight="700" fill="#1f2328">Qwen3.8 27B</text>
+<text x="330" y="155" font-size="11" fill="#57606a">18 档位</text>
+<rect x="560" y="110" width="250" height="58" rx="9" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="560" y="110" width="4" height="58" rx="2" fill="#7048e8"/>
+<circle cx="580" cy="139" r="6" fill="#7048e8"/>
+<text x="594" y="136" font-size="13.5" font-weight="700" fill="#1f2328">Flash-Next</text>
+<text x="594" y="155" font-size="11" fill="#57606a">4 档位</text>
+<rect x="824" y="110" width="250" height="58" rx="9" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="824" y="110" width="4" height="58" rx="2" fill="#2f9e44"/>
+<circle cx="844" cy="139" r="6" fill="#2f9e44"/>
+<text x="858" y="136" font-size="13.5" font-weight="700" fill="#1f2328">Inkling Mini</text>
+<text x="858" y="155" font-size="11" fill="#57606a">13 档位</text>
+<rect x="32" y="196" width="414" height="346" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="32" y="196" width="4" height="346" rx="2" fill="#0969da"/>
+<text x="48" y="222" font-size="15" font-weight="700" fill="#1f2328">L1 · 显存档位层</text>
+<text x="48" y="241" font-size="11" fill="#57606a">GGUF 体积区间 × 24GB 预算</text>
+<text x="48" y="258" font-size="11" font-weight="700" fill="#0969da">显存档位</text>
+<rect x="48" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="282" font-size="10.5" fill="#1f2328">≤8GB</text>
+<text x="225" y="282" font-size="10" fill="#57606a" text-anchor="end">7</text>
+<rect x="239" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="245" y="282" font-size="10.5" fill="#1f2328">8–12GB</text>
+<text x="416" y="282" font-size="10" fill="#57606a" text-anchor="end">16</text>
+<rect x="48" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="305" font-size="10.5" fill="#1f2328">12–16GB</text>
+<text x="225" y="305" font-size="10" fill="#57606a" text-anchor="end">11</text>
+<rect x="239" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="245" y="305" font-size="10.5" fill="#1f2328">16–24GB</text>
+<text x="416" y="305" font-size="10" fill="#57606a" text-anchor="end">14</text>
+<rect x="48" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="328" font-size="10.5" fill="#1f2328">24–32GB</text>
+<text x="225" y="328" font-size="10" fill="#57606a" text-anchor="end">7</text>
+<rect x="239" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="245" y="328" font-size="10.5" fill="#1f2328">32–66GB</text>
+<text x="416" y="328" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="48" y="337" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="351" font-size="10.5" fill="#1f2328">≥66GB</text>
+<text x="225" y="351" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<text x="48" y="382" font-size="11" font-weight="700" fill="#0969da">预算</text>
+<rect x="48" y="392" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="406" font-size="10.5" fill="#1f2328">24GB内</text>
+<text x="225" y="406" font-size="10" fill="#57606a" text-anchor="end">48</text>
+<rect x="239" y="392" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="245" y="406" font-size="10.5" fill="#1f2328">超24GB</text>
+<text x="416" y="406" font-size="10" fill="#57606a" text-anchor="end">12</text>
+<rect x="458" y="196" width="414" height="346" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="458" y="196" width="4" height="346" rx="2" fill="#2f9e44"/>
+<text x="474" y="222" font-size="15" font-weight="700" fill="#1f2328">L2 · 模型量化层</text>
+<text x="474" y="241" font-size="11" fill="#57606a">量化族 × 位宽</text>
+<text x="474" y="258" font-size="11" font-weight="700" fill="#2f9e44">量化族</text>
+<rect x="474" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="282" font-size="10.5" fill="#1f2328">UD-Q</text>
+<text x="651" y="282" font-size="10" fill="#57606a" text-anchor="end">16</text>
+<rect x="665" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="282" font-size="10.5" fill="#1f2328">UD-IQ</text>
+<text x="842" y="282" font-size="10" fill="#57606a" text-anchor="end">13</text>
+<rect x="474" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="305" font-size="10.5" fill="#1f2328">GSQ-RCO</text>
+<text x="651" y="305" font-size="10" fill="#57606a" text-anchor="end">12</text>
+<rect x="665" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="305" font-size="10.5" fill="#1f2328">LAMQ</text>
+<text x="842" y="305" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="474" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="328" font-size="10.5" fill="#1f2328">KLX</text>
+<text x="651" y="328" font-size="10" fill="#57606a" text-anchor="end">5</text>
+<rect x="665" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="328" font-size="10.5" fill="#1f2328">IQ</text>
+<text x="842" y="328" font-size="10" fill="#57606a" text-anchor="end">2</text>
+<rect x="474" y="337" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="351" font-size="10.5" fill="#1f2328">Q4_K</text>
+<text x="651" y="351" font-size="10" fill="#57606a" text-anchor="end">2</text>
+<rect x="665" y="337" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="351" font-size="10.5" fill="#1f2328">FP8</text>
+<text x="842" y="351" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="474" y="360" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="374" font-size="10.5" fill="#1f2328">Q3_K</text>
+<text x="651" y="374" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="665" y="360" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="374" font-size="10.5" fill="#1f2328">Q5_K</text>
+<text x="842" y="374" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="474" y="383" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="397" font-size="10.5" fill="#1f2328">Q6_K</text>
+<text x="651" y="397" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<text x="474" y="428" font-size="11" font-weight="700" fill="#2f9e44">位宽</text>
+<rect x="474" y="438" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="452" font-size="10.5" fill="#1f2328">1-bit</text>
+<text x="651" y="452" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<rect x="665" y="438" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="452" font-size="10.5" fill="#1f2328">2-bit</text>
+<text x="842" y="452" font-size="10" fill="#57606a" text-anchor="end">16</text>
+<rect x="474" y="461" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="475" font-size="10.5" fill="#1f2328">3-bit</text>
+<text x="651" y="475" font-size="10" fill="#57606a" text-anchor="end">14</text>
+<rect x="665" y="461" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="475" font-size="10.5" fill="#1f2328">4-bit</text>
+<text x="842" y="475" font-size="10" fill="#57606a" text-anchor="end">10</text>
+<rect x="474" y="484" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="498" font-size="10.5" fill="#1f2328">5-bit</text>
+<text x="651" y="498" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<rect x="665" y="484" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="498" font-size="10.5" fill="#1f2328">6-bit</text>
+<text x="842" y="498" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<rect x="474" y="507" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="521" font-size="10.5" fill="#1f2328">8-bit</text>
+<text x="651" y="521" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="665" y="507" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="671" y="521" font-size="10.5" fill="#1f2328">FP</text>
+<text x="842" y="521" font-size="10" fill="#57606a" text-anchor="end">1</text>
+<rect x="474" y="530" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="480" y="544" font-size="10.5" fill="#1f2328">自定义</text>
+<text x="651" y="544" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="884" y="196" width="414" height="346" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect x="884" y="196" width="4" height="346" rx="2" fill="#7048e8"/>
+<text x="900" y="222" font-size="15" font-weight="700" fill="#1f2328">L3 · 发布方 / 口径层</text>
+<text x="900" y="241" font-size="11" fill="#57606a">面板发布方 × 实际评测任务</text>
+<text x="900" y="258" font-size="11" font-weight="700" fill="#7048e8">发布方</text>
+<rect x="900" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="282" font-size="10.5" fill="#1f2328">Unsloth UD v3.1</text>
+<text x="1077" y="282" font-size="10" fill="#57606a" text-anchor="end">21</text>
+<rect x="1091" y="268" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="282" font-size="10.5" fill="#1f2328">ISTA GSQ-RCO</text>
+<text x="1268" y="282" font-size="10" fill="#57606a" text-anchor="end">12</text>
+<rect x="900" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="305" font-size="10.5" fill="#1f2328">QUASAR-QAT</text>
+<text x="1077" y="305" font-size="10" fill="#57606a" text-anchor="end">7</text>
+<rect x="1091" y="291" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="305" font-size="10.5" fill="#1f2328">@superalesha（个人）</text>
+<text x="1268" y="305" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="900" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="328" font-size="10.5" fill="#1f2328">LAMQ（个人）</text>
+<text x="1077" y="328" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="1091" y="314" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="328" font-size="10.5" fill="#1f2328">KLX（个人）</text>
+<text x="1268" y="328" font-size="10" fill="#57606a" text-anchor="end">5</text>
+<rect x="900" y="337" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="351" font-size="10.5" fill="#1f2328">Unsloth UD（ISTA复…</text>
+<text x="1077" y="351" font-size="10" fill="#57606a" text-anchor="end">3</text>
+<text x="900" y="382" font-size="11" font-weight="700" fill="#7048e8">评测口径</text>
+<rect x="900" y="392" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="406" font-size="10.5" fill="#1f2328">4-Bench / BFCL /…</text>
+<text x="1077" y="406" font-size="10" fill="#57606a" text-anchor="end">21</text>
+<rect x="1091" y="392" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="406" font-size="10.5" fill="#1f2328">AIME25 / GPQA-D …</text>
+<text x="1268" y="406" font-size="10" fill="#57606a" text-anchor="end">7</text>
+<rect x="900" y="415" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="429" font-size="10.5" fill="#1f2328">GSM8K / MMLU-Pro…</text>
+<text x="1077" y="429" font-size="10" fill="#57606a" text-anchor="end">7</text>
+<rect x="1091" y="415" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="429" font-size="10.5" fill="#1f2328">300任务 / Agentic阶梯</text>
+<text x="1268" y="429" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="900" y="438" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="452" font-size="10.5" fill="#1f2328">GSM8K / HumanEval</text>
+<text x="1077" y="452" font-size="10" fill="#57606a" text-anchor="end">6</text>
+<rect x="1091" y="438" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="452" font-size="10.5" fill="#1f2328">AIME / IFEval / …</text>
+<text x="1268" y="452" font-size="10" fill="#57606a" text-anchor="end">5</text>
+<rect x="900" y="461" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="906" y="475" font-size="10.5" fill="#1f2328">AIME25 / GPQA-D …</text>
+<text x="1077" y="475" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<rect x="1091" y="461" width="183" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="1097" y="475" font-size="10.5" fill="#1f2328">AIME25 / GPQA-D …</text>
+<text x="1268" y="475" font-size="10" fill="#57606a" text-anchor="end">4</text>
+<rect x="32" y="558" width="1256" height="90" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="48" y="582" font-size="12" font-weight="700" fill="#1f2328">怎么读</text>
+<text x="48" y="602" font-size="11" fill="#57606a">层内多选为「或」，层间为「且」；主档是该模型同协议面板的优先推荐。</text>
+<text x="48" y="620" font-size="11" fill="#9a6700">跨模型保真度口径不同，只判方向；&gt;100% 读作追平基线的方差，不是超越。</text>
+<text x="48" y="638" font-size="10" fill="#57606a">数据重组自 DATA-LEDGER.md 的 60 档，不新增数字 · @superalesha 面板未能独立核实</text>
+<text x="1272" y="638" font-size="10" fill="#57606a" text-anchor="end">github.com/lifeidle/llm-quant-benchmarks</text>
+</svg>

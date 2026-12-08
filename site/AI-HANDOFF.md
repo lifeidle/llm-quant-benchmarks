@@ -40,6 +40,7 @@ C:/Users/chenhua/Desktop/llm-kill-zone/
 ├── README.en.md              英文首页
 └── site/
     ├── index.html            本地探索器入口首页
+    ├── matrix4d.html         分层选型矩阵（模型前置，标签随模型动态重建）
     ├── decision.html         选型对决器（生成器内嵌 const D）
     ├── test-explorer.html    测试探索器（生成器内嵌 const D）
     ├── benchmark-matrix.html 同协议面板页
@@ -56,8 +57,9 @@ C:/Users/chenhua/Desktop/llm-kill-zone/
     │   ├── unsloth_compare/data.json 同源四模型
     │   ├── quant_orgs/data.json      16 家 × 19 项协议共同性
     │   ├── provenance/data.json      19 组来源 / 447 数值 / 6 缺口
-    │   └── provenance/audit.json     逐项复核：exact/fixed/corrected/unverifiable/summary
-    └── tools/                        16 个生成器 + 2 个 HTML 模板
+    │   ├── provenance/audit.json     逐项复核：exact/fixed/corrected/unverifiable/summary
+    │   └── matrix4d/data.json        60 档四维标签：模型 + L1 显存 + L2 量化 + L3 发布方/口径
+    └── tools/                        19 个生成器 + 3 个 HTML 模板
 ```
 
 ### 关键 JSON 字段
@@ -90,6 +92,9 @@ python tools/gen_decision.py
 python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
 python tools/gen_overview.py
+python tools/gen_matrix4d.py
+python tools/gen_matrix4d_html.py
+python tools/gen_matrix4d_overview.py
 python tools/sync_embedded_data.py
 python tools/gen_provenance.py
 python tools/sync_site_link.py
@@ -103,7 +108,7 @@ python tools/gen_png.py
 
 ```text
 9 面板 / 76 版本行 / 60 档 / 19 组来源 / 447 台账数值 / 452 复核数值
-96 SVG + 96 PNG
+100 SVG + 100 PNG
 decision.html 4 模型 / 60 档 / 9 面板
 ```
 
@@ -160,7 +165,15 @@ decision.html 4 模型 / 60 档 / 9 面板
 3. 同步后重新抓 `https://models.specul.com/benchmark/` 核对：必须出现 Qwen4 ISTA GSQ-RCO 面板，且档位数、体积、保真度与台账一致。
 4. 当前线上差异示例：没有 Qwen4 ISTA 面板；Inkling 部分基准仍是旧值（如 Terminal Bench 5.7 vs 台账 5.6）。这些是待同步项，不是数据源。
 
-### 5.4 推送到 GitHub
+### 5.4 维护分层选型矩阵（模型前置）
+
+1. 唯一数据源是 `assets/matrix4d/data.json`，由 `gen_matrix4d.py` 从 decision + bench_matrix + provenance 重组；**不要手改**，也不要在里面新增数字。
+2. 新增档位时先改 `assets/decision/data.json`，再重跑 `gen_matrix4d.py`。新量化族 / 位宽需要补 `gen_matrix4d.py` 的 `quant_tags()`，新面板需要补 `PANEL_PROTOCOL` 与 `PANEL_CHART`。
+3. 模型是前置维度：`matrix4d.html` 切换模型时会清空已选标签并重建标签组，只显示该模型实际有的值。改动模板时务必保留这个联动逻辑。
+4. `gen_matrix4d_html.py` 每次重跑都会覆盖 `matrix4d.html`，之后必须重跑 `sync_site_link.py` 重新注入在线站点链接。
+5. 静态总览由 `gen_matrix4d_overview.py` 出中英 × 明暗 4 张 SVG，再由 `gen_png.py` 出 PNG；`gen_png.py` 的 glob 已包含 `assets/matrix4d/*.svg`。
+
+### 5.5 推送到 GitHub
 
 ```bash
 # 1. 读取凭证（只取变量，不要打印值）
@@ -187,11 +200,11 @@ decision.html 4 模型 / 60 档 / 9 面板
 推送前逐条确认：
 
 1. `grep -rn "55 档\|56 档\|8 面板\|66 版本\|18 组\|425 个\|427 个\|92 张"` 无旧统计残留。
-2. `find assets -name '*.svg' | wc -l` 与 `*.png` 均为目标数量（当前 96 / 96）。
+2. `find assets -name '*.svg' | wc -l` 与 `*.png` 均为目标数量（当前 100 / 100）。
 3. 每张 PNG 底部有仓库地址水印；SVG 内也有地址；不要把图内地址和水印叠成双重。
 4. `QUALITY_COMPARISON.en.md` / `BENCHMARK_MATRIX.en.md` / `SOURCES.en.md` 无中文残留。
 5. 中英对应表格的数字序列逐行一致。
-6. 6 个旧 HTML 的 `const DATA` 与对应 JSON 深度相等；`decision.html` / `test-explorer.html` 的 `const D` 由各自生成器内嵌，不被覆盖。
+6. 6 个旧 HTML 的 `const DATA` 与对应 JSON 深度相等；`decision.html` / `test-explorer.html` / `matrix4d.html` 的 `const D` 由各自生成器内嵌，不被覆盖。
 7. `DATA-LEDGER.md` 首行统计与 `SOURCES.md`、`audit.json` 对齐；第 9 章同步清单含全部 60 档。
 8. 抽查图片：`bm-qwen4-gsq.png`、`overview.png`、`gpqa.png`、`quality-retention-vs-size.png`；看颜色区分、图例拥挤、柱顶数字重叠、文字裁切。
 9. 本地链接可解析；在线 raw 地址可被外部读取。

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四模型 · 分层选型矩阵</title>
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--text:#1f2328;--muted:#57606a;--border:#d0d7de;--accent:#0969da;--soft:#eaeef2;--warn:#9a6700;--l1:#0969da;--l2:#2f9e44;--l3:#7048e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9198a1;--border:#30363d;--accent:#58a6ff;--soft:#21262d;--warn:#d29922;--l1:#58a6ff;--l2:#51cf66;--l3:#b197fc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:18px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 10px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0}
+.models{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.mbtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:22px;padding:7px 14px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:7px}
+.mbtn:hover{border-color:var(--accent)}.mbtn.on{background:var(--soft);border-color:var(--accent);font-weight:700}
+.mdot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mbtn small{color:var(--muted);font-weight:400}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.layer{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px}
+.layer h3{margin:0 0 6px;font-size:15px}.layer .num{font-weight:700}
+.layer p{margin:0 0 10px;color:var(--muted);font-size:12px;min-height:32px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:14px;padding:3px 9px;font-size:12px;cursor:pointer;user-select:none;transition:.12s}
+.chip:hover{border-color:var(--accent)}.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip small{opacity:.7;margin-left:3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stat{color:var(--muted);font-size:13px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--border);padding:8px 7px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap;z-index:1}
+th:hover{color:var(--accent)}td.num,th.num{text-align:right;white-space:nowrap}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:10px;padding:1px 6px;font-size:11px;margin:1px 3px 1px 0;background:var(--soft)}
+.tag.L1{color:var(--l1)}.tag.L2{color:var(--l2)}.tag.L3{color:var(--l3)}
+.warn{color:var(--warn);font-weight:700}
+.src{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.legend{font-size:12px;color:var(--muted);margin:6px 0}
+@media(max-width:980px){.layers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>四模型 · 分层选型矩阵</h1>
+<div class="sub">共 <b id="total">—</b> 档。<b>先选模型</b>，下面的标签组只显示该模型实际有的值；再按 <b>显存档位</b> × <b>量化档</b> × <b>发布方/评测口径</b> 收窄。层内多选为「或」，层间为「且」。点表头可排序。</div>
+
+<div class="models" id="models"></div>
+
+<div class="card" style="border-left:3px solid var(--warn)">
+<b>口径红线</b>：保真度来自各发布方自己的面板，<b>跨模型口径不同，只判方向，不引用绝对分</b>；&gt;100% 按「追平基线」的方差读。@superalesha 面板来自第三方聚合，未能独立核实，已在台账列明。粉红 GSQ-RCO 是 Qwen4 的 ISTA 面板，与橙色 Unsloth UD 不可混排。
+</div>
+
+<div class="layers" id="layers"></div>
+
+<div class="bar">
+  <button class="btn pri" id="reset">清空筛选</button>
+  <button class="btn" id="primaryOnly">只看主档</button>
+  <button class="btn" id="unverifiedOnly">只看未能核实</button>
+  <span class="stat" id="stat"></span>
+</div>
+
+<div class="card" style="padding:0;overflow:auto;max-height:72vh">
+<table id="tbl">
+<thead><tr>
+<th data-k="id">#</th>
+<th data-k="modelShort">模型</th>
+<th data-k="q">量化档位</th>
+<th data-k="gb" class="num">体积 GB</th>
+<th data-k="fidelity" class="num">保真度 %</th>
+<th data-k="provider">发布方 / 面板</th>
+<th data-k="protocol">评测口径</th>
+<th data-k="source">来源 / 图表</th>
+</tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div class="legend">L1=显存档位 · L2=量化族与位宽 · L3=发布方与评测口径 · 主档=该模型同协议面板优先推荐 · 数据为既有台账 60 档的重组，不新增数字。</div>
+</div>
+
+<script>
+const D = __DATA__;
+const R = D.records;
+$ = id => document.getElementById(id);
+let currentModel = 'ALL';
+let sortKey = 'id', sortDir = 1;
+let onlyPrimary = false, onlyUnverified = false;
+const sel = {vramTier:new Set(), budget:new Set(), quantFamily:new Set(), bits:new Set(), provider:new Set(), protocol:new Set()};
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function scoped(){return currentModel==='ALL'?R:R.filter(r=>r.model===currentModel)}
+function counts(field, fn){
+  const m={}; scoped().forEach(r=>(fn(r)||[]).forEach(v=>m[v]=(m[v]||0)+1)); return m;
+}
+const layersDef = [
+  {key:'vramTier', title:'L1-a · 显存档位', cls:'L1', desc:D.meta.layers.L1.desc, vals:D.meta.vramTiers, fn:r=>[r.vramTier]},
+  {key:'budget', title:'L1-b · 24GB 预算', cls:'L1', desc:'按 24GB 单卡能否装下筛选', vals:['24GB内','超24GB'], fn:r=>[r.fits24?'24GB内':'超24GB']},
+  {key:'quantFamily', title:'L2-a · 量化族', cls:'L2', desc:D.meta.layers.L2.desc, vals:D.meta.quantFamilies, fn:r=>[r.quantFamily]},
+  {key:'bits', title:'L2-b · 位宽', cls:'L2', desc:'1/2/3/4/5/6/8-bit、FP、自定义精度', vals:D.meta.bitWidths, fn:r=>[r.bits]},
+  {key:'provider', title:'L3-a · 发布方', cls:'L3', desc:D.meta.layers.L3.desc, vals:D.meta.providers, fn:r=>[r.provider]},
+  {key:'protocol', title:'L3-b · 评测口径', cls:'L3', desc:'该面板实际测过的任务，决定保真度含义', vals:D.meta.protocols, fn:r=>[r.protocol]},
+];
+function buildModels(){
+  const all = [{id:'ALL',short:'全部模型',color:'var(--accent)',count:R.length}].concat(D.meta.models);
+  $('models').innerHTML = all.map(m=>'<button class="mbtn'+(m.id===currentModel?' on':'')+'" data-m="'+esc(m.id)+'">'+
+    '<span class="mdot" style="background:'+esc(m.color)+'"></span>'+esc(m.short)+' <small>'+m.count+'</small></button>').join('');
+  document.querySelectorAll('.mbtn').forEach(el=>el.onclick=()=>{
+    currentModel=el.dataset.m;
+    Object.values(sel).forEach(s=>s.clear());
+    onlyPrimary=onlyUnverified=false;
+    $('primaryOnly').classList.remove('pri');$('unverifiedOnly').classList.remove('pri');
+    buildModels();buildLayers();render();
+  });
+}
+function buildLayers(){
+  $('layers').innerHTML = layersDef.map(L=>{
+    const c=counts(L.key,L.fn);
+    const chips=L.vals.filter(v=>c[v]).map(v=>'<span class="chip" data-f="'+esc(L.key)+'" data-v="'+esc(v)+'">'+esc(v)+'<small>'+c[v]+'</small></span>').join('');
+    return '<div class="layer"><h3><span class="num '+L.cls+'">'+L.title+'</span></h3><p>'+esc(L.desc)+'</p><div class="chips">'+(chips||'<span class="sub">该模型暂无此维度</span>')+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{
+    const f=el.dataset.f, v=el.dataset.v;
+    if(sel[f].has(v)){sel[f].delete(v);el.classList.remove('on')}else{sel[f].add(v);el.classList.add('on')}
+    render();
+  });
+}
+function match(r){
+  if(currentModel!=='ALL' && r.model!==currentModel) return false;
+  for(const f of ['vramTier','quantFamily','bits','provider','protocol']){
+    if(sel[f].size && !sel[f].has(f==='quantFamily'?r.quantFamily:f==='bits'?r.bits:f==='provider'?r.provider:f==='protocol'?r.protocol:r.vramTier)) return false;
+  }
+  if(sel.budget.size && !sel.budget.has(r.fits24?'24GB内':'超24GB')) return false;
+  if(onlyPrimary && !r.primary) return false;
+  if(onlyUnverified && !r.unverified) return false;
+  return true;
+}
+function tag(v,cls){return '<span class="tag '+cls+'">'+esc(v)+'</span>'}
+function render(){
+  const rows=R.filter(match);
+  rows.sort((a,b)=>{
+    if(sortKey==='id'){const x=a.id==='★'?'0':a.id,y=b.id==='★'?'0':b.id;return (x>y?1:-1)*sortDir}
+    if(sortKey==='gb'||sortKey==='fidelity') return (a[sortKey]-b[sortKey])*sortDir;
+    return String(a[sortKey]||'').localeCompare(String(b[sortKey]||''),'zh')*sortDir;
+  });
+  $('stat').textContent='显示 '+rows.length+' / '+scoped().length+' 档'+(currentModel==='ALL'?'':'（'+currentModel+'）');
+  if(!rows.length){$('tbody').innerHTML='<tr><td colspan="8" class="empty">没有符合条件的档位，试试清空筛选</td></tr>';return}
+  $('tbody').innerHTML=rows.map(r=>{
+    const src=r.sourceUrl?'<a class="src" href="'+esc(r.sourceUrl)+'" target="_blank" rel="noopener">'+esc(r.source)+'</a>':'<span class="src">'+esc(r.source)+'</span>';
+    const chart=r.chart?' <a href="'+esc(r.chart)+'">同协议图</a>':'';
+    const dv=r.unverified?'<span class="warn">未核实</span> ':'';
+    const pm=r.primary?'<span class="tag">主档</span> ':'';
+    const hi=r.fidelity>100?' <span class="tag">追平</span>':'';
+    const detail=Object.keys(r.detail||{}).map(k=>k+'='+r.detail[k]).join('，');
+    return '<tr>'+
+      '<td>'+r.id+'</td>'+
+      '<td><span class="mdot" style="background:'+esc(r.modelColor)+'"></span> '+esc(r.modelShort)+'</td>'+
+      '<td title="'+esc(detail)+'">'+pm+dv+esc(r.q)+'<div>'+tag(r.quantFamily,'L2')+tag(r.bits,'L2')+'</div></td>'+
+      '<td class="num">'+r.gb.toFixed(r.gb%1?2:0)+'</td>'+
+      '<td class="num">'+r.fidelity.toFixed(2)+hi+'</td>'+
+      '<td>'+esc(r.provider)+'<div>'+tag(r.panel,'L3')+'</div></td>'+
+      '<td>'+esc(r.protocol)+'</td>'+
+      '<td>'+src+chart+'</td>'+
+    '</tr>';
+  }).join('');
+}
+$('reset').onclick=()=>{
+  Object.values(sel).forEach(s=>s.clear());
+  document.querySelectorAll('.chip').forEach(e=>e.classList.remove('on'));
+  onlyPrimary=onlyUnverified=false;
+  $('primaryOnly').classList.remove('pri');$('unverifiedOnly').classList.remove('pri');
+  render();
+};
+$('primaryOnly').onclick=e=>{onlyPrimary=!onlyPrimary;e.target.classList.toggle('pri',onlyPrimary);render()};
+$('unverifiedOnly').onclick=e=>{onlyUnverified=!onlyUnverified;e.target.classList.toggle('pri',onlyUnverified);render()};
+document.querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k; if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1} render();
+});
+$('total').textContent=R.length;
+buildModels();buildLayers();render();
+</script>
+</body>
+</html>

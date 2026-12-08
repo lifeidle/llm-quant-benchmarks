@@ -20,6 +20,19 @@
 
 ---
 
+## 分层选型矩阵（先选模型）
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/matrix4d/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/matrix4d/overview.png">
+  <img alt="四模型分层选型矩阵：先选模型，再按显存档位、量化档、发布方与评测口径收窄" src="site/assets/matrix4d/overview.png">
+</picture>
+
+> **读法**：先在[离线交互页](site/matrix4d.html)选一个模型，下面的标签组只会显示该模型实际有的值；再按 L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径收窄。层内多选为「或」，层间为「且」，表头可排序，每行都可跳回同协议图与来源。
+> 60 档全部来自现有权威台账，不新增数字；跨模型口径不同，只判方向。
+
+---
+
 ## 按基准看估算性能
 
 > **读法**：每个基准一张图。四模型官方 BF16 原权重分为参考虚线，各量化档按「官方分 × 该档保真度」估算其在该基准下的性能。
@@ -218,6 +231,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 ## 交互工具
 
 - 🌐 [在线基准分析站](https://models.specul.com/benchmark/) — 12 项基准各有独立页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明
+- [`site/matrix4d.html`](site/matrix4d.html) — **分层选型矩阵**：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选（60 档，可排序溯源）
 - [`site/decision.html`](site/decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 60 档 / 9 面板）
 - [`site/test-explorer.html`](site/test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
 - [`site/index.html`](site/index.html) — 全部 8 个探索器的入口
@@ -284,8 +298,8 @@ python tools/gen_ledger.py    # 生成 DATA-LEDGER.md 权威数据总台账
 python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
 ```
 
-- `site/assets/` — 9 组数据源（JSON）、96 张 SVG 与 96 张带仓库水印的透明 PNG
-- `site/tools/` — 13 个 Python 生成器 + 2 个页面模板
+- `site/assets/` — 12 组数据目录（JSON）、100 张 SVG 与 100 张带仓库水印的透明 PNG
+- `site/tools/` — 19 个 Python 生成器 + 3 个页面模板
 
 完整逐项说明见 [`site/TOOLS.md`](site/TOOLS.md)。
 
@@ -329,7 +343,8 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 - 中英报告与静态 SVG 快照同步；英文矩阵报告使用独立英文 SVG，双语字段写在数据源中，重跑生成器不退化。
 - 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
 - 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 76 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
-- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 96 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
+- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 100 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
+- 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
 - 2026-12-06 新增综合选型总览：12 基准 × 5 系列（四原模型 + 粉红 Qwen4 ISTA GSQ-RCO）的分组柱状图，归一化到官方最高分=100，并给出 24GB 内平均达成率排名，放在页面最前便于快速筛选。
 - 2026-12-06 新增 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` 四档实测（IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），在所有相关图表中用粉红色 `#d6336c` 与 Unsloth UD 橙色线区分；体积列按 On GPU 权重，n-gram 表单列为系统内存需求。
 - 2026-12-06 逐项复核全部 19 组数据源：16 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
