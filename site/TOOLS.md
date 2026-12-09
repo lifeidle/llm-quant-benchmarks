@@ -21,8 +21,8 @@ assets/quality/data.json
 手工核实数据 ──→ gen_unsloth_compare.py ──→ assets/unsloth_compare/data.json
 assets/quant_orgs/data.json ──→ quant-orgs.html（无生成器，数据直接内嵌）
 
-assets/decision/data.json ──→ decision_template.html ──→ decision.html
-assets/test_explorer/data.json ──→ test-explorer-template.html ──→ test-explorer.html
+assets/decision/data.json ──→ tools/decision_template.html ──→ decision.html
+assets/test_explorer/data.json ──→ tools/test-explorer-template.html ──→ test-explorer.html
 
 全部 JSON ──→ gen_provenance.py ──→ assets/provenance/data.json + SOURCES.md/.en.md + sources.html
 6 组 JSON ──→ sync_embedded_data.py ──→ 同步进 6 个旧 HTML 的 const DATA 块
@@ -66,7 +66,7 @@ assets/decision/data.json + bench_matrix + provenance
 | 模板 | 配套生成器 | 说明 |
 |---|---|---|
 | `tools/decision_template.html` | `gen_decision.py` | 对决器 HTML 骨架，`const D = __DATA__` 占位 |
-| `test-explorer-template.html` | `gen_test_explorer.py` | 测试探索器 HTML 骨架，含 `__DATA__` / `__DATE__` 占位 |
+| `tools/test-explorer-template.html` | `gen_test_explorer.py` | 测试探索器 HTML 骨架，含 `__DATA__` / `__DATE__` 占位 |
 | `tools/matrix4d_template.html` | `gen_matrix4d_html.py` | 分层选型矩阵 HTML 骨架，`const D = __DATA__` 占位 |
 
 ---

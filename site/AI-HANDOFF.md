@@ -128,7 +128,7 @@ decision.html 4 模型 / 60 档 / 9 面板
 
 - `gen_bench_matrix.py` 用行内 `r.color`，不是只按 `PALETTE[idx]`。
 - `benchmark-matrix.html` 用 `r.color || PAL[...]`。
-- `test-explorer-template.html` 用 `l.color || CMAP[...]`。
+- `tools/test-explorer-template.html` 用 `l.color || CMAP[...]`。
 - `gen_benchmark_est.py` 按「模型 × 面板」分线，再用档位颜色；不能把两个机构合并成一条线。
 - `gen_overview.py` 当前是 **5 系列**：四原模型 + 粉红 Qwen4 ISTA GSQ-RCO；图例分两行，避免拥挤。
 

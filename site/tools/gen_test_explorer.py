@@ -182,7 +182,7 @@ def main():
     jp = os.path.join(ROOT, 'assets', 'test_explorer', 'data.json')
     io.open(jp, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
-    tpl = io.open(os.path.join(ROOT, 'test-explorer-template.html'), encoding='utf-8').read()
+    tpl = io.open(os.path.join(ROOT, 'tools', 'test-explorer-template.html'), encoding='utf-8').read()
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     page = tpl.replace('__DATA__', payload).replace('__DATE__', data['meta']['collected'])
     io.open(os.path.join(ROOT, 'test-explorer.html'), 'w', encoding='utf-8').write(page)

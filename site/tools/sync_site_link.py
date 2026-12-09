@@ -12,8 +12,8 @@ SITE_URL = 'https://models.specul.com/benchmark/'
 MARK = '<!-- LIVE_SITE_LINK -->'
 
 HTML_FILES = [
-    'index.html', 'decision.html', 'test-explorer.html', 'test-explorer-template.html',
-    'tools/decision_template.html',
+    'index.html', 'decision.html', 'test-explorer.html',
+    'tools/decision_template.html', 'tools/test-explorer-template.html',
     'benchmark-matrix.html', 'model-family.html', 'quality-explorer.html',
     'quant-orgs.html', 'single-metric.html', 'unsloth-compare.html', 'sources.html',
     'matrix4d.html',
