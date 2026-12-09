@@ -1,7 +1,8 @@
 # LLM Quant Benchmarks · 项目总结
 
-> 版本快照：2026-12-07 · 本地目录 `C:/Users/chenhua/Desktop/llm-kill-zone` · GitHub `lifeidle/llm-quant-benchmarks`
-> 本文件给人和 AI 快速理解项目全貌。逐格数字与出处请读 [`DATA-LEDGER.md`](DATA-LEDGER.md)，方法边界请读 [`METHODS.md`](METHODS.md)。
+> 版本快照：2026-12-09 · 本地目录 `C:/Users/chenhua/Desktop/llm-kill-zone` · GitHub `lifeidle/llm-quant-benchmarks`
+> 本文件给人和 AI 快速理解项目全貌。逐格数字与出处请读 [`DATA-LEDGER.md`](DATA-LEDGER.md)，方法边界请读 [`METHODS.md`](METHODS.md)，接手改造请读 [`AI-HANDOFF.md`](AI-HANDOFF.md)。
+> 🚀 在线可直接体验：[四维分层选型矩阵](https://models.specul.com/benchmark/matrix4d.html) · [基准分析站](https://models.specul.com/benchmark/)。
 
 ---
 
@@ -80,7 +81,7 @@ site/
 | 页面 | 作用 |
 |---|---|
 | `site/index.html` | 本地探索器入口首页 |
-| `site/matrix4d.html` | **分层选型矩阵**：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选，60 档可排序溯源 |
+| `site/matrix4d.html` | **分层选型矩阵**（[在线版](https://models.specul.com/benchmark/matrix4d.html)）：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选；筛选结果即时重绘为体积 × 保真度点阵图（甜点区/标签避让/悬停详情/点击锁定），60 档可排序溯源 |
 | `site/decision.html` | 选型对决器：任意两档对决，双口径切换，稳健性判定「赢家当前分 > 输家理论上限」 |
 | `site/test-explorer.html` | 32 个测试逐个成页；官方分与量化保持率分图展示，缺口留空并说明 |
 | `site/benchmark-matrix.html` | 9 面板 × 76 版本行的绝对分 / 相对基线 / 连线图 |
@@ -108,7 +109,7 @@ site/
    - q27-superalesha 被 Cloudflare 阻挡 → 标「未能独立核实」；
    - 新增 ISTA Qwen4 GSQ-RCO → 25 个数值逐格一致。
 4. **单一权威快照**：`site/DATA-LEDGER.md` 含 9 章：方法、官方分、60 档清单、9 面板逐格值、KLD/Top-1 曲线、19 组来源、6 项缺口、复核修正、在线站点同步清单。供外部 AI 直接核对。
-5. **在线站点另算**：`https://models.specul.com/benchmark/` 是二次发布站，**截至 2026-12-07 仍是旧数据**（无 Qwen4 ISTA 面板，部分档位为旧值）。不要把它当数据源；同步清单见 `DATA-LEDGER.md` 第 9 章。
+5. **在线站点另算**：`https://models.specul.com/benchmark/` 是二次发布站，**截至 2026-12-09 仍未完全同步**——矩阵页已有点阵图脚本且可正常交互，但中文文案与粉红 GSQ-RCO 配色还是旧版，首页也不含 Qwen4 ISTA 面板。在线版适合直接体验交互，**不要把它当数据源**；同步清单见 `DATA-LEDGER.md` 第 9 章。
 
 ---
 
@@ -121,6 +122,8 @@ site/
 - 完成 19 组数据源逐项复核并建立 `DATA-LEDGER.md` 单一权威台账。
 - 2026-12-07 新增 ISTA Qwen4 GSQ-RCO 四档，统一用粉红 `#d6336c`（暗色 `#ff6b9a`）与 Unsloth UD 橙色区分；远程提交 `35cbf922` 与 `edb6e129`。
 - 2026-12-08 借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，新增「模型前置」的四维分层选型矩阵：交互页 + 静态总览 + 唯一数据源；60 档只重组不增数。
+- 2026-12-08 矩阵页新增「体积 × 保真度」点阵总图：随筛选即时重绘，带甜点区、标签避让、悬停详情与点击锁定；在线直达链接写入中英 README 与 `ABOUT.md`。
+- 2026-12-09 整理项目目录：清理 5 个一次性过程文件（旧备份 tar.gz / README 重排脚本 / API patch JSON），把 `test-explorer-template.html` 归位到 `site/tools/`，3 个模板现统一存放；全站校验 100 SVG + 100 PNG / 19 生成器 / 12 JSON 全部有效。
 
 ---
 
@@ -150,5 +153,6 @@ site/
 - 来源与缺口：[`site/SOURCES.md`](SOURCES.md)
 - 生成器说明：[`site/TOOLS.md`](TOOLS.md)
 - AI 交接：[`site/AI-HANDOFF.md`](AI-HANDOFF.md)
+- 🚀 在线四维选型矩阵：https://models.specul.com/benchmark/matrix4d.html
 - GitHub：https://github.com/lifeidle/llm-quant-benchmarks
 - 权威 raw 地址：https://raw.githubusercontent.com/lifeidle/llm-quant-benchmarks/main/site/DATA-LEDGER.md
