@@ -50,6 +50,11 @@
 <circle cx="214.9" cy="140.2" r="3.2" fill="#d6336c"><title>Qwen4-35B-A3B / ISTA GSQ-RCO / GSQ Q2_K_XL / 12.96 GB / retention=97.7</title></circle>
 <circle cx="229.0" cy="123.0" r="3.2" fill="#d6336c"><title>Qwen4-35B-A3B / ISTA GSQ-RCO / GSQ IQ3_XXS / 14.03 GB / retention=99.6</title></circle>
 <circle cx="242.2" cy="127.5" r="3.2" fill="#d6336c"><title>Qwen4-35B-A3B / ISTA GSQ-RCO / GSQ IQ3_S / 15.11 GB / retention=99.1</title></circle>
+<path d="M 728.5,161.9 L 741.3,141.1 L 773.7,130.2 L 792.9,121.1" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="728.5" cy="161.9" r="3.2" fill="#e03131"><title>DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention / IQ1_S / 233.0 GB / retention=95.3</title></circle>
+<circle cx="741.3" cy="141.1" r="3.2" fill="#e03131"><title>DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention / IQ1_M / 250.4 GB / retention=97.6</title></circle>
+<circle cx="773.7" cy="130.2" r="3.2" fill="#e03131"><title>DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention / IQ2_XXS / 300.5 GB / retention=98.8</title></circle>
+<circle cx="792.9" cy="121.1" r="3.2" fill="#e03131"><title>DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention / Q2_K_XL / 334.8 GB / retention=99.8</title></circle>
 <text x="726" y="80" font-size="12" font-weight="700" fill="#e6edf3">Curves</text>
 <line x1="726" y1="94" x2="752" y2="94" stroke="#1c7ed6" stroke-width="2.4"/>
 <text x="758" y="98" font-size="11.5" fill="#e6edf3">Qwen3.8-27B / ISTA GSQ-RCO</text>
@@ -59,8 +64,10 @@
 <text x="758" y="138" font-size="11.5" fill="#e6edf3">Inkling-2-Mini / QUASAR-QAT</text>
 <line x1="726" y1="154" x2="752" y2="154" stroke="#d6336c" stroke-width="2.4"/>
 <text x="758" y="158" font-size="11.5" fill="#e6edf3">Qwen4-35B-A3B / ISTA GSQ-RCO</text>
-<text x="726" y="188" font-size="10.5" fill="#8b949e">Inkling row uses Q8_0 as reference,</text>
-<text x="726" y="202" font-size="10.5" fill="#8b949e">not BF16. Points above 100% are</text>
-<text x="726" y="216" font-size="10.5" fill="#8b949e">variance.</text>
+<line x1="726" y1="174" x2="752" y2="174" stroke="#e03131" stroke-width="2.4"/>
+<text x="758" y="178" font-size="11.5" fill="#e6edf3">DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention</text>
+<text x="726" y="208" font-size="10.5" fill="#8b949e">Inkling row uses Q8_0 as reference,</text>
+<text x="726" y="222" font-size="10.5" fill="#8b949e">not BF16. Points above 100% are</text>
+<text x="726" y="236" font-size="10.5" fill="#8b949e">variance.</text>
 <text x="78" y="552" font-size="10" fill="#8b949e">github.com/lifeidle/llm-quant-benchmarks · data checked 2026-12-06 · SOURCES / METHODS</text>
 </svg>
