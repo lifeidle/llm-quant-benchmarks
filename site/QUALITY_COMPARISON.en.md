@@ -1,12 +1,12 @@
 # Cross-model quantization quality comparison
 
-> Data checked: 2026-12-06 · Interactive explorer: [quality-explorer.html](quality-explorer.html) · Machine-readable data: [assets/quality/data.json](assets/quality/data.json)
+> Data checked: 2026-12-15 · Interactive explorer: [quality-explorer.html](quality-explorer.html) · Machine-readable data: [assets/quality/data.json](assets/quality/data.json)
 
 ## Why this chart
 
 A single model ships 20+ quant tiers from 2-bit to 8-bit, and different publishers (Unsloth, AtomicChat, ISTA-DASLab, Bartowski+SINQ, QUASAR-QAT) each have their own quant recipe. What users actually want: **under my VRAM budget, which model's which quant gives the best speed/quality balance.**
 
-This chart places four locally-runnable popular models on the same "size × quality" plot, Artificial-Analysis-style. X is size (log scale), and the 24GB line marks the mainstream consumer GPU ceiling.
+This chart places five locally-runnable popular models on the same "size × quality" plot, Artificial-Analysis-style. X is size (log scale), and the 24GB line marks the mainstream consumer GPU ceiling. DeepSeek-V4.1-Flash-1214 is a 230–515GB giant beyond the consumer-GPU context, so it gets its own chart (Chart 5).
 
 ## ⚠️ Read this caveat first
 
@@ -15,6 +15,7 @@ This chart places four locally-runnable popular models on the same "size × qual
 3. Absolute baseline scores for benchmark_retention are published by only a few providers, so points are sparse; the Inkling row references Q8_0 rather than BF16, as noted separately.
 4. As of 2026-12-06, Qwen4-35B-A3B has tabulated quality data from Unsloth UD v3.1, bartowski (b12969), ngquocvinh (b12973) and AtomicChat (edited version); values for the same tier are not directly comparable across publishers because corpora, windows and references differ.
 5. Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16.
+6. DeepSeek-V4.1-Flash-1214 is a 230–515GB giant (incl. Engram table); the 24GB consumer-GPU axis is meaningless for it, so its curve gets its own chart (QUALITY_COMPARISON Chart 5). No per-tier benchmark table is published; acc exists only for 4 tiers (Unsloth avg6 panel).
 
 **In short**: compare **shape and knee** across curves, **absolute values** within a curve. For a rigorous two-recipe comparison, look for "identical-bytes showdowns" (AP vs Unsloth, SINQ vs Bartowski, Gyro vs ISTA/Unsloth) which carry paired confidence intervals.
 
@@ -45,6 +46,14 @@ BF16 accuracy is 95.3%. UD-IQ4_XS reaches 95.2% with 20.5GB resident weights, in
 The closest view to Artificial Analysis' "intelligence index": size vs capability retained. Few publishers report absolute scores, so points are sparse; the Inkling row uses Q8_0 rather than BF16.
 
 ![Retention vs size](assets/quality/quality-retention-vs-size.svg)
+
+## Chart 5: DeepSeek-V4.1-Flash-1214 (own 230–515GB axis)
+
+The giant model on its own axis: 200–560GB, the 24GB consumer line is meaningless here. The Top-1 curve shows IQ1_S at only 88.5%, climbing past 97% only at Q3_K_XL (491GB); KLD drops from 0.16 to 0.007. The GSQ-RCO panel has avg6 accuracy only (no Top-1/KLD), and all three tiers trail the same-size Unsloth tiers.
+
+![DS Top-1 vs size](assets/quality/quality-dsv41flash-vs-size.svg)
+
+![DS KLD vs size](assets/quality/quality-dsv41flash-kld-vs-size.svg)
 
 ## Per-model data sources
 
@@ -264,6 +273,33 @@ The closest view to Artificial Analysis' "intelligence index": size vs capabilit
 | IQ2_XS | 68 | 2.5 | — | 0.3413 |
 | IQ3_XXS | 75.8 | 3 | — | 0.2401 |
 | IQ3_S | 83.6 | 3.5 | — | 0.1447 |
+#### DeepSeek-V4.1-Flash-1214 / Unsloth UD v3.1
+
+- Protocol：Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains; avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (UD-Q8_K_XL ref = 87.68)
+- Size basis：disk total (weights + Engram on SSD); Engram-only basis listed per tier
+- Source：[unsloth.ai](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| Quant | Size GB | Top-1 % | KLD ↓ | Accuracy % |
+|---:|---:|---:|---:|---:|
+| IQ1_S | 233 | 88.51 | 0.1609 | 83.5 |
+| IQ1_M | 250.4 | 91.03 | 0.1033 | 85.5 |
+| IQ2_XXS | 300.5 | 92.93 | 0.0635 | 86.6 |
+| Q2_K_XL | 334.8 | 94.52 | 0.0369 | 87.5 |
+| IQ3_XXS | 394.7 | 95.98 | 0.02 | — |
+| IQ3_S | 423.6 | 97.02 | 0.0102 | — |
+| Q3_K_XL | 491.2 | 97.6 | 0.0066 | — |
+| Q4_K_XL | 506.9 | 98.2 | 0.009 | — |
+| Q8_K_XL | 508.4 | 98.5 | 0.0048 | 87.7 |
+
+#### DeepSeek-V4.1-Flash-1214 / GSQ-RCO
+
+- Protocol：Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values
+- Size basis：disk total (weights + Engram on SSD)
+- Source：[unsloth.ai](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| Quant | Size GB | Top-1 % | KLD ↓ | Accuracy % |
+|---:|---:|---:|---:|---:|
+| IQ1_M | 231.3 | — | — | 81.8 |
+| IQ2_XXS | 248.8 | — | — | 83.7 |
+| IQ2_XS | 265.8 | — | — | 85.6 |
 
 ## Benchmark retention detail
 
@@ -309,6 +345,17 @@ The closest view to Artificial Analysis' "intelligence index": size vs capabilit
 | GSQ IQ3_XXS | 14.03 | 99.6 |
 | GSQ IQ3_S | 15.11 | 99.1 |
 
+#### DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention
+
+- Protocol: avg6 retention vs UD-Q8_K_XL ref 87.68; the ref itself = 100%
+- Source: [link](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| Quant | Size GB | Retention % |
+| --- | ---: | ---: |
+| IQ1_S | 233 | 95.3 |
+| IQ1_M | 250.4 | 97.6 |
+| IQ2_XXS | 300.5 | 98.8 |
+| Q2_K_XL | 334.8 | 99.8 |
+
 ## Picking a quant by hardware (speed + quality)
 
 | VRAM | Recommended model + quant | Quality basis | Notes |
@@ -318,5 +365,6 @@ The closest view to Artificial Analysis' "intelligence index": size vs capabilit
 | 24 GB | **Qwen4 UD-IQ4_XS** (20.5GB resident) | 95.2% accuracy (BF16 95.3%) | Only Qwen4 tier that fits fully and keeps near-full accuracy |
 | 32 GB | Qwen4 UD-Q4_K_XL; Qwen3.8-27B Q6_K | Top-1 93.2% / 98.7% | More headroom for KV cache |
 | 64 GB+ | Flash-Next GSQ-RCO IQ3_S | task mean 93.26≈BF16 93.12 | Large model only matches original at 3.5bpw |
+| 192 GB+ (giant) | DeepSeek-V4.1-Flash-1214 UD-IQ1_S / IQ1_M | Top-1 88.5 / 91.0; avg6 83.5 / 85.6 (ref 87.68) | 230–250GB disk + Engram on SSD; meaningless on consumer GPUs, multi-GPU workstation only |
 
 > Quality data only answers "how similar to the original", not "how fast". This repo focuses on quality and efficiency-frontier analysis; speed measurements live in the companion repo `lifeidle/Qwen4-35B-A3B-Benchmarks`. See this repo's [README methodology](README.md) for how the two connect.
