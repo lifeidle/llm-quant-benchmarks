@@ -122,8 +122,8 @@
 <script>
 const DATA = {
   "meta": {
-    "collected": "2026-12-06",
-    "note": "每条曲线来自单一发布方的单一评测协议；跨曲线的绝对数值不可直接比较，只看形状与拐点。体积单位 GB（十进制）除非另注。",
+    "collected": "2026-12-15",
+    "note": "每条曲线来自单一发布方的单一评测协议；跨曲线的绝对数值不可直接比较，只看形状与拐点。体积单位 GB（十进制）除非另注。DeepSeek-V4.1-Flash 为 230–515GB 级巨无霸，在 24GB 消费显卡语境下无意义，其曲线单列一图（见 QUALITY_COMPARISON 图 5）。",
     "axis_note": "横轴为对数刻度，24GB 竖线标注主流消费显卡显存上限。"
   },
   "metrics": {
@@ -1182,6 +1182,112 @@ const DATA = {
           "collected": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "dsv41flash",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "color": "#e03131",
+      "families": [
+        {
+          "id": "dsv41-ud31",
+          "name": "Unsloth UD v3.1",
+          "protocol": "Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains (Wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (BF16/UD-Q8_K_XL ref = 87.68)",
+          "protocolEn": "Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains; avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (UD-Q8_K_XL ref = 87.68)",
+          "source": "https://unsloth.ai/docs/models/deepseek-v4.1-flash",
+          "size_basis": "disk total (weights + Engram table on SSD); Engram-only basis: IQ1_S 122.4 / IQ1_M 139.8 / IQ2_XXS 165.3 / Q2_K_XL 199.6 / IQ3_XXS 233.5 / IQ3_S 262.3 / Q3_K_XL 282.3 / Q4_K_XL 297.9 / Q8_K_XL 305.6",
+          "sizeBasisEn": "disk total (weights + Engram on SSD); Engram-only basis listed per tier",
+          "bf16_accuracy": 87.68,
+          "bf16_size": 698.8,
+          "points": [
+            {
+              "q": "IQ1_S",
+              "gb": 233.0,
+              "top1": 88.51,
+              "kld": 0.1609,
+              "acc": 83.53
+            },
+            {
+              "q": "IQ1_M",
+              "gb": 250.4,
+              "top1": 91.03,
+              "kld": 0.1033,
+              "acc": 85.55
+            },
+            {
+              "q": "IQ2_XXS",
+              "gb": 300.5,
+              "top1": 92.93,
+              "kld": 0.0635,
+              "acc": 86.63
+            },
+            {
+              "q": "Q2_K_XL",
+              "gb": 334.8,
+              "top1": 94.52,
+              "kld": 0.0369,
+              "acc": 87.49
+            },
+            {
+              "q": "IQ3_XXS",
+              "gb": 394.7,
+              "top1": 95.98,
+              "kld": 0.02
+            },
+            {
+              "q": "IQ3_S",
+              "gb": 423.6,
+              "top1": 97.02,
+              "kld": 0.0102
+            },
+            {
+              "q": "Q3_K_XL",
+              "gb": 491.2,
+              "top1": 97.6,
+              "kld": 0.0066
+            },
+            {
+              "q": "Q4_K_XL",
+              "gb": 506.9,
+              "top1": 98.2,
+              "kld": 0.009
+            },
+            {
+              "q": "Q8_K_XL",
+              "gb": 508.4,
+              "top1": 98.5,
+              "kld": 0.0048,
+              "acc": 87.68
+            }
+          ]
+        },
+        {
+          "id": "dsv41-gsq",
+          "name": "GSQ-RCO",
+          "protocol": "Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values (IQ1_M 98.70 claimed / 97.24 measured; IQ2_XXS 100.0 / 98.38; IQ2_XS 99.8 / 99.54)",
+          "protocolEn": "Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values",
+          "source": "https://unsloth.ai/docs/models/deepseek-v4.1-flash",
+          "size_basis": "disk total (weights + Engram on SSD)",
+          "bf16_accuracy": 87.68,
+          "bf16_size": 698.8,
+          "points": [
+            {
+              "q": "IQ1_M",
+              "gb": 231.3,
+              "acc": 81.78
+            },
+            {
+              "q": "IQ2_XXS",
+              "gb": 248.8,
+              "acc": 83.68
+            },
+            {
+              "q": "IQ2_XS",
+              "gb": 265.8,
+              "acc": 85.64
+            }
+          ]
+        }
+      ]
     }
   ],
   "benchmark_retention": [
@@ -1292,6 +1398,36 @@ const DATA = {
         }
       ],
       "collected": "2026-12-06"
+    },
+    {
+      "id": "dsv41-ud31-avg6",
+      "name": "DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention",
+      "color": "#e03131",
+      "protocol": "avg6 (AIME25/HMMT/GPQA-D/MMLU-Pro/IFEval/LCB) retention vs UD-Q8_K_XL ref 87.68; UD-Q8_K_XL itself = 100%",
+      "protocolEn": "avg6 retention vs UD-Q8_K_XL ref 87.68; the ref itself = 100%",
+      "source": "https://unsloth.ai/docs/models/deepseek-v4.1-flash",
+      "points": [
+        {
+          "q": "IQ1_S",
+          "gb": 233.0,
+          "retention": 95.3
+        },
+        {
+          "q": "IQ1_M",
+          "gb": 250.4,
+          "retention": 97.6
+        },
+        {
+          "q": "IQ2_XXS",
+          "gb": 300.5,
+          "retention": 98.8
+        },
+        {
+          "q": "Q2_K_XL",
+          "gb": 334.8,
+          "retention": 99.8
+        }
+      ]
     }
   ],
   "caveats": [
@@ -1299,16 +1435,19 @@ const DATA = {
     "Flash-Next 的 n-gram 表（51.2B 参数）固定在 >=4bit，即使 Q8_0 的 Top-1 恢复率也只有 94.1%，与 27B 的 98.9% 不是同一标尺。",
     "benchmark_retention 只有少数发布方给出绝对基准分，数据点稀疏；Inkling 行的参考是 Q8_0 而非 BF16，已单独标注。",
     "Qwen4-35B-A3B 截至 2026-12-06 已有 Unsloth UD v3.1、bartowski（b12969）、ngquocvinh（b12973）与 AtomicChat（编辑版）等成表质量数据；同一档位跨发布方因语料/窗口/参考不同，数值不可直接横比。",
-    "质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。"
+    "质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。",
+    "DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸（含 Engram 表），横轴 24GB 消费显卡语境对它无意义；其曲线单列一图（QUALITY_COMPARISON 图 5），且该模型官方未发布逐档 benchmark 表，acc 列仅 4 档有值（Unsloth avg6 面板）。"
   ],
   "caveatsEn": [
     "Reference baselines, corpora and context windows for Top-1 and KLD differ across publishers: Unsloth uses a blend of 11 evaluation sets, AtomicChat held-out internal documents, and SINQ Wikitext-2 at 64K. Across curves compare only shape (knee position), not absolute height.",
     "Flash-Next's n-gram table (51.2B parameters) is fixed at >=4bit; even Q8_0 reaches only 94.1% Top-1 recovery versus 27B's 98.9%, so they are not on the same scale.",
     "Absolute baseline scores for benchmark_retention are published by only a few providers, so points are sparse; the Inkling row references Q8_0 rather than BF16, as noted separately.",
     "As of 2026-12-06, Qwen4-35B-A3B has tabulated quality data from Unsloth UD v3.1, bartowski (b12969), ngquocvinh (b12973) and AtomicChat (edited version); values for the same tier are not directly comparable across publishers because corpora, windows and references differ.",
-    "Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16."
+    "Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16.",
+    "DeepSeek-V4.1-Flash-1214 is a 230–515GB giant (incl. Engram table); the 24GB consumer-GPU axis is meaningless for it, so its curve gets its own chart (QUALITY_COMPARISON Chart 5). No per-tier benchmark table is published; acc exists only for 4 tiers (Unsloth avg6 panel)."
   ]
 };
+
 
 
 
