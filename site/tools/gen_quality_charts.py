@@ -169,6 +169,25 @@ chart_svg(D['benchmark_retention'], 'retention',
           vmin=60, vmax=105, refline=(100, 'BF16 baseline'),
           note='Inkling row uses Q8_0 as reference, not BF16. Points above 100% are variance.')
 
+# DeepSeek-V4.1-Flash: own chart (230-515GB axis; 24GB marker meaningless here)
+ds_mod = next(m for m in D['models'] if m['id'] == 'dsv41flash')
+ds_fams = [dict(f, color=ds_mod['color']) for f in ds_mod['families']]
+ds_note = ('DeepSeek-V4.1-Flash-1214 is a 230-515GB giant (incl. Engram table on SSD). '
+           'The 24GB consumer axis does not apply; curves start at IQ1_S. '
+           'acc = Unsloth avg6 (AIME25/HMMT/GPQA-D/MMLU-Pro/IFEval/LCB), ref = UD-Q8_K_XL 87.68.')
+chart_svg(ds_fams, 'top1',
+          'DeepSeek-V4.1-Flash-1214: quality frontier (own axis)',
+          'Top-1 agreement vs BF16 (lossless), ~418K tokens / 12 domains. GSQ-RCO panel shows accuracy (avg6) only.',
+          os.path.join(QDIR, 'quality-dsv41flash-vs-size.svg'),
+          lo=200, hi=560, refline=(100, 'BF16 = 100%'),
+          note=ds_note)
+chart_svg(ds_fams, 'kld',
+          'DeepSeek-V4.1-Flash-1214: Mean KLD (own axis)',
+          'Lower is better. KLD vs BF16 (lossless) over ~418K tokens / 12 domains.',
+          os.path.join(QDIR, 'quality-dsv41flash-kld-vs-size.svg'),
+          lo=200, hi=560, refline=(0.05, '~4-bit band'),
+          note=ds_note)
+
 # Qwen4-only 21 tier multi-metric chart (accuracy in % as a second top1-like metric)
 q4 = D['models'][0]['families'][0]
 q4acc = dict(q4)
