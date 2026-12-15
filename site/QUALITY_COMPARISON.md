@@ -1,12 +1,12 @@
 # 跨模型量化质量对比
 
-> 数据核对：2026-12-06 · 交互式探索器见 [quality-explorer.html](quality-explorer.html) · 机器可读数据见 [assets/quality/data.json](assets/quality/data.json)
+> 数据核对：2026-12-15 · 交互式探索器见 [quality-explorer.html](quality-explorer.html) · 机器可读数据见 [assets/quality/data.json](assets/quality/data.json)
 
 ## 为什么需要这张图
 
 同一个模型有 2-bit 到 8-bit 二十多个量化档，不同组织（Unsloth、AtomicChat、ISTA-DASLab、Bartowski+SINQ、QUASAR-QAT）又各有自己的量化配方。用户真正想知道的是：**在我的显存约束下，哪个模型的哪个量化档，能在速度和质量之间给出最好的平衡。**
 
-这张图把四个能在本地跑的热门模型按「体积 × 质量」画在一起，风格类似 Artificial Analysis。横轴是体积（对数刻度），24GB 竖线标出主流消费显卡的显存上限。
+这张图把五个能在本地跑的热门模型按「体积 × 质量」画在一起，风格类似 Artificial Analysis。横轴是体积（对数刻度），24GB 竖线标出主流消费显卡的显存上限。DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸，超出消费显卡语境，单独一图（图 5）。
 
 ## ⚠️ 口径警告（务必先读）
 
@@ -15,6 +15,7 @@
 3. benchmark_retention 只有少数发布方给出绝对基准分，数据点稀疏；Inkling 行的参考是 Q8_0 而非 BF16，已单独标注。
 4. Qwen4-35B-A3B 截至 2026-12-06 已有 Unsloth UD v3.1、bartowski（b12969）、ngquocvinh（b12973）与 AtomicChat（编辑版）等成表质量数据；同一档位跨发布方因语料/窗口/参考不同，数值不可直接横比。
 5. 质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。
+6. DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸（含 Engram 表），横轴 24GB 消费显卡语境对它无意义；其曲线单列一图（QUALITY_COMPARISON 图 5），且该模型官方未发布逐档 benchmark 表，acc 列仅 4 档有值（Unsloth avg6 面板）。
 
 **一句话**：跨曲线比较看**形状与拐点**，同曲线内比较看**绝对数值**。想严谨对比两个量化方案，优先看"同尺寸对决"（AP vs Unsloth、SINQ vs Bartowski、Gyro vs ISTA/Unsloth），这类设计有配对置信区间。
 
@@ -45,6 +46,14 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 最接近 Artificial Analysis 的"智能指数"视图：把体积对"能力保留百分比"画出来。但只有少数发布方公布绝对基准分，点很稀疏；Inkling 行的参考是 Q8_0 而非 BF16。
 
 ![保持率 vs 体积](assets/quality/quality-retention-vs-size.svg)
+
+## 图 5：DeepSeek-V4.1-Flash-1214 专属（230–515GB 轴）
+
+巨无霸模型单列：横轴 200–560GB，24GB 消费显卡竖线对它无意义。Top-1 曲线显示 IQ1_S 只有 88.5%，到 Q3_K_XL（491GB）才爬过 97%；KLD 从 0.16 降到 0.007。GSQ-RCO 面板只有 avg6 准确率（无 Top-1/KLD），三档均低于同体积 Unsloth 档。
+
+![DS Top-1 vs 体积](assets/quality/quality-dsv41flash-vs-size.svg)
+
+![DS KLD vs 体积](assets/quality/quality-dsv41flash-kld-vs-size.svg)
 
 ## 各模型数据来源明细
 
@@ -264,6 +273,33 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 | IQ2_XS | 68 | 2.5 | — | 0.3413 |
 | IQ3_XXS | 75.8 | 3 | — | 0.2401 |
 | IQ3_S | 83.6 | 3.5 | — | 0.1447 |
+#### DeepSeek-V4.1-Flash-1214 / Unsloth UD v3.1
+
+- 协议：Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains (Wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (BF16/UD-Q8_K_XL ref = 87.68)
+- 体积口径：disk total (weights + Engram table on SSD); Engram-only basis: IQ1_S 122.4 / IQ1_M 139.8 / IQ2_XXS 165.3 / Q2_K_XL 199.6 / IQ3_XXS 233.5 / IQ3_S 262.3 / Q3_K_XL 282.3 / Q4_K_XL 297.9 / Q8_K_XL 305.6
+- 来源：[unsloth.ai](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| 量化 | 体积 GB | Top-1 % | KLD ↓ | 准确率 % |
+|---:|---:|---:|---:|---:|
+| IQ1_S | 233 | 88.51 | 0.1609 | 83.5 |
+| IQ1_M | 250.4 | 91.03 | 0.1033 | 85.5 |
+| IQ2_XXS | 300.5 | 92.93 | 0.0635 | 86.6 |
+| Q2_K_XL | 334.8 | 94.52 | 0.0369 | 87.5 |
+| IQ3_XXS | 394.7 | 95.98 | 0.02 | — |
+| IQ3_S | 423.6 | 97.02 | 0.0102 | — |
+| Q3_K_XL | 491.2 | 97.6 | 0.0066 | — |
+| Q4_K_XL | 506.9 | 98.2 | 0.009 | — |
+| Q8_K_XL | 508.4 | 98.5 | 0.0048 | 87.7 |
+
+#### DeepSeek-V4.1-Flash-1214 / GSQ-RCO
+
+- 协议：Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values (IQ1_M 98.70 claimed / 97.24 measured; IQ2_XXS 100.0 / 98.38; IQ2_XS 99.8 / 99.54)
+- 体积口径：disk total (weights + Engram on SSD)
+- 来源：[unsloth.ai](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| 量化 | 体积 GB | Top-1 % | KLD ↓ | 准确率 % |
+|---:|---:|---:|---:|---:|
+| IQ1_M | 231.3 | — | — | 81.8 |
+| IQ2_XXS | 248.8 | — | — | 83.7 |
+| IQ2_XS | 265.8 | — | — | 85.6 |
 
 ## 基准分保持率明细
 
@@ -310,6 +346,17 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 | GSQ IQ3_XXS | 14.03 | 99.6 |
 | GSQ IQ3_S | 15.11 | 99.1 |
 
+#### DeepSeek-V4.1-Flash-1214 / Unsloth avg6 retention
+
+- 协议：avg6 (AIME25/HMMT/GPQA-D/MMLU-Pro/IFEval/LCB) retention vs UD-Q8_K_XL ref 87.68; UD-Q8_K_XL itself = 100%
+- 来源：[链接](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+| 量化 | 体积 GB | 保持率 % |
+| --- | ---: | ---: |
+| IQ1_S | 233 | 95.3 |
+| IQ1_M | 250.4 | 97.6 |
+| IQ2_XXS | 300.5 | 98.8 |
+| Q2_K_XL | 334.8 | 99.8 |
+
 ## 按硬件选量化（结合速度与质量）
 
 | 显存 | 推荐模型 + 量化 | 质量依据 | 说明 |
@@ -319,5 +366,6 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 | 24 GB | **Qwen4 UD-IQ4_XS**（20.5GB 驻留） | 准确率 95.2%（BF16 95.3%） | 唯一能整卡驻留且保留近满精度的 Qwen4 档 |
 | 32 GB | Qwen4 UD-Q4_K_XL；Qwen3.8-27B Q6_K | Top-1 93.2% / 98.7% | 可给 KV cache 留更多余量 |
 | 64 GB+ | Flash-Next GSQ-RCO IQ3_S | 任务均分 93.26≈BF16 93.12 | 大模型只有在 3.5bpw 才追平原版 |
+| 192 GB+（巨无霸） | DeepSeek-V4.1-Flash-1214 UD-IQ1_S / IQ1_M | Top-1 88.5 / 91.0；avg6 83.5 / 85.6（参考 87.68） | 230–250GB 磁盘 + Engram 表放 SSD；消费显卡无意义，仅多卡工作站 |
 
 > 质量数据只回答"和原版有多像"，不回答"生成有多快"。本仓库只做质量与效率前沿分析，速度实测见原跑分仓库 `lifeidle/Qwen4-35B-A3B-Benchmarks`；两者的结合方式见本仓库 [README 方法论](README.md)。
