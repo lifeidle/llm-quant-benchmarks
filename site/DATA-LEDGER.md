@@ -527,6 +527,36 @@
 | IQ3_XXS | 75.8 | — | 0.2401 | — |
 | IQ3_S | 83.6 | — | 0.1447 | — |
 
+### DeepSeek-V4.1-Flash-1214 · Unsloth UD v3.1（`dsv41-ud31`）
+
+- 协议：Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains (Wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (BF16/UD-Q8_K_XL ref = 87.68)
+- 基线：BF16 准确率 87.68，体积 698.8 GB
+- 来源：[原始出处](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+
+| 档位 | 体积 GB | Top-1 % | KLD | 准确率 % |
+|---|---|---|---|---|
+| IQ1_S | 233 | 88.51 | 0.1609 | 83.53 |
+| IQ1_M | 250.4 | 91.03 | 0.1033 | 85.55 |
+| IQ2_XXS | 300.5 | 92.93 | 0.0635 | 86.63 |
+| Q2_K_XL | 334.8 | 94.52 | 0.0369 | 87.49 |
+| IQ3_XXS | 394.7 | 95.98 | 0.02 | — |
+| IQ3_S | 423.6 | 97.02 | 0.0102 | — |
+| Q3_K_XL | 491.2 | 97.6 | 0.0066 | — |
+| Q4_K_XL | 506.9 | 98.2 | 0.009 | — |
+| Q8_K_XL | 508.4 | 98.5 | 0.0048 | 87.68 |
+
+### DeepSeek-V4.1-Flash-1214 · GSQ-RCO（`dsv41-gsq`）
+
+- 协议：Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values (IQ1_M 98.70 claimed / 97.24 measured; IQ2_XXS 100.0 / 98.38; IQ2_XS 99.8 / 99.54)
+- 基线：BF16 准确率 87.68，体积 698.8 GB
+- 来源：[原始出处](https://unsloth.ai/docs/models/deepseek-v4.1-flash)
+
+| 档位 | 体积 GB | Top-1 % | KLD | 准确率 % |
+|---|---|---|---|---|
+| IQ1_M | 231.3 | — | — | 81.78 |
+| IQ2_XXS | 248.8 | — | — | 83.68 |
+| IQ2_XS | 265.8 | — | — | 85.64 |
+
 ## 6. 数据来源台账（19 组）
 
 | 模型 | 发布方 | 数据集 | 覆盖 / 数字 | 协议 | 原始出处 | 核验镜像 | 状态 |
