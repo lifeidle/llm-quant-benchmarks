@@ -1,6 +1,6 @@
 # Cross-model quantization quality comparison
 
-> Data checked: 2026-12-15 · Interactive explorer: [quality-explorer.html](quality-explorer.html) · Machine-readable data: [assets/quality/data.json](assets/quality/data.json)
+> Data checked: 2026-12-19 · Interactive explorer: [quality-explorer.html](quality-explorer.html) · Machine-readable data: [assets/quality/data.json](assets/quality/data.json)
 
 ## Why this chart
 
@@ -16,6 +16,7 @@ This chart places five locally-runnable popular models on the same "size × qual
 4. As of 2026-12-06, Qwen4-35B-A3B has tabulated quality data from Unsloth UD v3.1, bartowski (b12969), ngquocvinh (b12973) and AtomicChat (edited version); values for the same tier are not directly comparable across publishers because corpora, windows and references differ.
 5. Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16.
 6. DeepSeek-V4.1-Flash-1214 is a 230–515GB giant (incl. Engram table); the 24GB consumer-GPU axis is meaningless for it, so its curve gets its own chart (QUALITY_COMPARISON Chart 5). No per-tier benchmark table is published; acc exists only for 4 tiers (Unsloth avg6 panel).
+7. Mistral 5 Nano Top-1/KLD reference is native MXFP4 (not BF16), 24,325 assistant-token positions; different ruler from Unsloth/ISTA panels — compare shape only.
 
 **In short**: compare **shape and knee** across curves, **absolute values** within a curve. For a rigorous two-recipe comparison, look for "identical-bytes showdowns" (AP vs Unsloth, SINQ vs Bartowski, Gyro vs ISTA/Unsloth) which carry paired confidence intervals.
 
@@ -54,6 +55,14 @@ The giant model on its own axis: 200–560GB, the 24GB consumer line is meaningl
 ![DS Top-1 vs size](assets/quality/quality-dsv41flash-vs-size.svg)
 
 ![DS KLD vs size](assets/quality/quality-dsv41flash-kld-vs-size.svg)
+
+## Chart 6: Mistral 5 Nano (NemoChonk, own 20–70GB axis)
+
+Magnitude official three tiers: MXFP4 (58.5GB, lossless ref), IQ3_XXS (41GB, Top-1 95.04%), IQ2_XXS (29.7GB, 91.10%). Reference is native MXFP4, not BF16 — compare shape only.
+
+![Nano Top-1 vs size](assets/quality/quality-mistral5nano-vs-size.svg)
+
+![Nano KLD vs size](assets/quality/quality-mistral5nano-kld-vs-size.svg)
 
 ## Per-model data sources
 
@@ -300,6 +309,16 @@ The giant model on its own axis: 200–560GB, the 24GB consumer line is meaningl
 | IQ1_M | 231.3 | — | — | 81.8 |
 | IQ2_XXS | 248.8 | — | — | 83.7 |
 | IQ2_XS | 265.8 | — | — | 85.6 |
+#### Mistral 5 Nano (NemoChonk) / Magnitude 官方 GGUF
+
+- Protocol：Forward KL and Top-1 vs native MXFP4, 24,325 assistant-token positions / 34 prompts
+- Size basis：disk size (GGUF + embedded MTP)
+- Source：[huggingface.co](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF)
+| Quant | Size GB | Top-1 % | KLD ↓ |
+|---:|---:|---:|---:|
+| MXFP4 | 58.5 | 100 | 0 |
+| IQ3_XXS | 41 | 95.04 | 0.0318 |
+| IQ2_XXS | 29.7 | 91.1 | 0.1061 |
 
 ## Benchmark retention detail
 
