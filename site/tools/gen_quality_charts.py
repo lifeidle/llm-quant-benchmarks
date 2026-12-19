@@ -188,6 +188,24 @@ chart_svg(ds_fams, 'kld',
           lo=200, hi=560, refline=(0.05, '~4-bit band'),
           note=ds_note)
 
+# Mistral 5 Nano: own chart (20-60GB axis; reference is native MXFP4, not BF16)
+nano_mod = next(m for m in D['models'] if m['id'] == 'mistral5nano')
+nano_fams = [dict(f, color=nano_mod['color']) for f in nano_mod['families']]
+nano_note = ('Mistral 5 Nano: Top-1/KLD vs native MXFP4 (not BF16), 24,325 assistant-token positions. '
+             'Cross-protocol with other panels — compare shape only.')
+chart_svg(nano_fams, 'top1',
+          'Mistral 5 Nano: quality frontier (own axis)',
+          'Top-1 agreement vs native MXFP4. MXFP4 = lossless reference at 100%.',
+          os.path.join(QDIR, 'quality-mistral5nano-vs-size.svg'),
+          lo=20, hi=70, refline=(100, 'MXFP4 = 100%'),
+          note=nano_note)
+chart_svg(nano_fams, 'kld',
+          'Mistral 5 Nano: Mean KLD (own axis)',
+          'Lower is better. KLD vs native MXFP4.',
+          os.path.join(QDIR, 'quality-mistral5nano-kld-vs-size.svg'),
+          lo=20, hi=70, refline=(0.05, '~4-bit band'),
+          note=nano_note)
+
 # Qwen4-only 21 tier multi-metric chart (accuracy in % as a second top1-like metric)
 q4 = D['models'][0]['families'][0]
 q4acc = dict(q4)
