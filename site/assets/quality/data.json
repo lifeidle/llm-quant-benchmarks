@@ -1,7 +1,7 @@
 {
  "meta": {
-  "collected": "2026-12-15",
-  "note": "每条曲线来自单一发布方的单一评测协议；跨曲线的绝对数值不可直接比较，只看形状与拐点。体积单位 GB（十进制）除非另注。DeepSeek-V4.1-Flash 为 230–515GB 级巨无霸，在 24GB 消费显卡语境下无意义，其曲线单列一图（见 QUALITY_COMPARISON 图 5）。",
+  "collected": "2026-12-19",
+  "note": "每条曲线来自单一发布方的单一评测协议；跨曲线的绝对数值不可直接比较，只看形状与拐点。体积单位 GB（十进制）除非另注。DeepSeek-V4.1-Flash 为 230–515GB 级巨无霸，在 24GB 消费显卡语境下无意义，其曲线单列一图（见 QUALITY_COMPARISON 图 5）。 Mistral 5 Nano (NemoChonk) 12-19 新增，Magnitude 三档保真度（Top-1/Forward KL）。",
   "axis_note": "横轴为对数刻度，24GB 竖线标注主流消费显卡显存上限。"
  },
  "metrics": {
@@ -1166,6 +1166,44 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mistral5nano",
+   "name": "Mistral 5 Nano (NemoChonk)",
+   "color": "#e03131",
+   "families": [
+    {
+     "id": "nano-mag",
+     "name": "Magnitude 官方 GGUF",
+     "protocol": "Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision",
+     "protocolEn": "Forward KL and Top-1 vs native MXFP4, 24,325 assistant-token positions / 34 prompts",
+     "source": "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+     "size_basis": "disk size (GGUF + embedded MTP; Engram/vision separate)",
+     "sizeBasisEn": "disk size (GGUF + embedded MTP)",
+     "bf16_accuracy": 100.0,
+     "bf16_size": 58.5,
+     "points": [
+      {
+       "q": "MXFP4",
+       "gb": 58.5,
+       "top1": 100.0,
+       "kld": 0.0
+      },
+      {
+       "q": "IQ3_XXS",
+       "gb": 41.0,
+       "top1": 95.04,
+       "kld": 0.0318
+      },
+      {
+       "q": "IQ2_XXS",
+       "gb": 29.7,
+       "top1": 91.1,
+       "kld": 0.1061
+      }
+     ]
+    }
+   ]
   }
  ],
  "benchmark_retention": [
@@ -1314,7 +1352,8 @@
   "benchmark_retention 只有少数发布方给出绝对基准分，数据点稀疏；Inkling 行的参考是 Q8_0 而非 BF16，已单独标注。",
   "Qwen4-35B-A3B 截至 2026-12-06 已有 Unsloth UD v3.1、bartowski（b12969）、ngquocvinh（b12973）与 AtomicChat（编辑版）等成表质量数据；同一档位跨发布方因语料/窗口/参考不同，数值不可直接横比。",
   "质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。",
-  "DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸（含 Engram 表），横轴 24GB 消费显卡语境对它无意义；其曲线单列一图（QUALITY_COMPARISON 图 5），且该模型官方未发布逐档 benchmark 表，acc 列仅 4 档有值（Unsloth avg6 面板）。"
+  "DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸（含 Engram 表），横轴 24GB 消费显卡语境对它无意义；其曲线单列一图（QUALITY_COMPARISON 图 5），且该模型官方未发布逐档 benchmark 表，acc 列仅 4 档有值（Unsloth avg6 面板）。",
+  "Mistral 5 Nano 的 Top-1/KLD 参考是原生 MXFP4（非 BF16），语料 24,325 assistant-token positions；与 Unsloth 11 评测集 / ISTA 面板不同标尺，只比曲线形状。"
  ],
  "caveatsEn": [
   "Reference baselines, corpora and context windows for Top-1 and KLD differ across publishers: Unsloth uses a blend of 11 evaluation sets, AtomicChat held-out internal documents, and SINQ Wikitext-2 at 64K. Across curves compare only shape (knee position), not absolute height.",
@@ -1322,6 +1361,7 @@
   "Absolute baseline scores for benchmark_retention are published by only a few providers, so points are sparse; the Inkling row references Q8_0 rather than BF16, as noted separately.",
   "As of 2026-12-06, Qwen4-35B-A3B has tabulated quality data from Unsloth UD v3.1, bartowski (b12969), ngquocvinh (b12973) and AtomicChat (edited version); values for the same tier are not directly comparable across publishers because corpora, windows and references differ.",
   "Points above 100% retention (Flash-Next IQ3_S) are baseline variance and should be read as parity, not as beating BF16.",
-  "DeepSeek-V4.1-Flash-1214 is a 230–515GB giant (incl. Engram table); the 24GB consumer-GPU axis is meaningless for it, so its curve gets its own chart (QUALITY_COMPARISON Chart 5). No per-tier benchmark table is published; acc exists only for 4 tiers (Unsloth avg6 panel)."
+  "DeepSeek-V4.1-Flash-1214 is a 230–515GB giant (incl. Engram table); the 24GB consumer-GPU axis is meaningless for it, so its curve gets its own chart (QUALITY_COMPARISON Chart 5). No per-tier benchmark table is published; acc exists only for 4 tiers (Unsloth avg6 panel).",
+  "Mistral 5 Nano Top-1/KLD reference is native MXFP4 (not BF16), 24,325 assistant-token positions; different ruler from Unsloth/ISTA panels — compare shape only."
  ]
 }
