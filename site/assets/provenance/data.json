@@ -5,9 +5,9 @@
     "titleEn": "LLM Quant Benchmarks · Source ledger",
     "principle": "每个数字都可回溯到一个发布方的原始页面与明确协议。跨曲线只比形状与拐点，不比绝对高度。",
     "principleEn": "Every number traces back to one publisher page and one explicit protocol. Compare curve shape and knees, not absolute heights.",
-    "entry_count": 21,
+    "entry_count": 22,
     "gap_count": 6,
-    "numeric_count": 459
+    "numeric_count": 462
   },
   "entries": [
     {
@@ -237,6 +237,25 @@
       "statusEn": "Verified (text table)",
       "note": "disk total (weights + Engram on SSD)",
       "noteEn": "disk total (weights + Engram on SSD)"
+    },
+    {
+      "id": "nano-mag",
+      "model": "Mistral 5 Nano (NemoChonk)",
+      "publisher": "Magnitude 官方 GGUF",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 3,
+      "coverage": "3 quant tiers",
+      "protocol": "Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision",
+      "protocolEn": "Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision",
+      "source": "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "disk size (GGUF + embedded MTP; Engram/vision separate)",
+      "noteEn": "disk size (GGUF + embedded MTP; Engram/vision separate)"
     },
     {
       "id": "panel-q27-gsq",
