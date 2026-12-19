@@ -1,6 +1,6 @@
 # 跨模型量化质量对比
 
-> 数据核对：2026-12-15 · 交互式探索器见 [quality-explorer.html](quality-explorer.html) · 机器可读数据见 [assets/quality/data.json](assets/quality/data.json)
+> 数据核对：2026-12-19 · 交互式探索器见 [quality-explorer.html](quality-explorer.html) · 机器可读数据见 [assets/quality/data.json](assets/quality/data.json)
 
 ## 为什么需要这张图
 
@@ -16,6 +16,7 @@
 4. Qwen4-35B-A3B 截至 2026-12-06 已有 Unsloth UD v3.1、bartowski（b12969）、ngquocvinh（b12973）与 AtomicChat（编辑版）等成表质量数据；同一档位跨发布方因语料/窗口/参考不同，数值不可直接横比。
 5. 质量保持率 100% 以上的点（Flash-Next IQ3_S）属于基准方差，应理解为追平而非超过 BF16。
 6. DeepSeek-V4.1-Flash-1214 是 230–515GB 级巨无霸（含 Engram 表），横轴 24GB 消费显卡语境对它无意义；其曲线单列一图（QUALITY_COMPARISON 图 5），且该模型官方未发布逐档 benchmark 表，acc 列仅 4 档有值（Unsloth avg6 面板）。
+7. Mistral 5 Nano 的 Top-1/KLD 参考是原生 MXFP4（非 BF16），语料 24,325 assistant-token positions；与 Unsloth 11 评测集 / ISTA 面板不同标尺，只比曲线形状。
 
 **一句话**：跨曲线比较看**形状与拐点**，同曲线内比较看**绝对数值**。想严谨对比两个量化方案，优先看"同尺寸对决"（AP vs Unsloth、SINQ vs Bartowski、Gyro vs ISTA/Unsloth），这类设计有配对置信区间。
 
@@ -54,6 +55,14 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 ![DS Top-1 vs 体积](assets/quality/quality-dsv41flash-vs-size.svg)
 
 ![DS KLD vs 体积](assets/quality/quality-dsv41flash-kld-vs-size.svg)
+
+## 图 6：Mistral 5 Nano（NemoChonk，20–70GB 轴）
+
+Magnitude 官方三档保真度：MXFP4（58.5GB，无损参考）、IQ3_XXS（41GB，Top-1 95.04%）、IQ2_XXS（29.7GB，91.10%）。参考是原生 MXFP4 而非 BF16，跨面板只比形状。
+
+![Nano Top-1 vs 体积](assets/quality/quality-mistral5nano-vs-size.svg)
+
+![Nano KLD vs 体积](assets/quality/quality-mistral5nano-kld-vs-size.svg)
 
 ## 各模型数据来源明细
 
@@ -300,6 +309,16 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 | IQ1_M | 231.3 | — | — | 81.8 |
 | IQ2_XXS | 248.8 | — | — | 83.7 |
 | IQ2_XS | 265.8 | — | — | 85.6 |
+#### Mistral 5 Nano (NemoChonk) / Magnitude 官方 GGUF
+
+- 协议：Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision
+- 体积口径：disk size (GGUF + embedded MTP; Engram/vision separate)
+- 来源：[huggingface.co](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF)
+| 量化 | 体积 GB | Top-1 % | KLD ↓ |
+|---:|---:|---:|---:|
+| MXFP4 | 58.5 | 100 | 0 |
+| IQ3_XXS | 41 | 95.04 | 0.0318 |
+| IQ2_XXS | 29.7 | 91.1 | 0.1061 |
 
 ## 基准分保持率明细
 
