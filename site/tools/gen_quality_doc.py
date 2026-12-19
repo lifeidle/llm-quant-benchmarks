@@ -94,6 +94,14 @@ BF16 准确率 95.3%。UD-IQ4_XS 用 20.5GB 驻留权重拿到 95.2%，落在 ±
 
 ![DS KLD vs 体积](assets/quality/quality-dsv41flash-kld-vs-size.svg)
 
+## 图 6：Mistral 5 Nano（NemoChonk，20–70GB 轴）
+
+Magnitude 官方三档保真度：MXFP4（58.5GB，无损参考）、IQ3_XXS（41GB，Top-1 95.04%）、IQ2_XXS（29.7GB，91.10%）。参考是原生 MXFP4 而非 BF16，跨面板只比形状。
+
+![Nano Top-1 vs 体积](assets/quality/quality-mistral5nano-vs-size.svg)
+
+![Nano KLD vs 体积](assets/quality/quality-mistral5nano-kld-vs-size.svg)
+
 ## 各模型数据来源明细
 """
 for mod in D['models']:
@@ -175,6 +183,14 @@ The giant model on its own axis: 200–560GB, the 24GB consumer line is meaningl
 ![DS Top-1 vs size](assets/quality/quality-dsv41flash-vs-size.svg)
 
 ![DS KLD vs size](assets/quality/quality-dsv41flash-kld-vs-size.svg)
+
+## Chart 6: Mistral 5 Nano (NemoChonk, own 20–70GB axis)
+
+Magnitude official three tiers: MXFP4 (58.5GB, lossless ref), IQ3_XXS (41GB, Top-1 95.04%), IQ2_XXS (29.7GB, 91.10%). Reference is native MXFP4, not BF16 — compare shape only.
+
+![Nano Top-1 vs size](assets/quality/quality-mistral5nano-vs-size.svg)
+
+![Nano KLD vs size](assets/quality/quality-mistral5nano-kld-vs-size.svg)
 
 ## Per-model data sources
 """
