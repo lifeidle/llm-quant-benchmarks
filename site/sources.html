@@ -39,10 +39,10 @@ footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid va
 <div class="wrap">
 <header><h1>数据来源台账</h1><p>每个数字都可回溯到一个发布方的原始页面与明确协议 · 采集 2026-12-06 · <a href="index.html">返回首页</a></p></header>
 <div class="stats">
-<div class="stat"><b>21</b><span>数据组</span></div>
-<div class="stat"><b>459</b><span>可核对数值</span></div>
+<div class="stat"><b>22</b><span>数据组</span></div>
+<div class="stat"><b>462</b><span>可核对数值</span></div>
 <div class="stat"><b>6</b><span>缺口说明</span></div>
-<div class="stat"><b>152</b><span>量化版本</span></div>
+<div class="stat"><b>155</b><span>量化版本</span></div>
 </div>
 <div class="note">一条曲线锁定一个发布方的单一协议；跨曲线只看形状与拐点，不比绝对高度。表格中的数值均写入 <code>assets/</code> 的 JSON，可用 <code>tools/</code> 重建。</div>
 <div class="card">
@@ -62,6 +62,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid va
 <tr data-search="qwen3.8-flash-next ista gsq-rco 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) bf16 354gb reference, dev-set kld + aime25/gpqa-d/livecodebench v6, task mean 93.12"><td>Qwen3.8-Flash-Next</td><td>ISTA GSQ-RCO</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">4</td><td class="proto">BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12</td><td><a href="https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
 <tr data-search="deepseek-v4.1-flash-1214 unsloth ud v3.1 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) top-1/kld vs bf16 (lossless) over ~418k tokens / 12 domains (wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = aime25 + hmmt feb26 + gpqa-d + mmlu-pro + ifeval + lcb v6(32k); acc = avg of 6 (bf16/ud-q8_k_xl ref = 87.68)"><td>DeepSeek-V4.1-Flash-1214</td><td>Unsloth UD v3.1</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement, accuracy</div></td><td class="num">9</td><td class="proto">Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains (Wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (BF16/UD-Q8_K_XL ref = 87.68)</td><td><a href="https://unsloth.ai/docs/models/deepseek-v4.1-flash" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
 <tr data-search="deepseek-v4.1-flash-1214 gsq-rco 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) same avg6 protocol; claimed vs measured restoration with 95% ci and p-values (iq1_m 98.70 claimed / 97.24 measured; iq2_xxs 100.0 / 98.38; iq2_xs 99.8 / 99.54)"><td>DeepSeek-V4.1-Flash-1214</td><td>GSQ-RCO</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement, accuracy</div></td><td class="num">3</td><td class="proto">Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values (IQ1_M 98.70 claimed / 97.24 measured; IQ2_XXS 100.0 / 98.38; IQ2_XS 99.8 / 99.54)</td><td><a href="https://unsloth.ai/docs/models/deepseek-v4.1-flash" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
+<tr data-search="mistral 5 nano (nemochonk) magnitude 官方 gguf 量化保真度曲线 quantization fidelity curves 已核对（文本表） verified (text table) forward kl and top-1 agreement vs native mxfp4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); mtp drafter + pixtral vision"><td>Mistral 5 Nano (NemoChonk)</td><td>Magnitude 官方 GGUF</td><td>量化保真度曲线<div class="sub">Mean KLD, Top-1 agreement</div></td><td class="num">3</td><td class="proto">Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision</td><td><a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（文本表）</span></td></tr>
 <tr data-search="qwen3.8-27b ista-daslab 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 发布方自评：3 项推理基准 aime25 / gpqa-diamond / livecodebench v6，加 wikitext2/c4/fineweb-edu ppl 与 5 项 zero-shot 均分。基线为同卡 bf16（53.8gb）。ud 三档为 ista 同协议复测对照。"><td>Qwen3.8-27B</td><td>ISTA-DASLab</td><td>同测试绝对分数矩阵<div class="sub">AIME25, GPQA-Diamond, LiveCodeBench v6, Zero-shot 5-test mean, WikiText-2 PPL, C4 PPL, FineWeb-Edu PPL</div></td><td class="num">56</td><td class="proto">发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。</td><td><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td><a href="https://unsloth.ai/docs/models/qwen3.8.md" target="_blank" rel="noopener">核验镜像</a></td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
 <tr data-search="qwen3.8-flash-next ista-daslab 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 同 27b 面板：aime25 / gpqa-diamond / livecodebench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 bf16（354gb，含 n-gram 分片）。xhigh 推理强度。"><td>Qwen3.8-Flash-Next</td><td>ISTA-DASLab</td><td>同测试绝对分数矩阵<div class="sub">AIME25, GPQA-Diamond, LiveCodeBench v6, Three-task mean, Zero-shot 5-test mean</div></td><td class="num">24</td><td class="proto">同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。</td><td><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
 <tr data-search="qwen4-35b-a3b unsloth 同测试绝对分数矩阵 same-benchmark score matrix 已核对（发布方文本表） verified (publisher text table) 三类测试同协议（a100/b200, thinking on）：① 4-bench 准确率 = gsm8k+math-500+cruxeval-o+mmlu-pro 汇总 300题×4采样，bf16=95.3；② bfcl v3 ast 工具调用 200题×2；③ 视觉 chartqa/docvqa/textvqa 各100题。后两项参考为 ud-q8_k_xl。"><td>Qwen4-35B-A3B</td><td>Unsloth</td><td>同测试绝对分数矩阵<div class="sub">4-Bench accuracy, BFCL v3 tool use, Vision 3-test total, Top-1 agreement</div></td><td class="num">66</td><td class="proto">三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。</td><td><a href="https://unsloth.ai/docs/models/qwen4" target="_blank" rel="noopener">原始出处</a></td><td>原页直读</td><td><span class="chip ok">已核对（发布方文本表）</span></td></tr>
@@ -90,9 +91,9 @@ const LEDGER = {
     "titleEn": "LLM Quant Benchmarks · Source ledger",
     "principle": "每个数字都可回溯到一个发布方的原始页面与明确协议。跨曲线只比形状与拐点，不比绝对高度。",
     "principleEn": "Every number traces back to one publisher page and one explicit protocol. Compare curve shape and knees, not absolute heights.",
-    "entry_count": 21,
+    "entry_count": 22,
     "gap_count": 6,
-    "numeric_count": 459
+    "numeric_count": 462
   },
   "entries": [
     {
@@ -322,6 +323,25 @@ const LEDGER = {
       "statusEn": "Verified (text table)",
       "note": "disk total (weights + Engram on SSD)",
       "noteEn": "disk total (weights + Engram on SSD)"
+    },
+    {
+      "id": "nano-mag",
+      "model": "Mistral 5 Nano (NemoChonk)",
+      "publisher": "Magnitude 官方 GGUF",
+      "dataset": "量化保真度曲线",
+      "datasetEn": "Quantization fidelity curves",
+      "metrics": "Mean KLD, Top-1 agreement",
+      "count": 3,
+      "coverage": "3 quant tiers",
+      "protocol": "Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision",
+      "protocolEn": "Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision",
+      "source": "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "verified_via": "",
+      "collected": "2026-12-06",
+      "status": "已核对（文本表）",
+      "statusEn": "Verified (text table)",
+      "note": "disk size (GGUF + embedded MTP; Engram/vision separate)",
+      "noteEn": "disk size (GGUF + embedded MTP; Engram/vision separate)"
     },
     {
       "id": "panel-q27-gsq",
