@@ -25,16 +25,17 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/overview/overview-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="site/assets/overview/overview.png">
-  <img alt="四模型 12 项基准综合选型总览：分组柱状图与综合达成率排名" src="site/assets/overview/overview.png">
+  <img alt="六模型 12 项基准综合选型总览：分组柱状图与综合达成率" src="site/assets/overview/overview.png">
 </picture>
 
 > **读法**：每个基准以官方最高分记为 100，柱高是该模型在 24GB 内最优档的估算达成率。柱越接近 100，量化后越接近该基准的顶级表现；底部综合条是 12 项达成率的平均，用于快速筛选。
-> **跨模型保真度口径不同，只判方向，不引用绝对分**。Flash-Next 最低档 66GB，24GB 单卡无法运行，柱高仅供参考。
+> **2026-12-20 扩展**：新增 Muse Glimmer 1.5-30B（Meta 官方同协议表 5 项：tb / ds / fc / brief / auto）与 Mistral 5 Nano 95B（AA v5.0.2 官方表 3 项：tb / fc / auto），缺项留空不补；底部另列「新增模型（部分覆盖）」并在图内给出共同 3 项（tb / fc / auto）均值——只有这 3 项与新模型同项同协议，12 项全量均值仅对原系列有效。
+> **跨模型保真度口径不同，只判方向，不引用绝对分**。Flash-Next 最低档 66GB、Nano 最低档 26.8GB，均超出 24GB 单卡；Muse 在 24GB 内取 UD-Q5_K_XL 21.78GB。Muse / Nano 的保真度取 Unsloth Top-1（无逐档下游基准保持率文本表），与原四模型下游保持率不同层。
 > 📊 **更细的分模型 / 分机构 / 分档位对比**：[在线基准分析站](https://models.specul.com/benchmark/) 提供 12 项基准的独立交互页与完整来源台账。
 
 ### 开放模型官方分全景（10+ 模型，跨评测集情报参考）
 
-> 把 Muse Glimmer 1.5、Mistral 5 Nano / Flash、DeepSeek V4.1-Flash、Kimi K3.1 Pro、Amazon Ergo、腾讯 Hy4 等主要开放模型与本仓四款放在一起，一眼看清谁在哪些基准有分、谁高谁低。**这些分数来自不同发布方 / 推理档 / harness，不是同一把尺子，只作情报参考，不进估算线、不引用绝对分横向拍板**；空白=未公布，不编造。
+> 把 Muse Glimmer 1.5、Mistral 5 Nano / Flash、DeepSeek V4.1-Flash、Kimi K3.1 Pro、Amazon Ergo、腾讯 Hy4 等主要开放模型与本仓四款放在一起，一眼看清谁在哪些基准有分、谁高谁低。**这些分数来自不同发布方 / 推理档 / harness，不是同一把尺子，只作情报参考、不引用绝对分横向拍板**；空白=未公布，不编造。例外：Muse 的 tb / ds / fc / brief / auto 5 项与 Nano 的 tb / fc / auto 3 项为同名同协议，已以虚线加入下方「按基准看估算性能」图（保真度为 Unsloth Top-1，仅判方向）。
 
 **[▶ 打开交互全景视图](site/open-models.html)**（模型 × 基准热力矩阵，可切归一化 / 原始分、可筛本仓模型、逐模型看来源与证据等级）：
 
@@ -64,8 +65,9 @@
 
 ## 按基准看估算性能
 
-> **读法**：每个基准一张图。四模型官方 BF16 原权重分为参考虚线，各量化档按「官方分 × 该档保真度」估算其在该基准下的性能。
-> 保真度 = 该档在自身发布方面板内逐测试保持率的几何平均（100 = 追平本面板基线）。**跨模型口径不同，只判方向不引用绝对分**。
+> **读法**：每个基准一张图。原四模型官方 BF16 原权重分为参考虚线，各量化档按「官方分 × 该档保真度」估算其在该基准下的性能。
+> **2026-12-20 新增**：Muse Glimmer 1.5-30B（Meta 官方同协议表，仅 tb / ds / fc / brief / auto 5 项同名同协议；chart、video 口径不同、其余未公布）与 Mistral 5 Nano 95B（AA v5.0.2 官方表，仅 tb / fc / auto 3 项；brief 为百分制非 Elo）以**虚线**加入对应基准图；缺项留空不补，其余 7 / 9 个基准仍只有四模型。两模型无逐档下游基准保持率表，保真度取 Unsloth UD 的 Top-1 一致率，与四模型的下游准确率保持率不是同一层，只判方向。
+> 保真度 = 该档在自身发布方面板内逐测试保持率的几何平均（100 = 追平本面板基线）；新模型 Top-1 为 token 级一致率（Muse vs BF16；Nano vs UD-Q8_K_XL 无损）。**跨模型口径不同，只判方向不引用绝对分**。
 
 ### GPQA
 
@@ -381,6 +383,7 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 - 2026-12-06 新增 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` 四档实测（IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），在所有相关图表中用粉红色 `#d6336c` 与 Unsloth UD 橙色线区分；体积列按 On GPU 权重，n-gram 表单列为系统内存需求。
 - 2026-12-06 逐项复核全部 19 组数据源：16 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
 - 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
+- 2026-12-20 新增模型进入估算图：Muse Glimmer 1.5-30B（tb/ds/fc/brief/auto 5 项）与 Mistral 5 Nano 95B（tb/fc/auto 3 项）按同名同协议官方分加入 12 张单基准估算图（`gen_benchmark_est.py`，虚线 + Top-1 保真度）与综合总览（`gen_overview.py`，7 系列 + 全 12 项 / 部分覆盖 / 共同 3 项均值）；其余缺失项留空不补。
 - 2026-12-20 新增开放模型官方分全景：把 Muse Glimmer / Mistral Nano+Flash / DeepSeek V4.1-Flash / Kimi K3.1 Pro / Amazon Ergo / 腾讯 Hy4 等主要开放模型与本仓四款放在一张「模型 × 基准」热力矩阵，含交互视图 `open-models.html` 与中英明暗静态图。严格标注跨评测集/推理档/harness 不同，只作情报参考、不进估算线；空白=未公布不编造；证据等级🟢一手/🟡线索。生成器 `tools/gen_model_universe.py`，数据 `assets/model_universe/data.json`。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
@@ -390,6 +393,6 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 2. ISTA Flash-Next IQ3_S 的 zero-shot 均分 — 官方明示 `n/a`。
 3. 量化档位的下游任务基准分 — 除 ISTA 与 Unsloth Qwen4 外，发布方普遍只给 BF16 分，跨模型拼接会混用协议。
 
-> 数据核对时间：2026-12-06。引擎与量化档更新很快，引用数字请以链接原文为准。
+> 数据核对时间：2026-12-20。引擎与量化档更新很快，引用数字请以链接原文为准。
 
 **姊妹基准仓：** [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
