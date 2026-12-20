@@ -57,7 +57,7 @@ C:/Users/chenhua/Desktop/llm-kill-zone/
     │   ├── model_family/data.json    四模型 + 派生模型
     │   ├── unsloth_compare/data.json 同源四模型
     │   ├── quant_orgs/data.json      16 家 × 19 项协议共同性
-    │   ├── provenance/data.json      19 组来源 / 447 数值 / 6 缺口
+    │   ├── provenance/data.json      22 组来源 / 462 数值 / 6 缺口
     │   ├── provenance/audit.json     逐项复核：exact/fixed/corrected/unverifiable/summary
     │   ├── matrix4d/data.json        60 档四维标签：模型 + L1 显存 + L2 量化 + L3 发布方/口径
     │   └── matrix4d/overview*.png    中英 × 明暗 4 张静态总览
@@ -77,7 +77,7 @@ C:/Users/chenhua/Desktop/llm-kill-zone/
 | `provenance/data.json` | `entries[]`（一组 = 一个发布方 + 一套协议 + 一张原始表）、`gaps[]` |
 | `provenance/audit.json` | `exact/fixed/corrected/unverifiable` 四组条目 + `summary` |
 
-**数字口径不要混淆**：`SOURCES.md` / `DATA-LEDGER.md` 的 **447** 是入库可核对数值数；`audit.json` 的 **452** 是独立复核比对次数（含新增 Qwen4 ISTA 面板 25 格）。两者不是同一个指标，不要互相覆盖。
+**数字口径不要混淆**：`SOURCES.md` / `DATA-LEDGER.md` 的 **462** 是入库可核对数值数；`audit.json` 的 **452** 是独立复核比对次数（含新增 Qwen4 ISTA 面板 25 格）。两者不是同一个指标，不要互相覆盖。
 
 ---
 
@@ -111,7 +111,7 @@ python tools/gen_png.py
 重跑后目标状态：
 
 ```text
-9 面板 / 76 版本行 / 60 档 / 19 组来源 / 447 台账数值 / 452 复核数值
+9 面板 / 76 版本行 / 60 档 / 22 组来源 / 462 台账数值 / 452 复核数值
 100 SVG + 100 PNG
 decision.html 4 模型 / 60 档 / 9 面板
 ```
