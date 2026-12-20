@@ -8,7 +8,7 @@
 
 ## 选型总览
 
-### 本地量化选型统一基线（三仓共用）
+### 本地量化选型统一基线（四仓共用：本仓 + qwen4 / nano / muse）
 
 > 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
 
@@ -18,7 +18,7 @@
   <img src="site/assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 算法（三仓统一、也是各仓全景图口径）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](site/assets/unified/local-quant/data.json)。
+> 算法（四仓统一、也是各仓全景图口径）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](site/assets/unified/local-quant/data.json)。
 
 
 
@@ -276,7 +276,7 @@ Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方�
 |---|---|
 | [`site/QUALITY_COMPARISON.md`](site/QUALITY_COMPARISON.md) / [EN](site/QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
 | [`site/BENCHMARK_MATRIX.md`](site/BENCHMARK_MATRIX.md) / [EN](site/BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
-| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：19 组数据、447 个可核对数值、6 项缺口说明 |
+| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：22 组数据、462 个可核对数值、6 项缺口说明 |
 | [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **权威数据总台账（单一文件）**：全部准确数值 + 每项官方出处 + 复核修正记录 + 在线站点同步清单；供外部 AI 直接核对使用 |
 | [`site/PROJECT-SUMMARY.md`](site/PROJECT-SUMMARY.md) | **项目总结**：定位、现状快照、核心结论、里程碑与已知缺口 |
 | [`site/AI-HANDOFF.md`](site/AI-HANDOFF.md) | **AI 交接文档**：硬规则、数据模型、重跑命令、常见任务 SOP、校验清单与历史坑 |
