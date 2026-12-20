@@ -32,6 +32,20 @@
 > **跨模型保真度口径不同，只判方向，不引用绝对分**。Flash-Next 最低档 66GB，24GB 单卡无法运行，柱高仅供参考。
 > 📊 **更细的分模型 / 分机构 / 分档位对比**：[在线基准分析站](https://models.specul.com/benchmark/) 提供 12 项基准的独立交互页与完整来源台账。
 
+### 开放模型官方分全景（10+ 模型，跨评测集情报参考）
+
+> 把 Muse Glimmer 1.5、Mistral 5 Nano / Flash、DeepSeek V4.1-Flash、Kimi K3.1 Pro、Amazon Ergo、腾讯 Hy4 等主要开放模型与本仓四款放在一起，一眼看清谁在哪些基准有分、谁高谁低。**这些分数来自不同发布方 / 推理档 / harness，不是同一把尺子，只作情报参考，不进估算线、不引用绝对分横向拍板**；空白=未公布，不编造。
+
+**[▶ 打开交互全景视图](site/open-models.html)**（模型 × 基准热力矩阵，可切归一化 / 原始分、可筛本仓模型、逐模型看来源与证据等级）：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/model_universe/matrix-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/model_universe/matrix.png">
+  <img alt="开放模型官方分全景：模型 × 基准热力矩阵" src="site/assets/model_universe/matrix.png">
+</picture>
+
+> 数据、来源 URL 与证据等级见 [model_universe/data.json](site/assets/model_universe/data.json)。严谨的同口径估算仍以本页 overview 与各单一基准图为准。
+
 ---
 
 ## 分层选型矩阵（先选模型）
@@ -367,6 +381,7 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 - 2026-12-06 新增 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` 四档实测（IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），在所有相关图表中用粉红色 `#d6336c` 与 Unsloth UD 橙色线区分；体积列按 On GPU 权重，n-gram 表单列为系统内存需求。
 - 2026-12-06 逐项复核全部 19 组数据源：16 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
 - 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
+- 2026-12-20 新增开放模型官方分全景：把 Muse Glimmer / Mistral Nano+Flash / DeepSeek V4.1-Flash / Kimi K3.1 Pro / Amazon Ergo / 腾讯 Hy4 等主要开放模型与本仓四款放在一张「模型 × 基准」热力矩阵，含交互视图 `open-models.html` 与中英明暗静态图。严格标注跨评测集/推理档/harness 不同，只作情报参考、不进估算线；空白=未公布不编造；证据等级🟢一手/🟡线索。生成器 `tools/gen_model_universe.py`，数据 `assets/model_universe/data.json`。
 - 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
 
 **无法补齐（已在台账记录原因）**
