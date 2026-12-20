@@ -18,7 +18,7 @@
   <img src="site/assets/unified/local-quant/unified-quant-light-en.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Method (shared by all three repos and their panorama charts): full score = geometric mean of 6 common AA v5.0.2 subtests (AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond), each normalized to best=100 - geometric mean penalizes weak spots, more comprehensive than a single composite; tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. Qwen3.8-27B is dragged down by TB-Science=0.5 (index 23.4) and has no per-tier table, shown as full baseline only. Every input has a citable source; est is directional, not measured. All six models' sizes and sources in [data.json](site/assets/unified/local-quant/data.json).
+> Method (shared by all four benchmark repos and their panorama charts): full score = geometric mean of 6 common AA v5.0.2 subtests (AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond), each normalized to best=100 - geometric mean penalizes weak spots, more comprehensive than a single composite; tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. Qwen3.8-27B is dragged down by TB-Science=0.5 (index 23.4) and has no per-tier table, shown as full baseline only. Every input has a citable source; est is directional, not measured. All six models' sizes and sources in [data.json](site/assets/unified/local-quant/data.json).
 
 
 
@@ -276,7 +276,7 @@ The "kill zone" is the region dominated on every axis by something smaller, fast
 |---|---|
 | [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
 | [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
-| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 19 source groups, 447 verifiable numbers, 6 documented gaps |
+| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 22 source groups, 462 verifiable numbers, 6 documented gaps |
 | [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **Authoritative data ledger (single file)**: every adopted number with its official source, audit corrections, and an online-site sync checklist — for direct AI cross-checking |
 | [`site/PROJECT-SUMMARY.md`](site/PROJECT-SUMMARY.md) | **Project summary** (Chinese): positioning, current snapshot, key conclusions, milestones and gaps |
 | [`site/AI-HANDOFF.md`](site/AI-HANDOFF.md) | **AI handoff** (Chinese): hard rules, data model, rerun commands, task SOPs, checks and historical traps |
