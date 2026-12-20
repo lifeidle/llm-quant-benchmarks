@@ -391,3 +391,5 @@ Only a tier-by-tier curve under the same model and the same protocol is a reliab
 3. Downstream benchmark scores for quantized tiers — apart from ISTA and Unsloth Qwen4, publishers generally publish BF16 only; cross-model splicing would mix protocols.
 
 > Data checked 2026-12-06. Engines and quantization tiers move quickly — always cite the linked original source.
+
+**Sister benchmark repos:** [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
