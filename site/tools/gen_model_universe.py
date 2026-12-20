@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 """生成开放模型官方分全景视图（数据内嵌、离线可用、明暗主题）。
 
-与严谨的『官方分 × 逐档保真度』估算图分开：本视图只展示各模型官方公布的分数，
-按证据等级与口径标注，只作情报参考，不进估算线。
+与严谨的『官方分 × 逐档保真度』估算图分开：本视图展示各模型官方公布的分数，
+按证据等级与口径标注，只作情报参考；仅标注为同名同协议的 Muse 5 项 / Nano 3 项进入估算图。
 """
 import json, io, os
 
@@ -82,7 +82,7 @@ footer{margin-top:22px;color:var(--muted);font-size:11.5px;border-top:1px solid 
       <span class="scale">低 <span class="ramp"></span> 高</span>
     </div>
     <div class="tblwrap"><table id="matrix"></table></div>
-    <p class="warn"><b>⚠ 诚实边界：</b>不同模型分数来自不同发布方、推理档（xhigh/max/high）与 harness，<b>不是同一把尺子</b>。本视图只作情报参考，不进估算线、不引用绝对分横向拍板。严谨的同口径估算见首页 overview 与各单一基准图。</p>
+    <p class="warn"><b>⚠ 诚实边界：</b>不同模型分数来自不同发布方、推理档（xhigh/max/high）与 harness，<b>不是同一把尺子</b>。本视图只作情报参考、不引用绝对分横向拍板。例外：Muse 的 tb/ds/fc/brief/auto（5 项）与 Nano 的 tb/fc/auto（3 项）为同名同协议，已以虚线进入「按基准看估算性能」图（保真度取 Unsloth Top-1）。严谨的同口径估算仍以首页 overview 与各单一基准图为准。</p>
   </div>
 
   <div class="card">
@@ -205,8 +205,8 @@ def matrix_svg(lang, dark):
     cell_w = (W - label_w - 30) / len(static_bm)
     H = head_h + len(MODELS) * row_h + 58
     title = '开放模型官方分全景 · 模型 × 基准热力矩阵' if lang == 'zh' else 'Open-model official scores · model x benchmark heatmap'
-    sub = ('颜色越深=相对同列最强越接近；空白=未公布；跨评测集仅情报参考，不进估算线' if lang == 'zh'
-           else 'Darker = closer to column best; blank = not published; cross-protocol, reference only')
+    sub = ('颜色越深=相对同列最强越接近；空白=未公布；跨评测集仅情报参考（仅同名同协议项进入估算图）' if lang == 'zh'
+           else 'Darker = closer to column best; blank = not published; cross-protocol except aligned items in estimates')
     h = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(title)}">',
          f'<rect width="{W}" height="{H}" fill="{bg}"/>',
          f'<text x="28" y="38" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="700" fill="{fg}">{esc(title)}</text>',
