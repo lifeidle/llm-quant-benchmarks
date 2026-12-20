@@ -133,6 +133,11 @@ estimated = base index × fidelity / 100
 
 **这比「Top-1 × 官方分」更接近能力保留**，因为保真度用的是下游任务保持率而非 token 一致率。但仍是跨口径拼接：保真度来自各机构自己的面板，没有一个面板覆盖全部四个模型。因此图上写明「只判方向不引用绝对分」。
 
+**2026-12-20 扩展（新模型以虚线进入）：**
+
+- 新增 Muse Glimmer 1.5-30B 与 Mistral 5 Nano 95B，只取同名同协议的官方分：Muse 为 Meta 官方同协议表 5 项（tb / ds / fc / brief / auto；chart、video 口径不同，其余未公布），Nano 为 AA v5.0.2 官方表 3 项（tb / fc / auto；brief 为百分制非 Elo）。其余基准留空不补，仍只有原四模型。
+- 两模型无逐档下游基准保持率文本表，保真度改用 Unsloth UD 的 **Top-1 一致率**（Muse 13 档 vs BF16；Nano 6 档 vs UD-Q8_K_XL 无损），取自 `assets/unified/local-quant/data.json`；它是 token 级一致率而非下游任务保持率，与四模型的保真度不同层，故单基准图用**虚线**并在图例标注 †，汇总总览另列「部分覆盖」与共同 3 项（tb / fc / auto）均值，不与原四模型 12 项全量均值直接比较。
+
 GPQA 是唯一同时有官方分与量化实测的基准，但官方 GPQA 与 ISTA GPQA-D 题目子集不同，两图分开读、不相除。
 
 ---
