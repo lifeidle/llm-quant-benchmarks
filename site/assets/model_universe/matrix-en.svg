@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 550" width="1240" height="550" role="img" aria-label="Open-model official scores · model x benchmark heatmap">
 <rect width="1240" height="550" fill="#ffffff"/>
 <text x="28" y="38" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="700" fill="#1f2328">Open-model official scores · model x benchmark heatmap</text>
-<text x="28" y="63" font-family="system-ui,sans-serif" font-size="12.5" fill="#656d76">Darker = closer to column best; blank = not published; cross-protocol, reference only</text>
+<text x="28" y="63" font-family="system-ui,sans-serif" font-size="12.5" fill="#656d76">Darker = closer to column best; blank = not published; cross-protocol except aligned items in estimates</text>
 <text x="28" y="88" font-family="system-ui,sans-serif" font-size="11" fill="#656d76">Low</text>
 <rect x="56" y="79" width="13" height="11" fill="#2563eb" fill-opacity="0.10"/>
 <rect x="69" y="79" width="13" height="11" fill="#2563eb" fill-opacity="0.16"/>
