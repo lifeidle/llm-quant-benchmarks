@@ -134,7 +134,7 @@ decision.html 4 模型 / 60 档 / 9 面板
 - `benchmark-matrix.html` 用 `r.color || PAL[...]`。
 - `tools/test-explorer-template.html` 用 `l.color || CMAP[...]`。
 - `gen_benchmark_est.py` 按「模型 × 面板」分线，再用档位颜色；不能把两个机构合并成一条线。
-- `gen_overview.py` 当前是 **5 系列**：四原模型 + 粉红 Qwen4 ISTA GSQ-RCO；图例分两行，避免拥挤。
+- `gen_overview.py` 目前是 **7 系列**：四原模型 + 粉红 Qwen4 ISTA GSQ-RCO + Muse / Nano（仅同名同协议项，部分覆盖）；图例 4 列 × 2 行；新模型用虚线 / † 标识 Top-1 保真度（见 METHODS 第六节）。
 
 ---
 
