@@ -391,3 +391,5 @@ KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / �
 3. 量化档位的下游任务基准分 — 除 ISTA 与 Unsloth Qwen4 外，发布方普遍只给 BF16 分，跨模型拼接会混用协议。
 
 > 数据核对时间：2026-12-06。引擎与量化档更新很快，引用数字请以链接原文为准。
+
+**姊妹基准仓：** [qwen4-35b-a3b-benchmarks](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks) · [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
