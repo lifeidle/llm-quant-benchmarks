@@ -1,180 +1,210 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1060" width="1320" height="1060" role="img" aria-label="Four models + Qwen4 ISTA GSQ · 12-benchmark selection overview">
-<rect width="1320" height="1060" fill="#ffffff"/>
-<text x="78" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#1f2328">Four models + Qwen4 ISTA GSQ · 12-benchmark selection overview</text>
-<text x="78" y="58" font-family="system-ui,sans-serif" font-size="12.5" fill="#656d76">Best official score per benchmark = 100; bar = estimated attainment of the series’ best 24GB tier; pink = new ISTA GSQ-RCO</text>
-<text x="78" y="82" font-family="system-ui,sans-serif" font-size="11.5" fill="#cf222e">Estimated only: fidelity comes from each publisher’s own panel, so protocols differ — directional screening only</text>
-<text x="78" y="106" font-family="system-ui,sans-serif" font-size="11" fill="#656d76">Flash-Next ships only 66GB+ tiers — no 24GB build; bars are indicative only, not runnable on a single 24GB card</text>
-<line x1="78" y1="660.0" x2="1292" y2="660.0" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="664.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">0</text>
-<line x1="78" y1="563.3" x2="1292" y2="563.3" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="567.3" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">20</text>
-<line x1="78" y1="466.5" x2="1292" y2="466.5" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="470.5" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">40</text>
-<line x1="78" y1="369.8" x2="1292" y2="369.8" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="373.8" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">60</text>
-<line x1="78" y1="273.1" x2="1292" y2="273.1" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="277.1" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">80</text>
-<line x1="78" y1="176.4" x2="1292" y2="176.4" stroke="#e6e8eb" stroke-width="1"/>
-<text x="70" y="180.4" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">100</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1180" width="1440" height="1180" role="img" aria-label="Six models · 12-benchmark selection overview">
+<rect width="1440" height="1180" fill="#ffffff"/>
+<text x="78" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" fill="#1f2328">Six models · 12-benchmark selection overview</text>
+<text x="78" y="58" font-family="system-ui,sans-serif" font-size="13" fill="#656d76">Best official score per benchmark = 100; bar = estimated attainment of the best tier within 24GB (official x fidelity); Muse 5 / Nano 3 aligned items, gaps left blank</text>
+<text x="78" y="78" font-family="system-ui,sans-serif" font-size="11.5" fill="#cf222e">Estimated only: fidelity comes from each publisher’s own panel; Muse / Nano use Unsloth Top-1 (a different layer from the four models’ downstream retention) — directional only</text>
+<text x="78" y="97" font-family="system-ui,sans-serif" font-size="11" fill="#656d76">Flash-Next starts at 66GB+ and Nano at 26.8GB — both over 24GB; bars are indicative only, not runnable on a single 24GB card</text>
+<text x="78" y="113" font-family="system-ui,sans-serif" font-size="10.5" fill="#656d76">Elo normalized proportionally; different scale from percentages</text>
+<line x1="78" y1="664.0" x2="1414" y2="664.0" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="668.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">0</text>
+<line x1="78" y1="565.8" x2="1414" y2="565.8" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="569.8" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">20</text>
+<line x1="78" y1="467.6" x2="1414" y2="467.6" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="471.6" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">40</text>
+<line x1="78" y1="369.5" x2="1414" y2="369.5" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="373.5" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">60</text>
+<line x1="78" y1="271.3" x2="1414" y2="271.3" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="275.3" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">80</text>
+<line x1="78" y1="173.1" x2="1414" y2="173.1" stroke="#e6e8eb" stroke-width="1"/>
+<text x="70" y="177.1" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end">100</text>
 <text x="18" y="394.0" font-family="system-ui,sans-serif" font-size="12" fill="#656d76" text-anchor="middle" transform="rotate(-90 18 394.0)">% of best official score</text>
-<rect x="84.1" y="236.7" width="13.2" height="423.3" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Terminal Bench 4.1 / 87.5</title></rect>
-<text x="90.6" y="232.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">88</text>
-<rect x="99.8" y="238.0" width="13.2" height="422.0" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Terminal Bench 4.1 / 87.3</title></rect>
-<text x="106.3" y="225.0" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">87</text>
-<rect x="115.4" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Terminal Bench 4.1 / 95.6</title></rect>
-<text x="122.0" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="131.1" y="547.4" width="13.2" height="112.6" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Terminal Bench 4.1 / 23.3</title></rect>
-<text x="137.7" y="534.4" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">23</text>
-<rect x="146.8" y="547.0" width="13.2" height="113.0" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Terminal Bench 4.1 / 23.4</title></rect>
-<text x="153.4" y="543.0" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">23</text>
-<text x="128.6" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 128.6 676.0)">Terminal Bench 4</text>
-<rect x="185.2" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / DeepSWE v1.1 / 99.9</title></rect>
-<text x="191.8" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="200.9" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / DeepSWE v1.1 / 99.6</title></rect>
-<text x="207.5" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="216.6" y="220.9" width="13.2" height="439.1" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / DeepSWE v1.1 / 90.8</title></rect>
-<text x="223.2" y="216.9" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">91</text>
-<rect x="232.3" y="327.7" width="13.2" height="332.3" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / DeepSWE v1.1 / 68.7</title></rect>
-<text x="238.9" y="314.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">69</text>
-<rect x="248.0" y="279.1" width="13.2" height="380.9" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / DeepSWE v1.1 / 78.8</title></rect>
-<text x="254.5" y="275.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">79</text>
-<text x="229.8" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 229.8 676.0)">DeepSWE v1.1</text>
-<rect x="286.4" y="373.0" width="13.2" height="287.0" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / FrontierCode 2.0 / 59.4</title></rect>
-<text x="293.0" y="369.0" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">59</text>
-<rect x="302.1" y="373.8" width="13.2" height="286.2" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / FrontierCode 2.0 / 59.2</title></rect>
-<text x="308.7" y="360.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">59</text>
-<rect x="317.8" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / FrontierCode 2.0 / 95.6</title></rect>
-<text x="324.3" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="333.4" y="392.4" width="13.2" height="267.6" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / FrontierCode 2.0 / 55.3</title></rect>
-<text x="340.0" y="379.4" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">55</text>
-<rect x="349.1" y="387.9" width="13.2" height="272.1" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / FrontierCode 2.0 / 56.3</title></rect>
-<text x="355.7" y="383.9" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">56</text>
-<text x="330.9" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 330.9 676.0)">FrontierCode 2.0</text>
-<rect x="387.6" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / NL2Repo / 99.9</title></rect>
-<text x="394.1" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="403.3" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / NL2Repo / 99.6</title></rect>
-<text x="409.8" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="418.9" y="229.9" width="13.2" height="430.1" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / NL2Repo / 88.9</title></rect>
-<text x="425.5" y="225.9" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">89</text>
-<rect x="434.6" y="261.8" width="13.2" height="398.2" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / NL2Repo / 82.3</title></rect>
-<text x="441.2" y="248.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">82</text>
-<rect x="450.3" y="265.1" width="13.2" height="394.9" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / NL2Repo / 81.7</title></rect>
-<text x="456.9" y="261.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">82</text>
-<text x="432.1" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 432.1 676.0)">NL2Repo</text>
-<rect x="488.7" y="192.7" width="13.2" height="467.3" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / APEX Agents 1.1 / 96.6</title></rect>
-<text x="495.3" y="188.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">97</text>
-<rect x="504.4" y="194.1" width="13.2" height="465.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / APEX Agents 1.1 / 96.3</title></rect>
-<text x="511.0" y="181.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">96</text>
-<rect x="520.1" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / APEX Agents 1.1 / 95.6</title></rect>
-<text x="526.7" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="535.8" y="281.1" width="13.2" height="378.9" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / APEX Agents 1.1 / 78.4</title></rect>
-<text x="542.4" y="268.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">78</text>
-<rect x="551.5" y="252.4" width="13.2" height="407.6" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / APEX Agents 1.1 / 84.3</title></rect>
-<text x="558.0" y="248.4" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">84</text>
-<text x="533.2" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 533.2 676.0)">APEX Agents 1.1</text>
-<rect x="589.9" y="185.7" width="13.2" height="474.3" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Work360 / 98.1</title></rect>
-<text x="596.5" y="181.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">98</text>
-<rect x="605.6" y="187.1" width="13.2" height="472.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Work360 / 97.8</title></rect>
-<text x="612.2" y="174.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">98</text>
-<rect x="621.3" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Work360 / 95.6</title></rect>
-<text x="627.8" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="636.9" y="246.9" width="13.2" height="413.1" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Work360 / 85.4</title></rect>
-<text x="643.5" y="233.9" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">85</text>
-<rect x="652.6" y="320.2" width="13.2" height="339.8" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Work360 / 70.3</title></rect>
-<text x="659.2" y="316.2" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">70</text>
-<text x="634.4" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 634.4 676.0)">Work360</text>
-<rect x="691.1" y="201.8" width="13.2" height="458.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / AA-Briefcase (Elo) / 94.7</title></rect>
-<text x="697.6" y="197.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">95</text>
-<rect x="706.8" y="203.2" width="13.2" height="456.8" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / AA-Briefcase (Elo) / 94.5</title></rect>
-<text x="713.3" y="190.2" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">94</text>
-<rect x="722.4" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / AA-Briefcase (Elo) / 95.6</title></rect>
-<text x="729.0" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="738.1" y="228.0" width="13.2" height="432.0" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / AA-Briefcase (Elo) / 89.3</title></rect>
-<text x="744.7" y="215.0" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">89</text>
-<rect x="753.8" y="266.3" width="13.2" height="393.7" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / AA-Briefcase (Elo) / 81.4</title></rect>
-<text x="760.4" y="262.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">81</text>
-<text x="735.6" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 735.6 676.0)">AA-Briefcase (El</text>
-<rect x="792.2" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / AutomationBench-AA / 99.9</title></rect>
-<text x="798.8" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="807.9" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / AutomationBench-AA / 99.6</title></rect>
-<text x="814.5" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="823.6" y="213.7" width="13.2" height="446.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / AutomationBench-AA / 92.3</title></rect>
-<text x="830.2" y="209.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">92</text>
-<rect x="839.3" y="254.9" width="13.2" height="405.1" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / AutomationBench-AA / 83.8</title></rect>
-<text x="845.9" y="241.9" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">84</text>
-<rect x="855.0" y="307.4" width="13.2" height="352.6" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / AutomationBench-AA / 72.9</title></rect>
-<text x="861.5" y="303.4" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">73</text>
-<text x="836.8" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 836.8 676.0)">AutomationBench-</text>
-<rect x="893.4" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / HealthBench Pro / 99.9</title></rect>
-<text x="900.0" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="909.1" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / HealthBench Pro / 99.6</title></rect>
-<text x="915.7" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="924.8" y="320.6" width="13.2" height="339.4" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / HealthBench Pro / 70.2</title></rect>
-<text x="931.3" y="316.6" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">70</text>
-<rect x="940.4" y="354.1" width="13.2" height="305.9" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / HealthBench Pro / 63.3</title></rect>
-<text x="947.0" y="341.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">63</text>
-<rect x="956.1" y="189.1" width="13.2" height="470.9" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / HealthBench Pro / 97.4</title></rect>
-<text x="962.7" y="185.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">97</text>
-<text x="937.9" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 937.9 676.0)">HealthBench Pro</text>
-<rect x="994.6" y="202.1" width="13.2" height="457.9" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / GPQA / 94.7</title></rect>
-<text x="1001.1" y="198.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">95</text>
-<rect x="1010.3" y="203.5" width="13.2" height="456.5" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / GPQA / 94.4</title></rect>
-<text x="1016.8" y="190.5" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">94</text>
-<rect x="1025.9" y="197.7" width="13.2" height="462.3" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / GPQA / 95.6</title></rect>
-<text x="1032.5" y="193.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">96</text>
-<rect x="1041.6" y="186.6" width="13.2" height="473.4" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / GPQA / 97.9</title></rect>
-<text x="1048.2" y="173.6" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">98</text>
-<rect x="1057.3" y="197.1" width="13.2" height="462.9" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / GPQA / 95.7</title></rect>
-<text x="1063.9" y="193.1" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">96</text>
-<text x="1039.1" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1039.1 676.0)">GPQA</text>
-<rect x="1095.7" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Chartography / 99.9</title></rect>
-<text x="1102.3" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="1111.4" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Chartography / 99.6</title></rect>
-<text x="1118.0" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="1127.1" y="251.0" width="13.2" height="409.0" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Chartography / 84.6</title></rect>
-<text x="1133.7" y="247.0" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">85</text>
-<rect x="1142.8" y="173.4" width="13.2" height="486.6" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Chartography / 100.6</title></rect>
-<text x="1149.4" y="160.4" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">101</text>
-<rect x="1158.5" y="271.7" width="13.2" height="388.3" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Chartography / 80.3</title></rect>
-<text x="1165.0" y="267.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">80</text>
-<text x="1140.2" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1140.2 676.0)">Chartography</text>
-<rect x="1196.9" y="176.8" width="13.2" height="483.2" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / VideoIndex / 99.9</title></rect>
-<text x="1203.5" y="172.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#e8590c" text-anchor="middle">100</text>
-<rect x="1212.6" y="178.3" width="13.2" height="481.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / VideoIndex / 99.6</title></rect>
-<text x="1219.2" y="165.3" font-family="system-ui,sans-serif" font-size="8.5" fill="#d6336c" text-anchor="middle">100</text>
-<rect x="1228.3" y="210.8" width="13.2" height="449.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / VideoIndex / 92.9</title></rect>
-<text x="1234.8" y="206.8" font-family="system-ui,sans-serif" font-size="8.5" fill="#7048e8" text-anchor="middle">93</text>
-<rect x="1243.9" y="182.6" width="13.2" height="477.4" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / VideoIndex / 98.7</title></rect>
-<text x="1250.5" y="169.6" font-family="system-ui,sans-serif" font-size="8.5" fill="#1c7ed6" text-anchor="middle">99</text>
-<rect x="1259.6" y="253.7" width="13.2" height="406.3" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / VideoIndex / 84.0</title></rect>
-<text x="1266.2" y="249.7" font-family="system-ui,sans-serif" font-size="8.5" fill="#2f9e44" text-anchor="middle">84</text>
-<text x="1241.4" y="676.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1241.4 676.0)">VideoIndex</text>
-<text x="78" y="760" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2328">Average attainment</text>
-<text x="78" y="797" font-family="system-ui,sans-serif" font-size="12" fill="#e8590c">Qwen4 35B</text>
-<rect x="208" y="786" width="914.0" height="15" fill="#f6f8fa" rx="3"/>
-<rect x="208" y="786" width="782.7" height="15" fill="#e8590c" opacity="0.9" rx="3"/>
-<text x="998.7" y="798" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#e8590c">94.2</text>
-<text x="78" y="823" font-family="system-ui,sans-serif" font-size="12" fill="#d6336c">Qwen4 ISTA</text>
-<rect x="208" y="812" width="914.0" height="15" fill="#f6f8fa" rx="3"/>
-<rect x="208" y="812" width="780.3" height="15" fill="#d6336c" opacity="0.9" rx="3"/>
-<text x="996.3" y="824" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d6336c">93.9</text>
-<text x="78" y="849" font-family="system-ui,sans-serif" font-size="12" fill="#7048e8">Flash-Next</text>
-<rect x="208" y="838" width="914.0" height="15" fill="#f6f8fa" rx="3"/>
-<rect x="208" y="838" width="756.9" height="15" fill="#7048e8" opacity="0.9" rx="3"/>
-<text x="972.9" y="850" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#7048e8">91.1</text>
-<text x="78" y="875" font-family="system-ui,sans-serif" font-size="12" fill="#1c7ed6">Qwen3.8 27B</text>
-<rect x="208" y="864" width="914.0" height="15" fill="#f6f8fa" rx="3"/>
-<rect x="208" y="864" width="641.9" height="15" fill="#1c7ed6" opacity="0.9" rx="3"/>
-<text x="857.9" y="876" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1c7ed6">77.2</text>
-<text x="78" y="901" font-family="system-ui,sans-serif" font-size="12" fill="#2f9e44">Inkling Mini</text>
-<rect x="208" y="890" width="914.0" height="15" fill="#f6f8fa" rx="3"/>
-<rect x="208" y="890" width="627.5" height="15" fill="#2f9e44" opacity="0.9" rx="3"/>
-<text x="843.5" y="902" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2f9e44">75.5</text>
-<text x="78" y="992" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#656d76">Representative tier (best within 24GB)</text>
-<text x="268" y="992" font-family="system-ui,sans-serif" font-size="10" fill="#e8590c">● Qwen4 35B: UD-IQ4_XS 20.5GB</text>
-<text x="668" y="992" font-family="system-ui,sans-serif" font-size="10" fill="#d6336c">● Qwen4 ISTA: GSQ-RCO IQ3_XXS 14.03GB</text>
-<text x="1068" y="992" font-family="system-ui,sans-serif" font-size="10" fill="#7048e8">● Flash-Next: GSQ Q2_0 66.4GB (over 24GB)</text>
-<text x="268" y="1012" font-family="system-ui,sans-serif" font-size="10" fill="#1c7ed6">● Qwen3.8 27B: UD-Q6_K_M 23.1GB</text>
-<text x="668" y="1012" font-family="system-ui,sans-serif" font-size="10" fill="#2f9e44">● Inkling Mini: LAMQ 12.8GB 12.74GB</text>
-<text x="78" y="1044" font-family="system-ui,sans-serif" font-size="10" fill="#8c959f">github.com/lifeidle/llm-quant-benchmarks · estimated = official x fidelity · data checked 2026-12-06</text>
+<rect x="86.9" y="366.1" width="10.9" height="297.9" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Terminal Bench 4.1 / 60.7</title></rect>
+<text x="92.4" y="362.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">61</text>
+<rect x="99.8" y="367.0" width="10.9" height="297.0" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Terminal Bench 4.1 / 60.5</title></rect>
+<text x="105.3" y="354.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">61</text>
+<rect x="112.7" y="338.6" width="10.9" height="325.4" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Terminal Bench 4.1 / 66.3</title></rect>
+<text x="118.2" y="334.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">66</text>
+<rect x="125.7" y="584.7" width="10.9" height="79.3" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Terminal Bench 4.1 / 16.1</title></rect>
+<text x="131.1" y="571.7" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">16</text>
+<rect x="138.6" y="584.4" width="10.9" height="79.6" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Terminal Bench 4.1 / 16.2</title></rect>
+<text x="144.0" y="580.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">16</text>
+<rect x="151.5" y="185.4" width="10.9" height="478.6" fill="#0ca678" opacity="0.94" rx="2"><title>Muse Glimmer 1.5-30B / Terminal Bench 4.1 / 97.5</title></rect>
+<text x="156.9" y="172.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#0ca678" text-anchor="middle">97</text>
+<rect x="164.4" y="286.4" width="10.9" height="377.6" fill="#e03131" opacity="0.62" rx="2"><title>Mistral 5 Nano 95B / Terminal Bench 4.1 / 76.9</title></rect>
+<text x="169.8" y="282.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#e03131" text-anchor="middle">77</text>
+<text x="133.7" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 133.7 682.0)">Terminal Bench 4</text>
+<rect x="198.2" y="255.0" width="10.9" height="409.0" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / DeepSWE v1.1 / 83.3</title></rect>
+<text x="203.7" y="251.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">83</text>
+<rect x="211.2" y="256.2" width="10.9" height="407.8" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / DeepSWE v1.1 / 83.1</title></rect>
+<text x="216.6" y="243.2" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">83</text>
+<rect x="224.1" y="292.3" width="10.9" height="371.7" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / DeepSWE v1.1 / 75.7</title></rect>
+<text x="229.5" y="288.3" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">76</text>
+<rect x="237.0" y="382.7" width="10.9" height="281.3" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / DeepSWE v1.1 / 57.3</title></rect>
+<text x="242.4" y="369.7" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">57</text>
+<rect x="249.9" y="341.5" width="10.9" height="322.5" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / DeepSWE v1.1 / 65.7</title></rect>
+<text x="255.4" y="337.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">66</text>
+<rect x="262.8" y="185.4" width="10.9" height="478.6" fill="#0ca678" opacity="0.94" rx="2"><title>Muse Glimmer 1.5-30B / DeepSWE v1.1 / 97.5</title></rect>
+<text x="268.3" y="172.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#0ca678" text-anchor="middle">97</text>
+<text x="245.0" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 245.0 682.0)">DeepSWE v1.1</text>
+<rect x="309.6" y="384.0" width="10.9" height="280.0" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / FrontierCode 2.0 / 57.0</title></rect>
+<text x="315.0" y="380.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">57</text>
+<rect x="322.5" y="384.9" width="10.9" height="279.1" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / FrontierCode 2.0 / 56.9</title></rect>
+<text x="327.9" y="371.9" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">57</text>
+<rect x="335.4" y="213.1" width="10.9" height="450.9" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / FrontierCode 2.0 / 91.9</title></rect>
+<text x="340.9" y="209.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">92</text>
+<rect x="348.3" y="403.0" width="10.9" height="261.0" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / FrontierCode 2.0 / 53.2</title></rect>
+<text x="353.8" y="390.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">53</text>
+<rect x="361.2" y="398.5" width="10.9" height="265.5" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / FrontierCode 2.0 / 54.1</title></rect>
+<text x="366.7" y="394.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">54</text>
+<rect x="374.1" y="219.4" width="10.9" height="444.6" fill="#0ca678" opacity="0.94" rx="2"><title>Muse Glimmer 1.5-30B / FrontierCode 2.0 / 90.6</title></rect>
+<text x="379.6" y="206.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#0ca678" text-anchor="middle">91</text>
+<rect x="387.1" y="262.2" width="10.9" height="401.8" fill="#e03131" opacity="0.62" rx="2"><title>Mistral 5 Nano 95B / FrontierCode 2.0 / 81.8</title></rect>
+<text x="392.5" y="258.2" font-family="system-ui,sans-serif" font-size="7.6" fill="#e03131" text-anchor="middle">82</text>
+<text x="356.3" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 356.3 682.0)">FrontierCode 2.0</text>
+<rect x="420.9" y="173.6" width="10.9" height="490.4" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / NL2Repo / 99.9</title></rect>
+<text x="426.4" y="169.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">100</text>
+<rect x="433.8" y="175.1" width="10.9" height="488.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / NL2Repo / 99.6</title></rect>
+<text x="439.3" y="162.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">100</text>
+<rect x="446.7" y="227.5" width="10.9" height="436.5" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / NL2Repo / 88.9</title></rect>
+<text x="452.2" y="223.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">89</text>
+<rect x="459.7" y="259.9" width="10.9" height="404.1" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / NL2Repo / 82.3</title></rect>
+<text x="465.1" y="246.9" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">82</text>
+<rect x="472.6" y="263.2" width="10.9" height="400.8" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / NL2Repo / 81.7</title></rect>
+<text x="478.0" y="259.2" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">82</text>
+<text x="467.7" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 467.7 682.0)">NL2Repo</text>
+<rect x="532.2" y="189.7" width="10.9" height="474.3" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / APEX Agents 1.1 / 96.6</title></rect>
+<text x="537.7" y="185.7" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">97</text>
+<rect x="545.2" y="191.1" width="10.9" height="472.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / APEX Agents 1.1 / 96.3</title></rect>
+<text x="550.6" y="178.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">96</text>
+<rect x="558.1" y="194.8" width="10.9" height="469.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / APEX Agents 1.1 / 95.6</title></rect>
+<text x="563.5" y="190.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">96</text>
+<rect x="571.0" y="279.4" width="10.9" height="384.6" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / APEX Agents 1.1 / 78.4</title></rect>
+<text x="576.4" y="266.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">78</text>
+<rect x="583.9" y="250.3" width="10.9" height="413.7" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / APEX Agents 1.1 / 84.3</title></rect>
+<text x="589.4" y="246.3" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">84</text>
+<text x="579.0" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 579.0 682.0)">APEX Agents 1.1</text>
+<rect x="643.6" y="182.6" width="10.9" height="481.4" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Work360 / 98.1</title></rect>
+<text x="649.0" y="178.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">98</text>
+<rect x="656.5" y="184.0" width="10.9" height="480.0" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Work360 / 97.8</title></rect>
+<text x="661.9" y="171.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">98</text>
+<rect x="669.4" y="194.8" width="10.9" height="469.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Work360 / 95.6</title></rect>
+<text x="674.9" y="190.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">96</text>
+<rect x="682.3" y="244.6" width="10.9" height="419.4" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Work360 / 85.4</title></rect>
+<text x="687.8" y="231.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">85</text>
+<rect x="695.2" y="319.1" width="10.9" height="344.9" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Work360 / 70.3</title></rect>
+<text x="700.7" y="315.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">70</text>
+<text x="690.3" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 690.3 682.0)">Work360</text>
+<rect x="754.9" y="198.9" width="10.9" height="465.1" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / AA-Briefcase (Elo) / 94.7</title></rect>
+<text x="760.4" y="194.9" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">95</text>
+<rect x="767.8" y="200.3" width="10.9" height="463.7" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / AA-Briefcase (Elo) / 94.5</title></rect>
+<text x="773.3" y="187.3" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">94</text>
+<rect x="780.7" y="194.8" width="10.9" height="469.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / AA-Briefcase (Elo) / 95.6</title></rect>
+<text x="786.2" y="190.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">96</text>
+<rect x="793.7" y="225.5" width="10.9" height="438.5" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / AA-Briefcase (Elo) / 89.3</title></rect>
+<text x="799.1" y="212.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">89</text>
+<rect x="806.6" y="264.4" width="10.9" height="399.6" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / AA-Briefcase (Elo) / 81.4</title></rect>
+<text x="812.0" y="260.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">81</text>
+<rect x="819.5" y="191.5" width="10.9" height="472.5" fill="#0ca678" opacity="0.94" rx="2"><title>Muse Glimmer 1.5-30B / AA-Briefcase (Elo) / 96.2</title></rect>
+<text x="824.9" y="178.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#0ca678" text-anchor="middle">96</text>
+<text x="801.7" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 801.7 682.0)">AA-Briefcase (El</text>
+<rect x="866.2" y="259.5" width="10.9" height="404.5" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / AutomationBench-AA / 82.4</title></rect>
+<text x="871.7" y="255.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">82</text>
+<rect x="879.2" y="260.7" width="10.9" height="403.3" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / AutomationBench-AA / 82.1</title></rect>
+<text x="884.6" y="247.7" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">82</text>
+<rect x="892.1" y="290.4" width="10.9" height="373.6" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / AutomationBench-AA / 76.1</title></rect>
+<text x="897.5" y="286.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">76</text>
+<rect x="905.0" y="324.8" width="10.9" height="339.2" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / AutomationBench-AA / 69.1</title></rect>
+<text x="910.4" y="311.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">69</text>
+<rect x="917.9" y="368.8" width="10.9" height="295.2" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / AutomationBench-AA / 60.1</title></rect>
+<text x="923.4" y="364.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">60</text>
+<rect x="930.8" y="220.9" width="10.9" height="443.1" fill="#0ca678" opacity="0.94" rx="2"><title>Muse Glimmer 1.5-30B / AutomationBench-AA / 90.3</title></rect>
+<text x="936.3" y="207.9" font-family="system-ui,sans-serif" font-size="7.6" fill="#0ca678" text-anchor="middle">90</text>
+<rect x="943.7" y="262.2" width="10.9" height="401.8" fill="#e03131" opacity="0.62" rx="2"><title>Mistral 5 Nano 95B / AutomationBench-AA / 81.8</title></rect>
+<text x="949.2" y="258.2" font-family="system-ui,sans-serif" font-size="7.6" fill="#e03131" text-anchor="middle">82</text>
+<text x="913.0" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 913.0 682.0)">AutomationBench-</text>
+<rect x="977.6" y="173.6" width="10.9" height="490.4" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / HealthBench Pro / 99.9</title></rect>
+<text x="983.0" y="169.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">100</text>
+<rect x="990.5" y="175.1" width="10.9" height="488.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / HealthBench Pro / 99.6</title></rect>
+<text x="995.9" y="162.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">100</text>
+<rect x="1003.4" y="319.5" width="10.9" height="344.5" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / HealthBench Pro / 70.2</title></rect>
+<text x="1008.9" y="315.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">70</text>
+<rect x="1016.3" y="353.5" width="10.9" height="310.5" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / HealthBench Pro / 63.3</title></rect>
+<text x="1021.8" y="340.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">63</text>
+<rect x="1029.2" y="186.0" width="10.9" height="478.0" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / HealthBench Pro / 97.4</title></rect>
+<text x="1034.7" y="182.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">97</text>
+<text x="1024.3" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1024.3 682.0)">HealthBench Pro</text>
+<rect x="1088.9" y="199.3" width="10.9" height="464.7" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / GPQA / 94.7</title></rect>
+<text x="1094.4" y="195.3" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">95</text>
+<rect x="1101.8" y="200.6" width="10.9" height="463.4" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / GPQA / 94.4</title></rect>
+<text x="1107.3" y="187.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">94</text>
+<rect x="1114.7" y="194.8" width="10.9" height="469.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / GPQA / 95.6</title></rect>
+<text x="1120.2" y="190.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">96</text>
+<rect x="1127.7" y="183.5" width="10.9" height="480.5" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / GPQA / 97.9</title></rect>
+<text x="1133.1" y="170.5" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">98</text>
+<rect x="1140.6" y="194.2" width="10.9" height="469.8" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / GPQA / 95.7</title></rect>
+<text x="1146.0" y="190.2" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">96</text>
+<text x="1135.7" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1135.7 682.0)">GPQA</text>
+<rect x="1200.2" y="173.6" width="10.9" height="490.4" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / Chartography / 99.9</title></rect>
+<text x="1205.7" y="169.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">100</text>
+<rect x="1213.2" y="175.1" width="10.9" height="488.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / Chartography / 99.6</title></rect>
+<text x="1218.6" y="162.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">100</text>
+<rect x="1226.1" y="248.8" width="10.9" height="415.2" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / Chartography / 84.6</title></rect>
+<text x="1231.5" y="244.8" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">85</text>
+<rect x="1239.0" y="170.0" width="10.9" height="494.0" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / Chartography / 100.6</title></rect>
+<text x="1244.4" y="157.0" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">101</text>
+<rect x="1251.9" y="269.9" width="10.9" height="394.1" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / Chartography / 80.3</title></rect>
+<text x="1257.4" y="265.9" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">80</text>
+<text x="1247.0" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1247.0 682.0)">Chartography</text>
+<rect x="1311.6" y="173.6" width="10.9" height="490.4" fill="#e8590c" opacity="0.94" rx="2"><title>Qwen4-35B-A3B / VideoIndex / 99.9</title></rect>
+<text x="1317.0" y="169.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#e8590c" text-anchor="middle">100</text>
+<rect x="1324.5" y="175.1" width="10.9" height="488.9" fill="#d6336c" opacity="0.94" rx="2"><title>Qwen4-ISTA-GSQ / VideoIndex / 99.6</title></rect>
+<text x="1329.9" y="162.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#d6336c" text-anchor="middle">100</text>
+<rect x="1337.4" y="208.1" width="10.9" height="455.9" fill="#7048e8" opacity="0.62" rx="2"><title>Qwen3.8-Flash-Next / VideoIndex / 92.9</title></rect>
+<text x="1342.9" y="204.1" font-family="system-ui,sans-serif" font-size="7.6" fill="#7048e8" text-anchor="middle">93</text>
+<rect x="1350.3" y="179.4" width="10.9" height="484.6" fill="#1c7ed6" opacity="0.94" rx="2"><title>Qwen3.8-27B / VideoIndex / 98.7</title></rect>
+<text x="1355.8" y="166.4" font-family="system-ui,sans-serif" font-size="7.6" fill="#1c7ed6" text-anchor="middle">99</text>
+<rect x="1363.2" y="251.6" width="10.9" height="412.4" fill="#2f9e44" opacity="0.94" rx="2"><title>Inkling2 Mini / VideoIndex / 84.0</title></rect>
+<text x="1368.7" y="247.6" font-family="system-ui,sans-serif" font-size="7.6" fill="#2f9e44" text-anchor="middle">84</text>
+<text x="1358.3" y="682.0" font-family="system-ui,sans-serif" font-size="11" fill="#656d76" text-anchor="end" transform="rotate(-38 1358.3 682.0)">VideoIndex</text>
+<text x="78" y="782" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2328">Average attainment (all 12 benchmarks · four original models + ISTA)</text>
+<text x="78" y="815" font-family="system-ui,sans-serif" font-size="12" fill="#e8590c">Qwen4 35B</text>
+<rect x="228" y="804" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="804" width="789.0" height="15" fill="#e8590c" opacity="0.9" rx="3"/>
+<text x="1025.0" y="816" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#e8590c">88.9</text>
+<text x="78" y="840" font-family="system-ui,sans-serif" font-size="12" fill="#d6336c">Qwen4 ISTA</text>
+<rect x="228" y="829" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="829" width="786.7" height="15" fill="#d6336c" opacity="0.9" rx="3"/>
+<text x="1022.7" y="841" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#d6336c">88.7</text>
+<text x="78" y="865" font-family="system-ui,sans-serif" font-size="12" fill="#7048e8">Flash-Next</text>
+<rect x="228" y="854" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="854" width="760.7" height="15" fill="#7048e8" opacity="0.9" rx="3"/>
+<text x="996.7" y="866" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#7048e8">85.7</text>
+<text x="78" y="890" font-family="system-ui,sans-serif" font-size="12" fill="#1c7ed6">Qwen3.8 27B</text>
+<rect x="228" y="879" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="879" width="659.2" height="15" fill="#1c7ed6" opacity="0.9" rx="3"/>
+<text x="895.2" y="891" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#1c7ed6">74.3</text>
+<text x="78" y="915" font-family="system-ui,sans-serif" font-size="12" fill="#2f9e44">Inkling Mini</text>
+<rect x="228" y="904" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="904" width="644.0" height="15" fill="#2f9e44" opacity="0.9" rx="3"/>
+<text x="880.0" y="916" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#2f9e44">72.6</text>
+<text x="78" y="947" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1f2328">New models · partial coverage (averaged over published aligned items only; not directly comparable with the block above)</text>
+<text x="78" y="980" font-family="system-ui,sans-serif" font-size="12" fill="#0ca678">Muse 1.5 · 5/12</text>
+<rect x="228" y="969" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="969" width="837.7" height="15" fill="#0ca678" opacity="0.78" rx="3"/>
+<text x="1073.7" y="981" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#0ca678">94.4  <tspan font-size="10" font-weight="400" fill="#656d76">reference only</tspan></text>
+<text x="78" y="1005" font-family="system-ui,sans-serif" font-size="12" fill="#e03131">Mistral Nano · 3/12</text>
+<rect x="228" y="994" width="976.0" height="15" fill="#f6f8fa" rx="3"/>
+<rect x="228" y="994" width="711.6" height="15" fill="#e03131" opacity="0.78" rx="3"/>
+<text x="947.6" y="1006" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#e03131">80.2  <tspan font-size="10" font-weight="400" fill="#656d76">reference only</tspan></text>
+<text x="78" y="1041" font-family="system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#1f2328">Common 3 benchmarks (tb / fc / auto) average attainment: Qwen4 35B 66.7 · Qwen4 ISTA 66.5 · Flash-Next 78.1 · Qwen3.8 27B 46.1 · Inkling Mini 43.5 · Muse 1.5 92.8 · Mistral Nano 80.2</text>
+<text x="78" y="1057" font-family="system-ui,sans-serif" font-size="9.5" fill="#656d76">↑ Only tb / fc / auto are aligned for the new models; the 3-item mean is the like-for-like comparison; full-12 means apply to original series only</text>
+<text x="78" y="1092" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#656d76">Representative tier (best within 24GB; else smallest, marked †)</text>
+<text x="78" y="1111" font-family="system-ui,sans-serif" font-size="9.5" fill="#e8590c">● Qwen4 35B: UD-IQ4_XS 20.5GB</text>
+<text x="416" y="1111" font-family="system-ui,sans-serif" font-size="9.5" fill="#d6336c">● Qwen4 ISTA: GSQ-RCO IQ3_XXS 14.03GB</text>
+<text x="754" y="1111" font-family="system-ui,sans-serif" font-size="9.5" fill="#7048e8">● Flash-Next: GSQ Q2_0 66.4GB (over 24GB)</text>
+<text x="1092" y="1111" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8 27B: UD-Q6_K_M 23.1GB</text>
+<text x="78" y="1129" font-family="system-ui,sans-serif" font-size="9.5" fill="#2f9e44">● Inkling Mini: LAMQ 12.8GB</text>
+<text x="416" y="1129" font-family="system-ui,sans-serif" font-size="9.5" fill="#0ca678">● Muse 1.5: UD-Q5_K_XL 21.78GB †</text>
+<text x="754" y="1129" font-family="system-ui,sans-serif" font-size="9.5" fill="#e03131">● Mistral Nano: UD-IQ2_XXS 26.76GB † (over 24GB)</text>
+<text x="78" y="1166" font-family="system-ui,sans-serif" font-size="10" fill="#8c959f">github.com/lifeidle/llm-quant-benchmarks · estimated = official x fidelity · Muse / Nano use Top-1 fidelity (†) · data checked 2026-12-20</text>
 </svg>
