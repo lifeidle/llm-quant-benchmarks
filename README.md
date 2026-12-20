@@ -1,313 +1,313 @@
 # LLM Quant Benchmarks
 
-**中文** · [English](README.en.md) · 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
+**English** · [中文](README.zh.md) · Quantized LLM selection: fidelity · capability retention · Pareto frontier · the **kill zone**
 
-`GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `本地大模型` `数据来源台账`
-
----
-
-## 选型总览
-
-### 本地量化选型统一基线（三仓共用）
-
-> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/unified/local-quant/unified-quant-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/unified/local-quant/unified-quant-light.png">
-  <img src="site/assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
-</picture>
-
-> 算法（三仓统一、也是各仓全景图口径）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](site/assets/unified/local-quant/data.json)。
-
-
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/overview/overview-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/overview/overview.png">
-  <img alt="四模型 12 项基准综合选型总览：分组柱状图与综合达成率排名" src="site/assets/overview/overview.png">
-</picture>
-
-> **读法**：每个基准以官方最高分记为 100，柱高是该模型在 24GB 内最优档的估算达成率。柱越接近 100，量化后越接近该基准的顶级表现；底部综合条是 12 项达成率的平均，用于快速筛选。
-> **跨模型保真度口径不同，只判方向，不引用绝对分**。Flash-Next 最低档 66GB，24GB 单卡无法运行，柱高仅供参考。
-> 📊 **更细的分模型 / 分机构 / 分档位对比**：[在线基准分析站](https://models.specul.com/benchmark/) 提供 12 项基准的独立交互页与完整来源台账。
-
-### 开放模型官方分全景（10+ 模型，跨评测集情报参考）
-
-> 把 Muse Glimmer 1.5、Mistral 5 Nano / Flash、DeepSeek V4.1-Flash、Kimi K3.1 Pro、Amazon Ergo、腾讯 Hy4 等主要开放模型与本仓四款放在一起，一眼看清谁在哪些基准有分、谁高谁低。**这些分数来自不同发布方 / 推理档 / harness，不是同一把尺子，只作情报参考，不进估算线、不引用绝对分横向拍板**；空白=未公布，不编造。
-
-**[▶ 打开交互全景视图](site/open-models.html)**（模型 × 基准热力矩阵，可切归一化 / 原始分、可筛本仓模型、逐模型看来源与证据等级）：
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/model_universe/matrix-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/model_universe/matrix.png">
-  <img alt="开放模型官方分全景：模型 × 基准热力矩阵" src="site/assets/model_universe/matrix.png">
-</picture>
-
-> 数据、来源 URL 与证据等级见 [model_universe/data.json](site/assets/model_universe/data.json)。严谨的同口径估算仍以本页 overview 与各单一基准图为准。
+`GGUF` `quantization` `KLD` `Top-1` `PPL` `benchmark` `Pareto frontier` `model selection` `Qwen4` `Qwen3.8` `Inkling` `local LLM` `provenance ledger`
 
 ---
 
-## 分层选型矩阵（先选模型）
+## Selection overview
+
+### Unified local-quant baseline (shared across repos)
+
+> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = **estimated score after quantization** (full model score x tier fidelity). This answers "how much of the original score survives quantization" and shows the performance gap between models after quantizing; filled dots are quant tiers, hollow rings are the full-precision baseline, and the 24GB line marks a common single-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/matrix4d/overview-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/matrix4d/overview.png">
-  <img alt="四模型分层选型矩阵：先选模型，再按显存档位、量化档、发布方与评测口径收窄" src="site/assets/matrix4d/overview.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/unified/local-quant/unified-quant-dark-en.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/unified/local-quant/unified-quant-light-en.png">
+  <img src="site/assets/unified/local-quant/unified-quant-light-en.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> 🚀 **在线直接体验（推荐）**：[四维选型矩阵 · 在线交互版](https://models.specul.com/benchmark/matrix4d.html) — 无需下载，浏览器里直接选模型与筛选，点阵图实时重绘。
-> **读法**：先在[离线交互页](site/matrix4d.html)选一个模型，下面的标签组只会显示该模型实际有的值；再按 L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径收窄。层内多选为「或」，层间为「且」。筛选结果会即时重绘为一张大型**体积 × 保真度点阵图**（绿区=24GB 内且保真度≥98%，彩色点带标签避让，悬停看详情、点击锁定到表格）；表头可排序，每行都可跳回同协议图与来源。
-> 60 档全部来自现有权威台账，不新增数字；跨模型口径不同，只判方向。
+> Method (shared by all three repos and their panorama charts): full score = geometric mean of 6 common AA v5.0.2 subtests (AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond), each normalized to best=100 - geometric mean penalizes weak spots, more comprehensive than a single composite; tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. Qwen3.8-27B is dragged down by TB-Science=0.5 (index 23.4) and has no per-tier table, shown as full baseline only. Every input has a citable source; est is directional, not measured. All six models' sizes and sources in [data.json](site/assets/unified/local-quant/data.json).
+
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/overview/overview-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/overview/overview-en.png">
+  <img alt="Cross-model overview across 12 benchmarks: grouped bars and average attainment ranking" src="site/assets/overview/overview-en.png">
+</picture>
+
+> **How to read**: the best official score on each benchmark is 100; each bar is the model's estimated attainment with its best tier within 24GB. Bars near 100 stay close to the top performance on that benchmark; the average bars below rank models at a glance.
+> **Fidelity protocols differ across models — direction only, not citable absolute scores**. Flash-Next starts at 66GB and cannot run on a single 24GB card; its bars are indicative only.
+> 📊 **For finer per-model / per-provider / per-tier comparisons:** [online benchmark site](https://models.specul.com/benchmark/) — 12 dedicated interactive benchmark pages with the full provenance ledger.
+
+### Open-model official-score panorama (10+ models, cross-protocol reference)
+
+> Muse Glimmer 1.5, Mistral 5 Nano / Flash, DeepSeek V4.1-Flash, Kimi K3.1 Pro, Amazon Ergo, Tencent Hy4 and the four in-repo models on one board - see at a glance who has scores on which benchmark and who leads. **These scores come from different publishers / reasoning efforts / harnesses, not one ruler - reference only, excluded from the estimate lines, no citable absolute comparison**; blank = not published, never fabricated.
+
+**[▶ Open the interactive panorama](site/open-models.html)** (model x benchmark heatmap; toggle normalized / raw, filter to in-repo models, per-model sources and evidence grades):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/model_universe/matrix-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/model_universe/matrix-en.png">
+  <img alt="Open-model official-score panorama: model x benchmark heatmap" src="site/assets/model_universe/matrix-en.png">
+</picture>
+
+> Data, source URLs and evidence grades in [model_universe/data.json](site/assets/model_universe/data.json). The rigorous same-protocol estimates remain the overview and per-benchmark charts above.
 
 ---
 
-## 按基准看估算性能
+## Layered selection matrix (pick a model first)
 
-> **读法**：每个基准一张图。四模型官方 BF16 原权重分为参考虚线，各量化档按「官方分 × 该档保真度」估算其在该基准下的性能。
-> 保真度 = 该档在自身发布方面板内逐测试保持率的几何平均（100 = 追平本面板基线）。**跨模型口径不同，只判方向不引用绝对分**。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/matrix4d/overview-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/matrix4d/overview-en.png">
+  <img alt="Four-model layered selection matrix: pick a model, then narrow by VRAM tier, quantization and publisher/protocol" src="site/assets/matrix4d/overview-en.png">
+</picture>
+
+> 🚀 **Try it online (recommended)**: [Layered Selection Matrix · live demo](https://models.specul.com/benchmark/matrix4d.html) — no download needed; pick models and filters right in the browser and watch the dot plot redraw in real time.
+> **How to read**: pick a model in the [offline interactive page](site/matrix4d.html) first; the tag groups below then show only values that model actually has. Narrow further by L1 VRAM tier x L2 quant family/bit width x L3 publisher/protocol. Multiple tags inside one layer are OR; across layers are AND. The filtered set is instantly redrawn as a large **size x fidelity dot plot** (green zone = within 24GB and fidelity >= 98%, color-coded points with label avoidance; hover for details, click to lock to the table). Headers are sortable and every row links back to its same-protocol chart and source.
+> All 60 tiers come from the existing authoritative ledger — no new numbers. Fidelity protocols differ across models, so compare direction only.
+
+---
+
+## Estimated performance by benchmark
+
+> **How to read**: one chart per benchmark. The four models' official BF16 scores are drawn as dashed reference lines; each quantization tier is estimated as *official score × that tier's fidelity*.
+> Fidelity is the geometric mean of the tier's per-test retention inside its own publisher panel (100 = parity with that panel's baseline). **Protocols differ across models — direction only, not quotable absolute scores.**
 
 ### GPQA
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/gpqa-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/gpqa.png">
-  <img alt="GPQA 估算性能：官方分乘以量化保真度" src="site/assets/benchmark_est/gpqa.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/gpqa-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/gpqa-en.png">
+  <img alt="Estimated GPQA performance from official scores times quantization fidelity" src="site/assets/benchmark_est/gpqa-en.png">
 </picture>
 
-唯一同时有官方四模型分与量化实测的基准：官方 GPQA 与 ISTA GPQA-D 题目子集不同，两图分开读。
+The only benchmark with both official four-model scores and quantization measurements; official GPQA and ISTA GPQA-D use different question subsets, so read them separately.
 
 ### DeepSWE v1.1
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/ds-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/ds.png">
-  <img alt="DeepSWE v1.1 估算性能图" src="site/assets/benchmark_est/ds.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/ds-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/ds-en.png">
+  <img alt="Estimated DeepSWE v1.1 performance" src="site/assets/benchmark_est/ds-en.png">
 </picture>
 
 ### Terminal Bench 4.1
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/tb-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/tb.png">
-  <img alt="Terminal Bench 4.1 估算性能图" src="site/assets/benchmark_est/tb.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/tb-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/tb-en.png">
+  <img alt="Estimated Terminal Bench 4.1 performance" src="site/assets/benchmark_est/tb-en.png">
 </picture>
 
 ### APEX Agents 1.1
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/apex-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/apex.png">
-  <img alt="APEX Agents 1.1 估算性能图" src="site/assets/benchmark_est/apex.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/apex-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/apex-en.png">
+  <img alt="Estimated APEX Agents 1.1 performance" src="site/assets/benchmark_est/apex-en.png">
 </picture>
 
 ### FrontierCode 2.0
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/fc-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/fc.png">
-  <img alt="FrontierCode 2.0 估算性能图" src="site/assets/benchmark_est/fc.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/fc-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/fc-en.png">
+  <img alt="Estimated FrontierCode 2.0 performance" src="site/assets/benchmark_est/fc-en.png">
 </picture>
 
 ### NL2Repo
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/nl-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/nl.png">
-  <img alt="NL2Repo 估算性能图" src="site/assets/benchmark_est/nl.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/nl-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/nl-en.png">
+  <img alt="Estimated NL2Repo performance" src="site/assets/benchmark_est/nl-en.png">
 </picture>
 
 ### Work360
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/work-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/work.png">
-  <img alt="Work360 估算性能图" src="site/assets/benchmark_est/work.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/work-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/work-en.png">
+  <img alt="Estimated Work360 performance" src="site/assets/benchmark_est/work-en.png">
 </picture>
 
 ### AutomationBench-AA
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/auto-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/auto.png">
-  <img alt="AutomationBench-AA 估算性能图" src="site/assets/benchmark_est/auto.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/auto-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/auto-en.png">
+  <img alt="Estimated AutomationBench-AA performance" src="site/assets/benchmark_est/auto-en.png">
 </picture>
 
 ### HealthBench Pro
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/health-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/health.png">
-  <img alt="HealthBench Pro 估算性能图" src="site/assets/benchmark_est/health.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/health-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/health-en.png">
+  <img alt="Estimated HealthBench Pro performance" src="site/assets/benchmark_est/health-en.png">
 </picture>
 
 ### Chartography
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/chart-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/chart.png">
-  <img alt="Chartography 估算性能图" src="site/assets/benchmark_est/chart.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/chart-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/chart-en.png">
+  <img alt="Estimated Chartography performance" src="site/assets/benchmark_est/chart-en.png">
 </picture>
 
 ### VideoIndex
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/video-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/video.png">
-  <img alt="VideoIndex 估算性能图" src="site/assets/benchmark_est/video.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/video-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/video-en.png">
+  <img alt="Estimated VideoIndex performance" src="site/assets/benchmark_est/video-en.png">
 </picture>
 
-### AA-Briefcase（Elo）
+### AA-Briefcase (Elo)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/brief-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/brief.png">
-  <img alt="AA-Briefcase Elo 估算性能图" src="site/assets/benchmark_est/brief.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/benchmark_est/brief-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/benchmark_est/brief-en.png">
+  <img alt="Estimated AA-Briefcase Elo performance" src="site/assets/benchmark_est/brief-en.png">
 </picture>
 
-Elo 分（约 1200–1600）量纲不同于百分制，按比例折算仅供方向参考。
+Elo scores (~1200–1600) use a different scale from percentages; proportional conversion is directional only.
 
 ---
 
-## 按模型看真实实测
+## Measured results by model
 
-> 上面是跨基准估算，下面是**同协议面板内的实测分**，用于判断「某个模型内部 Q4 还是 Q5」。
+> The section above is cross-benchmark estimation. Below are **measured scores inside a single-protocol panel**, for decisions such as Q4 versus Q5 within one model.
 
 ### Qwen4-35B-A3B · Unsloth UD v3.1
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-ud-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-ud.png">
-  <img alt="Qwen4 UD 各量化档同协议实测分" src="site/assets/bench_matrix/bm-qwen4-ud.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-ud-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-ud-en.png">
+  <img alt="Measured scores for Qwen4 Unsloth UD quantization tiers" src="site/assets/bench_matrix/bm-qwen4-ud-en.png">
 </picture>
 
-### Qwen4-35B-A3B · ISTA GSQ-RCO（粉红新增）
+### Qwen4-35B-A3B · ISTA GSQ-RCO (new, pink)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-gsq-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-gsq.png">
-  <img alt="Qwen4 ISTA GSQ-RCO 四档同协议实测分，粉红色区分" src="site/assets/bench_matrix/bm-qwen4-gsq.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-gsq-en.png">
+  <img alt="Measured scores for four Qwen4 ISTA GSQ-RCO tiers, shown in pink" src="site/assets/bench_matrix/bm-qwen4-gsq-en.png">
 </picture>
 
-### Qwen4 官方四模型同协议
+### Qwen4 official four-model same-protocol table
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-official-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-official.png">
-  <img alt="Qwen4 官方四模型同协议基准分" src="site/assets/bench_matrix/bm-qwen4-official.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-qwen4-official-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-qwen4-official-en.png">
+  <img alt="Official same-protocol benchmark scores for four Qwen4-family models" src="site/assets/bench_matrix/bm-qwen4-official-en.png">
 </picture>
 
 ### Qwen3.8-27B · ISTA GSQ-RCO
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-gsq-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-gsq.png">
-  <img alt="Qwen3.8-27B ISTA 各档实测分" src="site/assets/bench_matrix/bm-q27-gsq.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-gsq-en.png">
+  <img alt="Measured scores for Qwen3.8-27B ISTA tiers" src="site/assets/bench_matrix/bm-q27-gsq-en.png">
 </picture>
 
 ### Qwen3.8-27B · KLX
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-klx-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-klx.png">
-  <img alt="Qwen3.8-27B KLX 各档实测分" src="site/assets/bench_matrix/bm-q27-klx.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-klx-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-klx-en.png">
+  <img alt="Measured scores for Qwen3.8-27B KLX tiers" src="site/assets/bench_matrix/bm-q27-klx-en.png">
 </picture>
 
 ### Qwen3.8-27B · superalesha
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-superalesha-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-superalesha.png">
-  <img alt="Qwen3.8-27B superalesha 各档实测分" src="site/assets/bench_matrix/bm-q27-superalesha.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-q27-superalesha-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-q27-superalesha-en.png">
+  <img alt="Measured scores for Qwen3.8-27B superalesha tiers" src="site/assets/bench_matrix/bm-q27-superalesha-en.png">
 </picture>
 
 ### Qwen3.8-Flash-Next · ISTA GSQ
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-flash-gsq-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-flash-gsq.png">
-  <img alt="Qwen3.8-Flash-Next ISTA 各档实测分" src="site/assets/bench_matrix/bm-flash-gsq.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-flash-gsq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-flash-gsq-en.png">
+  <img alt="Measured scores for Qwen3.8-Flash-Next ISTA tiers" src="site/assets/bench_matrix/bm-flash-gsq-en.png">
 </picture>
 
-### Inkling-2-Mini · QUASAR 六项
+### Inkling-2-Mini · QUASAR, six tasks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-quasar-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-quasar.png">
-  <img alt="Inkling-2-Mini QUASAR 六项各档实测分" src="site/assets/bench_matrix/bm-ink-quasar.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-quasar-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-quasar-en.png">
+  <img alt="Measured scores for Inkling-2-Mini QUASAR tiers" src="site/assets/bench_matrix/bm-ink-quasar-en.png">
 </picture>
 
 ### Inkling-2-Mini · LAMQ
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-lamq-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-lamq.png">
-  <img alt="Inkling-2-Mini LAMQ 各档实测分" src="site/assets/bench_matrix/bm-ink-lamq.png">
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/bench_matrix/bm-ink-lamq-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/bench_matrix/bm-ink-lamq-en.png">
+  <img alt="Measured scores for Inkling-2-Mini LAMQ tiers" src="site/assets/bench_matrix/bm-ink-lamq-en.png">
 </picture>
 
-### 能力保留率与体积
+### Capability retention versus size
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-retention-vs-size-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-retention-vs-size.png">
-  <img alt="能力保留率与 GGUF 体积的帕累托前沿" src="site/assets/quality/quality-retention-vs-size.png">
+  <img alt="Capability retention versus GGUF size and the Pareto frontier" src="site/assets/quality/quality-retention-vs-size.png">
 </picture>
 
-「斩杀区」指被更小、更快或更准的模型全面支配的区域。给定显存预算，只有帕累托前沿上的点值得选。
+The "kill zone" is the region dominated on every axis by something smaller, faster or more accurate. For a fixed VRAM budget, only points on the Pareto frontier are worth choosing.
 
 ---
 
-## 交互工具
+## Interactive tools
 
-- 🌐 [在线基准分析站](https://models.specul.com/benchmark/) — 12 项基准各有独立页，可按模型 / 机构 / 显存档位筛选，附完整来源台账与口径缺口说明
-- 🚀 [在线四维选型矩阵](https://models.specul.com/benchmark/matrix4d.html) / [`site/matrix4d.html`](site/matrix4d.html) — **分层选型矩阵**：先选模型，再按显存档位 × 量化档 × 发布方/评测口径三层联动筛选，筛选即时重绘体积×保真度点阵图（60 档，可排序溯源）
-- [`site/decision.html`](site/decision.html) — 选型对决器：任意两个候选直接对决，双口径切换 + 「赢家当前分 > 输家理论上限」稳健性判定（4 模型 / 60 档 / 9 面板）
-- [`site/test-explorer.html`](site/test-explorer.html) — 测试维度探索器：32 个测试逐个成页，官方分与各机构保持率分图展示
-- [`site/index.html`](site/index.html) — 全部 8 个探索器的入口
+- 🌐 [Online benchmark site](https://models.specul.com/benchmark/) — 12 benchmarks, each with its own page; filter by model, provider and VRAM tier, with the full provenance ledger and gap notes
+- 🚀 [Live layered matrix](https://models.specul.com/benchmark/matrix4d.html) / [`site/matrix4d.html`](site/matrix4d.html) — **layered selection matrix**: pick a model first, then narrow by VRAM tier x quant tier x publisher/protocol; filters instantly redraw a size x fidelity dot plot (60 sortable, source-linked tiers)
+- [`site/decision.html`](site/decision.html) — head-to-head selector: compare any two candidates, switch between two scoring lenses, and test whether the winner's current score beats the loser's theoretical ceiling (4 models / 60 tiers / 9 panels)
+- [`site/test-explorer.html`](site/test-explorer.html) — test-dimension explorer: 32 tests, one page each, official scores and publisher retention shown side by side
+- [`site/index.html`](site/index.html) — entry point for all eight explorers
 
-> ⚠️ 估算分是**跨口径拼接的方向性结果**，只判断「谁明显更好 / 是否接近」，不可当可引用的绝对分。
-> 官方 12 项与量化实测的唯一交集是 GPQA，且题目子集仍不同；其余测试缺口照实标注，不补估算值。
+> ⚠️ Estimated scores splice together different protocols. Use them only to judge "clearly better / close enough", never as citable absolutes.
+> The only overlap between the 12 official tasks and quantization measurements is GPQA, and even there the question subsets differ. Every other gap is marked as such rather than filled with an estimate.
 
 ---
 
-## 报告与台账
+## Reports and ledger
 
-| 文档 | 内容 |
+| Document | Contents |
 |---|---|
-| [`site/QUALITY_COMPARISON.md`](site/QUALITY_COMPARISON.md) / [EN](site/QUALITY_COMPARISON.en.md) | 跨模型量化质量完整数据表与来源 |
-| [`site/BENCHMARK_MATRIX.md`](site/BENCHMARK_MATRIX.md) / [EN](site/BENCHMARK_MATRIX.en.md) | 同测试绝对分数矩阵明细 |
-| [`site/SOURCES.md`](site/SOURCES.md) / [EN](site/SOURCES.en.md) / [交互版](site/sources.html) | **数据来源台账**：19 组数据、447 个可核对数值、6 项缺口说明 |
-| [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **权威数据总台账（单一文件）**：全部准确数值 + 每项官方出处 + 复核修正记录 + 在线站点同步清单；供外部 AI 直接核对使用 |
-| [`site/PROJECT-SUMMARY.md`](site/PROJECT-SUMMARY.md) | **项目总结**：定位、现状快照、核心结论、里程碑与已知缺口 |
-| [`site/AI-HANDOFF.md`](site/AI-HANDOFF.md) | **AI 交接文档**：硬规则、数据模型、重跑命令、常见任务 SOP、校验清单与历史坑 |
-| [`site/METHODS.md`](site/METHODS.md) | **方法台账**：指标定义、估算公式、适用边界 |
-| [`site/TOOLS.md`](site/TOOLS.md) | **工具台账**：生成器输入输出与重跑命令 |
-| [`site/ABOUT.md`](site/ABOUT.md) | 仓库 About / Topics 元数据与关键词 |
+| [`site/QUALITY_COMPARISON.en.md`](site/QUALITY_COMPARISON.en.md) / [ZH](site/QUALITY_COMPARISON.md) | Full cross-model quality tables with sources |
+| [`site/BENCHMARK_MATRIX.en.md`](site/BENCHMARK_MATRIX.en.md) / [ZH](site/BENCHMARK_MATRIX.md) | Same-test absolute score matrix |
+| [`site/SOURCES.en.md`](site/SOURCES.en.md) / [ZH](site/SOURCES.md) / [interactive](site/sources.html) | **Provenance ledger**: 19 source groups, 447 verifiable numbers, 6 documented gaps |
+| [`site/DATA-LEDGER.md`](site/DATA-LEDGER.md) | **Authoritative data ledger (single file)**: every adopted number with its official source, audit corrections, and an online-site sync checklist — for direct AI cross-checking |
+| [`site/PROJECT-SUMMARY.md`](site/PROJECT-SUMMARY.md) | **Project summary** (Chinese): positioning, current snapshot, key conclusions, milestones and gaps |
+| [`site/AI-HANDOFF.md`](site/AI-HANDOFF.md) | **AI handoff** (Chinese): hard rules, data model, rerun commands, task SOPs, checks and historical traps |
+| [`site/METHODS.md`](site/METHODS.md) | **Method ledger**: metric definitions, estimation formula, limits |
+| [`site/TOOLS.md`](site/TOOLS.md) | **Tool ledger**: generator inputs, outputs and rerun commands |
+| [`site/ABOUT.md`](site/ABOUT.md) | Repository About / Topics metadata and keywords |
 
 ---
 
-## 方法论：为什么没有一张「总排行榜」
+## Why there is no single leaderboard
 
-核查 16 家量化发布方后发现：**没有任何一个测试被全部发布方用同一口径测过**。
+After checking 16 quantization publishers: **no single test was run by every publisher under the same protocol**.
 
-> **一条曲线锁定一个发布方的单一协议。跨曲线只看形状、拐点与相对位置，不比绝对高度。**
+> **One curve locks to one publisher's single protocol. Across curves, read shape, knees and relative position — never absolute height.**
 
-详见 [`site/METHODS.md`](site/METHODS.md)。
-
----
-
-## 开源协议
-
-- **代码（`site/tools`）**：[MIT](site/LICENSE) — 宽松、可商用、仅需保留署名。
-- **数据（`site/assets` 与报告）**：[CC BY 4.0](site/LICENSE-DATA.md) — 数字来自各发布方原始页面，需署名原始出处；见 [`site/SOURCES.md`](site/SOURCES.md) 逐条归属。
-- **不在本项目内**：原始模型权重与 benchmark 题目，版权归各自发布方。
+See [`site/METHODS.md`](site/METHODS.md).
 
 ---
 
-## 数据与工具
+## License
+
+- **Code (`site/tools`)**: [MIT](site/LICENSE) — permissive, commercial use allowed, attribution required.
+- **Data (`site/assets` and reports)**: [CC BY 4.0](site/LICENSE-DATA.md) — numbers come from publishers' original pages and must credit them; see the per-item attribution in [`site/SOURCES.md`](site/SOURCES.md).
+- **Not included**: original model weights and benchmark tasks, which remain the property of their respective publishers.
+
+---
+
+## Data and tools
 
 <details>
-<summary><b>重跑全部生成器</b></summary>
+<summary><b>Rerun every generator</b></summary>
 
 ```bash
 cd site
@@ -322,72 +322,72 @@ python tools/gen_test_explorer.py
 python tools/gen_benchmark_est.py
 python tools/gen_overview.py
 python tools/gen_provenance.py
-python tools/gen_ledger.py    # 生成 DATA-LEDGER.md 权威数据总台账
-python tools/gen_matrix4d.py  # 分层选型矩阵数据（60 档重组）
+python tools/gen_ledger.py    # builds DATA-LEDGER.md, the authoritative data ledger
+python tools/gen_matrix4d.py  # layered matrix data (60 tiers regrouped)
 python tools/gen_matrix4d_html.py
 python tools/gen_matrix4d_overview.py
 python tools/sync_embedded_data.py
 python tools/sync_site_link.py
-python tools/gen_png.py   # 需要 Chrome/Edge + Pillow，输出透明明暗 PNG
+python tools/gen_png.py   # Chrome/Edge + Pillow; writes transparent light/dark PNGs
 ```
 
-- `site/assets/` — 12 组数据目录（JSON）、100 张 SVG 与 100 张带仓库水印的透明 PNG
-- `site/tools/` — 19 个 Python 生成器 + 3 个页面模板
+- `site/assets/` — 12 data directories (JSON), 100 SVGs and 100 transparent PNGs with the repo watermark
+- `site/tools/` — 19 Python generators and 3 page templates
 
-完整逐项说明见 [`site/TOOLS.md`](site/TOOLS.md)。
+Full per-tool details are in [`site/TOOLS.md`](site/TOOLS.md).
 
 </details>
 
 ---
 
-## 补充：质量与体积曲线
+## Appendix: quality and size curves
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-top1-vs-size-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-top1-vs-size.png">
-  <img alt="跨模型 Top-1 一致率与 GGUF 体积前沿，虚线为 24GB 显存上限" src="site/assets/quality/quality-top1-vs-size.png">
+  <img alt="Cross-model Top-1 agreement versus GGUF file size, with the 24GB VRAM ceiling marked" src="site/assets/quality/quality-top1-vs-size.png">
 </picture>
 
-每条曲线 = 一个发布方 + 一套协议。横轴 GGUF 体积，纵轴 Top-1 一致率，虚线为 24GB 显存上限。
-**跨曲线只看形状、拐点和相对位置，不比绝对高度**——语料、窗口与参考基线各家不同。
+Each curve is one publisher plus one protocol. X-axis: GGUF size; Y-axis: Top-1 agreement; dashed line: 24GB VRAM ceiling.
+**Across curves, read only shape, knees and relative position — never absolute height**: corpora, context windows and reference baselines differ.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-kld-vs-size-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-kld-vs-size.png">
-  <img alt="KLD 与 GGUF 体积关系图" src="site/assets/quality/quality-kld-vs-size.png">
+  <img alt="KLD versus GGUF file size across quantization tiers" src="site/assets/quality/quality-kld-vs-size.png">
 </picture>
 
-KLD 越低越接近原模型。注意参照对象不同（BF16 / FP16 / Q8_0 / 禁版自身），不可直接横比。
+Lower KLD means closer to the source model. The reference itself differs (BF16 / FP16 / Q8_0 / the banned release itself), so direct comparison is not valid.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/quality/quality-qwen4-21tiers-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="site/assets/quality/quality-qwen4-21tiers.png">
-  <img alt="Qwen4 全 21 档保真度逐档曲线" src="site/assets/quality/quality-qwen4-21tiers.png">
+  <img alt="Tier-by-tier fidelity curve for all 21 Qwen4 quantization tiers" src="site/assets/quality/quality-qwen4-21tiers.png">
 </picture>
 
-同一模型、同一协议下的逐档曲线，才是可靠的选型依据。
+Only a tier-by-tier curve under the same model and the same protocol is a reliable basis for a decision.
 
 ---
 
-## 状态
+## Status
 
-**已完成**
+**Done**
 
-- 中英报告与静态 SVG 快照同步；英文矩阵报告使用独立英文 SVG，双语字段写在数据源中，重跑生成器不退化。
-- 2026-12-06 补数：QUASAR Inkling 六项基准补齐到 8 档、保真度到 12 档；新增 bartowski 27B、Unsloth Inkling、ngquocvinh / bartowski Qwen4 共 4 组可核对文本表。
-- 2026-12-06 新增选型对决器与测试探索器：把两级估算方法落到 76 行量化数据；官方 12 项与机构自测只有 GPQA 一项交集，探索器按 32 个测试分别展示并对 31 项缺口照实标注。
-- 2026-12-06 新增按基准估算图：12 项基准 × 中英/明暗 4 版本；全站 100 张图均为透明 PNG 并带仓库地址水印，随 GitHub 主题自动切换。
-- 2026-12-06 新增综合选型总览：12 基准 × 5 系列（四原模型 + 粉红 Qwen4 ISTA GSQ-RCO）的分组柱状图，归一化到官方最高分=100，并给出 24GB 内平均达成率排名，放在页面最前便于快速筛选。
-- 2026-12-06 新增 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` 四档实测（IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），在所有相关图表中用粉红色 `#d6336c` 与 Unsloth UD 橙色线区分；体积列按 On GPU 权重，n-gram 表单列为系统内存需求。
-- 2026-12-06 逐项复核全部 19 组数据源：16 组与官方原文完全一致，1 组修正末位精度，1 组重建无出处数据（LAMQ），1 组因 Cloudflare 无法独立核实；详见 [来源台账的「逐项复核」](site/SOURCES.md)。
-- 2026-12-08 新增分层选型矩阵：借鉴 `qwen4-35b-a3b-benchmarks` 的三层分类，把**模型**作为前置维度，做成 60 档的「模型 → 显存档位 → 量化档 → 发布方/评测口径」联动筛选页与静态总览图；只重组既有数据，不新增数字。
-- 2026-12-20 新增开放模型官方分全景：把 Muse Glimmer / Mistral Nano+Flash / DeepSeek V4.1-Flash / Kimi K3.1 Pro / Amazon Ergo / 腾讯 Hy4 等主要开放模型与本仓四款放在一张「模型 × 基准」热力矩阵，含交互视图 `open-models.html` 与中英明暗静态图。严格标注跨评测集/推理档/harness 不同，只作情报参考、不进估算线；空白=未公布不编造；证据等级🟢一手/🟡线索。生成器 `tools/gen_model_universe.py`，数据 `assets/model_universe/data.json`。
-- 所有 HTML 内嵌数据由 `tools/sync_embedded_data.py` 从 JSON 同步，离线页面不会与数据源脱节。
+- Chinese/English reports and static SVG snapshots stay in sync; the English matrix report uses its own English SVGs, bilingual fields live in the data sources, and rerunning generators does not regress them.
+- 2026-12-06 data fill: QUASAR Inkling expanded to 8 tiers across six benchmarks and 12 fidelity tiers; four new verifiable text tables (bartowski 27B, Unsloth Inkling, ngquocvinh / bartowski Qwen4).
+- 2026-12-06 added the decision matcher and test explorer: the two-level estimation method applied to 76 quantization rows; only GPQA overlaps between the 12 official tasks and publisher self-tests, and the explorer pages out 32 tests with 31 gaps explicitly marked.
+- 2026-12-06 added per-benchmark estimates: 12 benchmarks × zh/en × light/dark; all 100 charts are transparent PNGs stamped with the repository address and switch with the GitHub theme.
+- 2026-12-06 added the selection overview: a grouped bar chart of 12 benchmarks x 5 series (four original models plus the new pink Qwen4 ISTA GSQ-RCO) normalized to best-official=100, plus an average-attainment ranking within 24GB, placed first for quick screening.
+- 2026-12-06 added `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` with four measured tiers (IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S), drawn in pink `#d6336c` to distinguish it from the orange Unsloth UD line across every chart; sizes are On GPU weights, with the n-gram table listed separately as system-RAM demand.
+- 2026-12-06 re-audited all 19 source groups: 16 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).
+- 2026-12-08 added the layered selection matrix: borrowing the three-tier approach from `qwen4-35b-a3b-benchmarks` and putting **model** in front, the 60 tiers can now be filtered as model -> VRAM tier -> quant -> publisher/protocol, with an interactive page and static overview. Data is regrouped only; no new numbers.
+- 2026-12-20: Added open-model official-score panorama - Muse Glimmer / Mistral Nano+Flash / DeepSeek V4.1-Flash / Kimi K3.1 Pro / Amazon Ergo / Tencent Hy4 alongside the four in-repo models in a model x benchmark heatmap, with interactive `open-models.html` and zh/en light/dark static charts. Cross-protocol differences flagged; reference only, excluded from estimate lines; blanks = not published; evidence grades green/yellow. Generator `tools/gen_model_universe.py`, data `assets/model_universe/data.json`.
+- All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
 
-**无法补齐（已在台账记录原因）**
+**Cannot be filled (reasons recorded in the ledger)**
 
-1. Qwen3.8-27B Unsloth UD3.1 逐档 KLD/Top-1 — 官方仅发图片；已用 bartowski imatrix 24 档文本表作为可复现替代。
-2. ISTA Flash-Next IQ3_S 的 zero-shot 均分 — 官方明示 `n/a`。
-3. 量化档位的下游任务基准分 — 除 ISTA 与 Unsloth Qwen4 外，发布方普遍只给 BF16 分，跨模型拼接会混用协议。
+1. Qwen3.8-27B Unsloth UD3.1 per-tier KLD/Top-1 — the publisher released images only; bartowski's imatrix 24-tier text table is used as a reproducible substitute.
+2. ISTA Flash-Next IQ3_S zero-shot mean — explicitly marked `n/a` by the publisher.
+3. Downstream benchmark scores for quantized tiers — apart from ISTA and Unsloth Qwen4, publishers generally publish BF16 only; cross-model splicing would mix protocols.
 
-> 数据核对时间：2026-12-06。引擎与量化档更新很快，引用数字请以链接原文为准。
+> Data checked 2026-12-06. Engines and quantization tiers move quickly — always cite the linked original source.
