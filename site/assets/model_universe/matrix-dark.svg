@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 550" width="1240" height="550" role="img" aria-label="开放模型官方分全景 · 模型 × 基准热力矩阵">
 <rect width="1240" height="550" fill="#0d1117"/>
 <text x="28" y="38" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="21" font-weight="700" fill="#e6edf3">开放模型官方分全景 · 模型 × 基准热力矩阵</text>
-<text x="28" y="63" font-family="system-ui,sans-serif" font-size="12.5" fill="#8b949e">颜色越深=相对同列最强越接近；空白=未公布；跨评测集仅情报参考，不进估算线</text>
+<text x="28" y="63" font-family="system-ui,sans-serif" font-size="12.5" fill="#8b949e">颜色越深=相对同列最强越接近；空白=未公布；跨评测集仅情报参考（仅同名同协议项进入估算图）</text>
 <text x="28" y="88" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e">低</text>
 <rect x="56" y="79" width="13" height="11" fill="#82aaff" fill-opacity="0.10"/>
 <rect x="69" y="79" width="13" height="11" fill="#82aaff" fill-opacity="0.16"/>
