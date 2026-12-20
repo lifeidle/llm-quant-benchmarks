@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "title": "开放模型官方分全景",
+    "collected": "2026-12-20",
+    "purpose": "把主要开放模型官方公布的基准分放在一张图上，快速看清谁在哪些基准有分、谁高谁低。与严谨的『官方分 × 逐档保真度』估算图分开，本视图只作情报参考。",
+    "warning": [
+      "不同模型的分数来自不同发布方、不同推理档（xhigh / max / high）、不同 harness，不是同一把尺子——只作情报参考，不进估算线、不引用绝对分横向拍板。",
+      "空白 = 该发布方未公布此项分数，不编造、不从图片反读。",
+      "AA-Briefcase 为 Elo（约 1200–1600），与百分制基准量纲不同，单独标 Elo，不做归一化对比。",
+      "证据等级：🟢 一手（官方模型卡 / 发布方文本表）/ 🟡 线索（权威媒体转述官方公布值）/ ⚫ 空白（无一手数据）。"
+    ],
+    "grade": {
+      "green": "一手：官方模型卡或发布方文本表",
+      "yellow": "线索：媒体转述官方公布值",
+      "blank": "空白：无一手数据"
+    },
+    "benchmarks": [
+      {"key": "aa_index", "name": "AA 智能指数 v5.x", "unit": "分", "scale": "index", "note": "不同版本 v5.0.2 / v5.1 混用，仅参考"},
+      {"key": "brief", "name": "AA-Briefcase", "unit": "Elo", "scale": "elo", "note": "Elo 量纲，不参与归一化"},
+      {"key": "gpqa", "name": "GPQA Diamond", "unit": "%", "scale": "pct"},
+      {"key": "ds", "name": "DeepSWE v1.1", "unit": "%", "scale": "pct"},
+      {"key": "tb", "name": "Terminal-Bench 4.1", "unit": "%", "scale": "pct", "note": "部分模型报的是 4.0 版，已单独标注"},
+      {"key": "tbs", "name": "Terminal-Bench Science", "unit": "%", "scale": "pct"},
+      {"key": "fc", "name": "FrontierCode 2.0", "unit": "%", "scale": "pct"},
+      {"key": "auto", "name": "AutomationBench", "unit": "%", "scale": "pct"},
+      {"key": "gdp", "name": "GDP.pdf", "unit": "%", "scale": "pct"},
+      {"key": "hle", "name": "HLE Diamond", "unit": "%", "scale": "pct"},
+      {"key": "nl", "name": "NL2Repo", "unit": "%", "scale": "pct"},
+      {"key": "apex", "name": "APEX Agents 1.1", "unit": "%", "scale": "pct"},
+      {"key": "work", "name": "Work360", "unit": "%", "scale": "pct"},
+      {"key": "health", "name": "HealthBench Pro", "unit": "%", "scale": "pct"},
+      {"key": "chart", "name": "Chartography", "unit": "%", "scale": "pct"},
+      {"key": "video", "name": "VideoIndex / VideoMME", "unit": "%", "scale": "pct"},
+      {"key": "ale", "name": "Agents' Last Exam", "unit": "分", "scale": "pct"},
+      {"key": "osworld", "name": "OSWorld V2.1", "unit": "%", "scale": "pct"},
+      {"key": "critpt", "name": "CritPt v2 Hard", "unit": "分", "scale": "pct"}
+    ]
+  },
+  "models": [
+    {
+      "id": "qwen4",
+      "name": "Qwen4-35B-A3B",
+      "color": "#e8590c",
+      "grade": "green",
+      "effort": "xhigh",
+      "source": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "sourceNote": "本仓 qwen4-official 面板 + Muse/Nano 官方同协议对比表交叉核对",
+      "inRepo": true,
+      "scores": {"aa_index": 25, "brief": 1486, "gpqa": 86.9, "ds": 61.8, "tb": 21.2, "tbs": 5.2, "fc": 16.1, "auto": 57.9, "gdp": 15.6, "hle": 11.1, "nl": 51.7, "apex": 59.0, "work": 42.9, "health": 47.4, "chart": 27.8, "video": 52.9, "ale": 28.9}
+    },
+    {
+      "id": "flash",
+      "name": "Qwen3.8-Flash-Next",
+      "color": "#7048e8",
+      "grade": "green",
+      "effort": "xhigh",
+      "source": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "sourceNote": "本仓 qwen4-official 面板；GPQA 91.7 / HLE 35.9 见官方模型卡",
+      "inRepo": true,
+      "scores": {"aa_index": 28.2, "brief": 1567, "gpqa": 91.7, "ds": 58.7, "tb": 24.2, "tbs": 7.1, "fc": 27.1, "auto": 55.9, "gdp": 15.6, "hle": 35.9, "nl": 48.1, "apex": 61.0, "work": 43.7, "health": 34.8, "chart": 24.6, "video": 51.4}
+    },
+    {
+      "id": "q27",
+      "name": "Qwen3.8-27B",
+      "color": "#1c7ed6",
+      "grade": "green",
+      "effort": "xhigh",
+      "source": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
+      "sourceNote": "本仓 qwen4-official 面板 + Muse 官方同协议表",
+      "inRepo": true,
+      "scores": {"aa_index": 20, "brief": 1391, "gpqa": 89.2, "ds": 49.1, "tb": 5.6, "tbs": 0.5, "fc": 14.9, "auto": 48.2, "gdp": 16.4, "hle": 15.3, "nl": 42.3, "apex": 47.5, "work": 37.1, "health": 29.8, "chart": 14.5, "video": 51.9, "ale": 24.8}
+    },
+    {
+      "id": "ink",
+      "name": "Inkling 2 Mini",
+      "color": "#2f9e44",
+      "grade": "green",
+      "effort": "xhigh",
+      "source": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
+      "sourceNote": "本仓 qwen4-official 面板 + Muse 官方同协议表",
+      "inRepo": true,
+      "scores": {"aa_index": 20, "brief": 1263, "gpqa": 86.9, "ds": 48.2, "tb": 5.6, "tbs": 1.4, "fc": 15.1, "auto": 41.8, "gdp": 16.8, "hle": 15.2, "nl": 41.8, "apex": 50.9, "work": 30.4, "health": 45.7, "chart": 22.1, "video": 44.0, "ale": 20.7}
+    },
+    {
+      "id": "muse",
+      "name": "Muse Glimmer 1.5-30B",
+      "color": "#0ca678",
+      "grade": "green",
+      "effort": "xhigh",
+      "source": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "sourceNote": "Meta 官方同协议 5 模型基准表（xhigh）；逐档保真度见 Unsloth UD 13 档",
+      "inRepo": false,
+      "hasFidelity": true,
+      "scores": {"aa_index": 34, "brief": 1547, "ds": 74.1, "tb": 34.9, "tbs": 18.1, "fc": 26.2, "auto": 65.0, "gdp": 26.8, "hle": 24.7, "ale": 39.7, "chart": 29.8, "video": 66.0, "osworld": 32.1}
+    },
+    {
+      "id": "nano",
+      "name": "Mistral 5 Nano 95B",
+      "color": "#e03131",
+      "grade": "green",
+      "effort": "max",
+      "source": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "sourceNote": "AA v5.0.2 官方同协议表（对比 Inkling 2 Small，非本仓 Mini）；无逐档保真度文本表",
+      "inRepo": false,
+      "scores": {"aa_index": 35.7, "brief": 54.6, "ds": null, "tb": 32.8, "tbs": 18.1, "fc": 28.2, "auto": 70.2, "gdp": 23.6, "hle": 24.6, "critpt": 40.0},
+      "note": "AA-Briefcase 54.6 为百分制口径，与 Elo 不同，勿与他行 Elo 列混读"
+    },
+    {
+      "id": "ds1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "color": "#1c7ed6",
+      "grade": "green",
+      "effort": "official",
+      "source": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "sourceNote": "DeepSeek 官方模型卡（Claude Code harness，coding-agent 基准，与本仓 12 项不同套）；无逐档保真度表",
+      "inRepo": false,
+      "scores": {"tb": 61.1, "tbs": 46.5, "osworld": 83.3}
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi K3.1 Pro",
+      "color": "#495057",
+      "grade": "yellow",
+      "effort": "official",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "sourceNote": "月之暗面官方公布值，经多家权威媒体转述；无 Unsloth GGUF 逐档表",
+      "inRepo": false,
+      "scores": {"tb": 65.7, "ale": 43.2, "osworld": 79.6},
+      "note": "Terminal-Bench 4.0 口径（65.7%），非 4.1；HLE 带工具 70.0、SWE Marathon 51.7 见正文"
+    },
+    {
+      "id": "mflash",
+      "name": "Mistral 5 Flash 422B",
+      "color": "#fd7e14",
+      "grade": "green",
+      "effort": "max",
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "sourceNote": "Mistral 官方模型卡 / AA v5.x（Flash 40.4）；无 Unsloth GGUF 逐档表",
+      "inRepo": false,
+      "scores": {"aa_index": 40.4, "tb": 44.4, "tbs": 22.9, "fc": 24.9, "auto": 71.4, "gdp": 27.0, "critpt": 53.5},
+      "note": "GPQA Diamond 93.6% 来自 Epoch AI 独立评测，非官方同套"
+    },
+    {
+      "id": "ergo",
+      "name": "Amazon Ergo 1.1T",
+      "color": "#f76707",
+      "grade": "yellow",
+      "effort": "official",
+      "source": "https://huggingface.co/amazon/Amazon-Ergo",
+      "sourceNote": "AWS re:Invent 官方公布值，经权威媒体转述；无 Unsloth GGUF 逐档表",
+      "inRepo": false,
+      "scores": {"ds": 74.2, "auto": null, "osworld": null},
+      "note": "官方称 DeepSWE 74.2%，开放权重中仅次于 Kimi K3.1 Pro（77.9%）；AutomationBench-AA 称仅次于 Kimi，未给具体数值，故留空"
+    },
+    {
+      "id": "hy4",
+      "name": "Tencent Hy4 770B",
+      "color": "#862e9c",
+      "grade": "yellow",
+      "effort": "official",
+      "source": "https://huggingface.co/tencent/Hy4",
+      "sourceNote": "腾讯混元官方发布稿，经权威媒体转述；权重尚未开源，无标准同套基准分",
+      "inRepo": false,
+      "scores": {},
+      "note": "官方披露集中在内部/场景评测（WorkBuddy 83.18、金融众测 3.04、幻觉率 7.2%），与本仓基准不可比，故标准分留空"
+    }
+  ]
+}
