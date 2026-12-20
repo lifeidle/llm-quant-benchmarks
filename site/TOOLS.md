@@ -51,8 +51,8 @@ assets/decision/data.json + bench_matrix + provenance
 | 8 | `gen_test_explorer.py` | bench + quality data | `assets/test_explorer/data.json` + `test-explorer.html` | 32 测试逐个成页，官方分与量化保持率分图展示 |
 | 9 | `sync_embedded_data.py` | 6 组 JSON | 6 个 HTML 的 `const DATA` 块 | 保证离线页面与数据源不脱节；同时做页脚文案修复 |
 | 10 | `gen_provenance.py` | 全部数据 JSON | `assets/provenance/data.json` + `SOURCES.md` / `.en.md` + `sources.html` | 数据来源与缺口台账 |
-| 11 | `gen_benchmark_est.py` | bench + decision + test_explorer data | `assets/benchmark_est/` 48 张 SVG（12 基准 × 中英 × 明暗） | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能 |
-| 12 | `gen_overview.py` | bench + decision + test_explorer data | `assets/overview/` 4 张 SVG（中英 × 明暗） | 综合选型总览：12 基准 × 5 系列（四原模型 + 新增粉红 Qwen4 ISTA GSQ）分组柱状图 + 平均达成率排名，归一化到官方最高分=100 |
+| 11 | `gen_benchmark_est.py` | bench + decision + test_explorer + model_universe + unified data | `assets/benchmark_est/` 48 张 SVG（12 基准 × 中英 × 明暗） | 按基准出图：四模型官方分 × 逐档保真度 = 估算性能；Muse / Nano 同名同协议项（5 / 3 项）以虚线加入（Top-1 保真度，仅对应基准出现） |
+| 12 | `gen_overview.py` | bench + decision + test_explorer + model_universe + unified data | `assets/overview/` 4 张 SVG（中英 × 明暗） | 综合选型总览：12 基准 × 7 系列（四原模型 + Qwen4 ISTA + Muse / Nano 部分覆盖）分组柱状图 + 全 12 项均值 / 新模型部分覆盖均值 / 共同 3 项均值，归一化到官方最高分=100 |
 | 13 | `gen_png.py` | 全部 SVG | 100 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 100 张 SVG 与 100 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
 | 14 | `sync_site_link.py` | 12 个 HTML + ABOUT.md | 在线基准分析站链接块 | 幂等注入 `https://models.specul.com/benchmark/` 到所有页面、模板与 Website 字段，标记注释防重复；生成器重跑后需再跑本脚本 |
 | 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
