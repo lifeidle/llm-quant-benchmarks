@@ -4,8 +4,11 @@
 
 estimated score = official BF16 score x tier fidelity / 100
 where fidelity is the tier's geometric-mean retention inside its own publisher
-panel (100 = parity). Four SVGs per benchmark: .svg, -dark.svg, -en.svg,
--en-dark.svg. PNG conversion is done by gen_png.py.
+panel (100 = parity). Four original models come from the Qwen official panel and
+decision/data.json; the two new models (Muse Glimmer 1.5-30B, Mistral 5 Nano 95B)
+use only their officially published same-protocol cells and Unsloth Top-1
+fidelity, drawn as dashed lines (a different fidelity layer, direction only).
+SVG outputs: .svg, -dark.svg, -en.svg, -en-dark.svg. PNG via gen_png.py.
 """
 import json, io, math, os
 
@@ -14,15 +17,20 @@ OUT = os.path.join(ROOT, 'assets', 'benchmark_est')
 os.makedirs(OUT, exist_ok=True)
 
 REPO = 'github.com/lifeidle/llm-quant-benchmarks'
-DATE = '2026-12-06'
+DATE = '2026-12-20'
 
 D = json.load(io.open(os.path.join(ROOT, 'assets', 'decision', 'data.json'), encoding='utf-8'))
 B = json.load(io.open(os.path.join(ROOT, 'assets', 'bench_matrix', 'data.json'), encoding='utf-8'))
 T = json.load(io.open(os.path.join(ROOT, 'assets', 'test_explorer', 'data.json'), encoding='utf-8'))
+MU = json.load(io.open(os.path.join(ROOT, 'assets', 'model_universe', 'data.json'), encoding='utf-8'))
+UN = json.load(io.open(os.path.join(ROOT, 'assets', 'unified', 'local-quant', 'data.json'), encoding='utf-8'))
+MU_BY_ID = {m['id']: m for m in MU['models']}
+UN_BY_ID = {m['id']: m for m in UN['models']}
 
 official = next(p for p in B['panels'] if p['id'] == 'qwen4-official')
 tests = {t['key']: t for t in official['tests']}
 test_meta = {t['id']: t for t in T['tests']}
+rows = {r['name']: r for r in official['rows']}
 
 MODELS = {
     'Qwen4-35B-A3B': 'Qwen4-35B-A3B',
@@ -30,17 +38,37 @@ MODELS = {
     'Qwen3.8-27B': 'Qwen3.8-27B',
     'Inkling2 Mini': 'Inkling2 Mini',
 }
+# New models: official scores from their own official tables, restricted to the
+# cells that share the same benchmark name/version with the Qwen official 12.
+EXTRA_MODELS = {
+    'Muse Glimmer 1.5-30B': dict(
+        id='muse', keys=['tb', 'ds', 'fc', 'brief', 'auto'],
+        provider='Unsloth UD v3.1（Top-1）',
+        label='Muse 1.5 · Unsloth UD v3.1（Top-1）',
+        official_src='Meta 官方同协议表（xhigh）'),
+    'Mistral 5 Nano 95B': dict(
+        id='nano', keys=['tb', 'fc', 'auto'],
+        provider='Unsloth UD（Top-1）',
+        label='Mistral Nano · Unsloth UD（Top-1）',
+        official_src='AA v5.0.2 官方表'),
+}
+ALL_MODEL_NAMES = list(MODELS) + list(EXTRA_MODELS)
+
 SERIES_LIGHT = {
     'Qwen4-35B-A3B': '#e8590c',
     'Qwen3.8-Flash-Next': '#7048e8',
     'Qwen3.8-27B': '#1c7ed6',
     'Inkling2 Mini': '#2f9e44',
+    'Muse Glimmer 1.5-30B': '#0ca678',
+    'Mistral 5 Nano 95B': '#e03131',
 }
 SERIES_DARK = {
     'Qwen4-35B-A3B': '#ff922b',
     'Qwen3.8-Flash-Next': '#b197fc',
     'Qwen3.8-27B': '#4cc9f0',
     'Inkling2 Mini': '#51cf66',
+    'Muse Glimmer 1.5-30B': '#20c997',
+    'Mistral 5 Nano 95B': '#ff8787',
 }
 
 
@@ -64,6 +92,7 @@ UI = {
     'zh': {
         'title': ' · 官方分 × 量化保真度 = 估算性能',
         'sub': '四模型 BF16 原权重官方分 → 各量化档以自身保真度折算；虚线为官方原权重参考线',
+        'sub_new': '四模型 + Muse / Nano（仅同名同协议项）官方分 → 各量化档折算；虚线为官方原权重参考线',
         'warn': '⚠ 估算值：保真度来自各机构不同面板（100 = 追平本面板基线），跨模型口径不同，只判方向不引用绝对分',
         'elo': '注：AA-Briefcase 为 Elo 分（约 1200–1600），量纲不同于百分制，估算按比例折算。',
         'x': 'GGUF 文件体积（GB，对数）',
@@ -73,6 +102,8 @@ UI = {
         'official_short': '官方 {}',
         'fid1': '保真度 = 各机构面板内',
         'fid2': '逐测试保持率的几何平均',
+        'note_new1': '† 虚线为新模型：Muse 仅 Meta 表 5 项（tb/ds/fc/brief/auto），Nano 仅 AA 表 3 项（tb/fc/auto）；保真度取 Unsloth Top-1（非下游保持率）',
+        'note_new2': '缺项不补估；Muse / Nano 与四模型保真度不是同一层，只判方向',
         'foot': '· 数据核对 {} · 方法与出处见 METHOD/SOURCES',
         'aria': ' estimated performance',
         'score': '得分',
@@ -80,6 +111,7 @@ UI = {
     'en': {
         'title': ' · Official score x quant fidelity = estimated score',
         'sub': "Official BF16 scores for four models; each quant tier is scaled by its own fidelity. Dashed lines mark official reference scores.",
+        'sub_new': "Four models + Muse / Nano (aligned items only) official scores; each tier scaled by its fidelity. Dashed lines = official reference.",
         'warn': "Estimated only: fidelity comes from each publisher's own panel (100 = panel baseline). Protocols differ across models - direction only.",
         'elo': 'Note: AA-Briefcase uses Elo (~1200-1600), not a percentage scale; proportional conversion is directional only.',
         'x': 'GGUF file size (GB, log scale)',
@@ -89,6 +121,8 @@ UI = {
         'official_short': 'Official {}',
         'fid1': 'Fidelity = geometric mean',
         'fid2': 'of per-test retention',
+        'note_new1': '† Dashed = new models: Muse (Meta table, 5 aligned items: tb/ds/fc/brief/auto), Nano (AA table, 3 items: tb/fc/auto); fidelity = Unsloth Top-1 (not downstream retention)',
+        'note_new2': 'Missing items are not imputed; a different fidelity layer from the four models - direction only',
         'foot': '· Data checked {} · See METHODS / SOURCES',
         'aria': ' estimated performance (English)',
         'score': 'score',
@@ -101,7 +135,21 @@ def esc(s):
             .replace('"', '&quot;'))
 
 
-rows = {r['name']: r for r in official['rows']}
+def wrap(s, maxw):
+    """Wrap by approximate display width (CJK=2, ASCII=1)."""
+    out, cur, w = [], '', 0
+    for ch in str(s):
+        cw = 2 if ord(ch) > 127 else 1
+        if w + cw > maxw and cur:
+            out.append(cur)
+            cur, w = '', 0
+        cur += ch
+        w += cw
+    if cur:
+        out.append(cur)
+    return out
+
+
 quant_groups = {}
 for q in D['quants']:
     key = (q['model'], q.get('panel', ''))
@@ -120,13 +168,22 @@ def chart(key, lang='zh', dark=False):
     if lang == 'en' and unit == '分':
         unit = 'score'
     is_elo = key == 'brief'
+    # official reference lines: four original models from the Qwen official panel
     off = {}
     for m, rowname in MODELS.items():
         v = rows[rowname]['scores'].get(key)
         if isinstance(v, (int, float)):
             off[m] = v
+    # new models: only published same-protocol cells
+    for m, cfg in EXTRA_MODELS.items():
+        if key not in cfg['keys']:
+            continue
+        v = MU_BY_ID[cfg['id']]['scores'].get(key)
+        if isinstance(v, (int, float)):
+            off[m] = v
     if len(off) < 4:
         return None
+    extra_present = any(m in off for m in EXTRA_MODELS)
     series = []
     for (m, pid), qs in quant_groups.items():
         if m not in off:
@@ -140,9 +197,22 @@ def chart(key, lang='zh', dark=False):
             series.append({'model': m, 'panel': pid, 'provider': qs[0].get('provider', ''),
                            'color': qs[0].get('color') or P['series'][m],
                            'base': base, 'pts': pts})
+    # new-model quant curves: Unsloth Top-1 fidelity from unified/local-quant
+    for m, cfg in EXTRA_MODELS.items():
+        if m not in off:
+            continue
+        base = off[m]
+        pts = []
+        for p in sorted(UN_BY_ID[cfg['id']]['points'], key=lambda x: x['gb']):
+            pts.append({'gb': p['gb'], 'q': p['q'], 'est': base * p['top1'] / 100.0,
+                        'fid': p['top1'], 'provider': cfg['provider']})
+        if pts:
+            series.append({'model': m, 'panel': cfg['id'], 'provider': cfg['provider'],
+                           'label': cfg['label'], 'color': P['series'][m],
+                           'base': base, 'pts': pts, 'extra': True})
 
-    W, H = 1000, 560
-    ml, mr, mt, mb = 92, 210, 92, 92
+    W, H = 1080, 640
+    ml, mr, mt, mb = 92, 265, 96, 96
     pw, ph = W - ml - mr, H - mt - mb
     vals = [p['est'] for s in series for p in s['pts']] + list(off.values())
     vmin, vmax = min(vals), max(vals)
@@ -160,7 +230,7 @@ def chart(key, lang='zh', dark=False):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(name)}{L["aria"]}">',
         f'<rect width="{W}" height="{H}" fill="{P["bg"]}"/>',
         f'<text x="{ml}" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="{P["title"]}">{esc(name)}{esc(L["title"])}</text>',
-        f'<text x="{ml}" y="58" font-family="system-ui,sans-serif" font-size="12.5" fill="{P["muted"]}">{esc(L["sub"])}</text>',
+        f'<text x="{ml}" y="58" font-family="system-ui,sans-serif" font-size="12.5" fill="{P["muted"]}">{esc(L["sub_new"] if extra_present else L["sub"])}</text>',
         f'<text x="{ml}" y="76" font-family="system-ui,sans-serif" font-size="11.5" fill="{P["warn"]}">{esc(L["warn"])}</text>',
     ]
     if is_elo:
@@ -192,28 +262,42 @@ def chart(key, lang='zh', dark=False):
         pts = sorted(ser['pts'], key=lambda p: p['gb'])
         coords = [(lx(p['gb']), ly(p['est'])) for p in pts]
         d = 'M ' + ' L '.join(f'{x:.1f},{y:.1f}' for x, y in coords)
-        s.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="2.2" stroke-linejoin="round"/>')
+        dash = ' stroke-dasharray="6 3"' if ser.get('extra') else ''
+        s.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="2.2" stroke-linejoin="round"{dash}/>')
         for (x, y), p in zip(coords, pts):
             s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{c}"><title>{esc(ser["model"])} / {esc(p["q"])} / {p["gb"]:g}GB / fidelity {p["fid"]:.1f}% / estimated {p["est"]:.1f}</title></circle>')
 
     lx0, ly0 = ml + pw + 18, mt + 6
     s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="{P["title"]}">{esc(L["legend"])}</text>')
     ly0 += 20
-    for m in MODELS:
-        s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="11" fill="{P["series"][m]}">▬ {esc(m)} · {esc(L["official_short"].format(f"{off[m]:g}"))}</text>')
+    for m in ALL_MODEL_NAMES:
+        if m not in off:
+            continue
+        dagger = ' †' if m in EXTRA_MODELS else ''
+        s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="11" fill="{P["series"][m]}">▬ {esc(m)}{dagger} · {esc(L["official_short"].format(f"{off[m]:g}"))}</text>')
         ly0 += 16
     ly0 += 6
     s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="{P["muted"]}">{"量化线 / 面板" if lang == "zh" else "Quant lines / panels"}</text>')
     ly0 += 16
     for ser in series:
-        if ly0 > H - 70:
+        if ly0 > H - 96:
             break
-        label = f'{ser["model"]} · {ser["provider"].split("（")[0].split("(")[0][:22]}'
+        if ser.get('extra'):
+            label = ser['label']
+        else:
+            label = f'{ser["model"]} · {ser["provider"].split("（")[0].split("(")[0][:22]}'
         s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="9.5" fill="{ser["color"]}">● {esc(label)}</text>')
         ly0 += 15
     s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid1"])}</text>')
     ly0 += 14
     s.append(f'<text x="{lx0}" y="{ly0+4}" font-family="system-ui,sans-serif" font-size="10" fill="{P["muted"]}">{esc(L["fid2"])}</text>')
+    ly0 += 18
+    if extra_present:
+        for line in wrap(L['note_new1'], 44) + wrap(L['note_new2'], 44):
+            if ly0 > H - 26:
+                break
+            s.append(f'<text x="{lx0}" y="{ly0}" font-family="system-ui,sans-serif" font-size="9" fill="{P["muted"]}">{esc(line)}</text>')
+            ly0 += 12
 
     s.append(f'<text x="{ml}" y="{H-10}" font-family="system-ui,sans-serif" font-size="10" fill="{P["foot"]}">{REPO} {esc(L["foot"].format(DATE))}</text>')
     s.append('</svg>')
