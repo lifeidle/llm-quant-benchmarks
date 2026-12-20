@@ -1,129 +1,163 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-label="FrontierCode 2.0 estimated performance (English)">
-<rect width="1000" height="560" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" width="1080" height="640" role="img" aria-label="FrontierCode 2.0 estimated performance (English)">
+<rect width="1080" height="640" fill="#0d1117"/>
 <text x="92" y="34" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="20" font-weight="700" fill="#e6edf3">FrontierCode 2.0 · Official score x quant fidelity = estimated score</text>
-<text x="92" y="58" font-family="system-ui,sans-serif" font-size="12.5" fill="#8b949e">Official BF16 scores for four models; each quant tier is scaled by its own fidelity. Dashed lines mark official reference scores.</text>
+<text x="92" y="58" font-family="system-ui,sans-serif" font-size="12.5" fill="#8b949e">Four models + Muse / Nano (aligned items only) official scores; each tier scaled by its fidelity. Dashed lines = official reference.</text>
 <text x="92" y="76" font-family="system-ui,sans-serif" font-size="11.5" fill="#ff7b72">Estimated only: fidelity comes from each publisher's own panel (100 = panel baseline). Protocols differ across models - direction only.</text>
-<line x1="92" y1="468.0" x2="790" y2="468.0" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="472.0" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">6</text>
-<line x1="92" y1="392.8" x2="790" y2="392.8" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="396.8" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">11</text>
-<line x1="92" y1="317.6" x2="790" y2="317.6" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="321.6" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">15</text>
-<line x1="92" y1="242.4" x2="790" y2="242.4" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="246.4" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">20</text>
-<line x1="92" y1="167.2" x2="790" y2="167.2" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="171.2" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">24</text>
-<line x1="92" y1="92.0" x2="790" y2="92.0" stroke="#30363d" stroke-width="1"/>
-<text x="84" y="96.0" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">29</text>
-<line x1="119.0" y1="468" x2="119.0" y2="473" stroke="#6e7681"/>
-<text x="119.0" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">8</text>
-<line x1="164.2" y1="468" x2="164.2" y2="473" stroke="#6e7681"/>
-<text x="164.2" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">10</text>
-<line x1="259.4" y1="468" x2="259.4" y2="473" stroke="#6e7681"/>
-<text x="259.4" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">16</text>
-<line x1="341.5" y1="468" x2="341.5" y2="473" stroke="#6e7681"/>
-<text x="341.5" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">24</text>
-<line x1="444.9" y1="468" x2="444.9" y2="473" stroke="#6e7681"/>
-<text x="444.9" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">40</text>
-<line x1="540.0" y1="468" x2="540.0" y2="473" stroke="#6e7681"/>
-<text x="540.0" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">64</text>
-<line x1="630.4" y1="468" x2="630.4" y2="473" stroke="#6e7681"/>
-<text x="630.4" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">100</text>
-<line x1="725.5" y1="468" x2="725.5" y2="473" stroke="#6e7681"/>
-<text x="725.5" y="488" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">160</text>
-<text x="441.0" y="530" font-family="system-ui,sans-serif" font-size="12.5" fill="#e6edf3" text-anchor="middle">GGUF file size (GB, log scale)</text>
-<text x="24" y="280.0" font-family="system-ui,sans-serif" font-size="12" fill="#e6edf3" text-anchor="middle" transform="rotate(-90 24 280.0)">Estimated score</text>
-<line x1="341.5" y1="92" x2="341.5" y2="468" stroke="#d29922" stroke-width="1.3" stroke-dasharray="4 4"/>
-<text x="346.5" y="106" font-family="system-ui,sans-serif" font-size="10.5" fill="#d29922">24GB</text>
-<line x1="92" y1="303.9" x2="790" y2="303.9" stroke="#ff922b" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
-<line x1="92" y1="124.0" x2="790" y2="124.0" stroke="#b197fc" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
-<line x1="92" y1="323.5" x2="790" y2="323.5" stroke="#4cc9f0" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
-<line x1="92" y1="320.2" x2="790" y2="320.2" stroke="#51cf66" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
-<path d="M 160.1,319.6 L 179.8,309.1 L 199.4,308.6 L 217.3,308.0 L 232.3,305.5 L 247.6,306.6 L 261.9,305.2 L 274.0,305.2 L 286.6,305.5 L 298.4,307.5 L 309.5,304.1 L 320.1,304.7 L 330.2,306.1 L 338.9,306.3 L 347.3,304.7 L 356.9,303.9 L 365.3,304.1 L 371.2,304.7 L 381.2,303.9 L 390.0,305.0 L 447.4,305.2" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="160.1" cy="319.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ1_S / 9.8GB / fidelity 94.0% / estimated 15.1</title></circle>
-<circle cx="179.8" cy="309.1" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ1_M / 10.8GB / fidelity 98.0% / estimated 15.8</title></circle>
-<circle cx="199.4" cy="308.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_XXS / 11.9GB / fidelity 98.2% / estimated 15.8</title></circle>
-<circle cx="217.3" cy="308.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_XS / 13GB / fidelity 98.4% / estimated 15.8</title></circle>
-<circle cx="232.3" cy="305.5" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_S / 14GB / fidelity 99.4% / estimated 16.0</title></circle>
-<circle cx="247.6" cy="306.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_M / 15.1GB / fidelity 99.0% / estimated 15.9</title></circle>
-<circle cx="261.9" cy="305.2" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q2_K_XL / 16.2GB / fidelity 99.5% / estimated 16.0</title></circle>
-<circle cx="274.0" cy="305.2" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ3_XXS / 17.2GB / fidelity 99.5% / estimated 16.0</title></circle>
-<circle cx="286.6" cy="305.5" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ3_S / 18.3GB / fidelity 99.4% / estimated 16.0</title></circle>
-<circle cx="298.4" cy="307.5" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q3_K_XL / 19.4GB / fidelity 98.6% / estimated 15.9</title></circle>
-<circle cx="309.5" cy="304.1" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ4_XS / 20.5GB / fidelity 99.9% / estimated 16.1</title></circle>
-<circle cx="320.1" cy="304.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ4_NL / 21.6GB / fidelity 99.7% / estimated 16.1</title></circle>
-<circle cx="330.2" cy="306.1" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_S / 22.7GB / fidelity 99.2% / estimated 16.0</title></circle>
-<circle cx="338.9" cy="306.3" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_M / 23.7GB / fidelity 99.1% / estimated 15.9</title></circle>
-<circle cx="347.3" cy="304.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_XL / 24.7GB / fidelity 99.7% / estimated 16.1</title></circle>
-<circle cx="356.9" cy="303.9" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_S / 25.9GB / fidelity 100.0% / estimated 16.1</title></circle>
-<circle cx="365.3" cy="304.1" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_M / 27GB / fidelity 99.9% / estimated 16.1</title></circle>
-<circle cx="371.2" cy="304.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_XL / 27.8GB / fidelity 99.7% / estimated 16.1</title></circle>
-<circle cx="381.2" cy="303.9" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q6_K / 29.2GB / fidelity 100.0% / estimated 16.1</title></circle>
-<circle cx="390.0" cy="305.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q6_K_XL / 30.5GB / fidelity 99.6% / estimated 16.0</title></circle>
-<circle cx="447.4" cy="305.2" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q8_K_XL / 40.5GB / fidelity 99.5% / estimated 16.0</title></circle>
-<path d="M 199.1,312.3 L 216.7,309.8 L 232.8,304.9 L 247.8,305.8" fill="none" stroke="#d6336c" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="199.1" cy="312.3" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ2_S / 11.88GB / fidelity 96.8% / estimated 15.6</title></circle>
-<circle cx="216.7" cy="309.8" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO Q2_K_XL / 12.96GB / fidelity 97.7% / estimated 15.7</title></circle>
-<circle cx="232.8" cy="304.9" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ3_XXS / 14.03GB / fidelity 99.6% / estimated 16.0</title></circle>
-<circle cx="247.8" cy="305.8" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ3_S / 15.11GB / fidelity 99.3% / estimated 16.0</title></circle>
-<path d="M 128.9,344.4 L 149.5,334.8 L 166.2,329.8 L 197.7,325.9" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="128.9" cy="344.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ2_XS / 8.4GB / fidelity 91.4% / estimated 13.6</title></circle>
-<circle cx="149.5" cy="334.8" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ2_S / 9.3GB / fidelity 95.3% / estimated 14.2</title></circle>
-<circle cx="166.2" cy="329.8" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ3_XXS / 10.1GB / fidelity 97.4% / estimated 14.5</title></circle>
-<circle cx="197.7" cy="325.9" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ3_S / 11.8GB / fidelity 99.0% / estimated 14.8</title></circle>
-<path d="M 128.9,355.0 L 160.1,334.4 L 201.1,328.3" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="128.9" cy="355.0" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ2_S / 8.4GB / fidelity 87.1% / estimated 13.0</title></circle>
-<circle cx="160.1" cy="334.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q2_K_XL / 9.8GB / fidelity 95.5% / estimated 14.2</title></circle>
-<circle cx="201.1" cy="328.3" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ3_S / 12GB / fidelity 98.0% / estimated 14.6</title></circle>
-<path d="M 92.0,410.0 L 98.0,340.1 L 119.0,330.2 L 182.2,324.4 L 235.9,323.7" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="92.0" cy="410.0" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ1_S / 6.19GB / fidelity 64.5% / estimated 9.6</title></circle>
-<circle cx="98.0" cy="340.1" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ2_XXS / 7.21GB / fidelity 93.2% / estimated 13.9</title></circle>
-<circle cx="119.0" cy="330.2" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ2_XS / 8GB / fidelity 97.2% / estimated 14.5</title></circle>
-<circle cx="182.2" cy="324.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ3_XXS / 10.93GB / fidelity 99.6% / estimated 14.8</title></circle>
-<circle cx="235.9" cy="323.7" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ4_XS / 14.25GB / fidelity 99.9% / estimated 14.9</title></circle>
-<path d="M 92.0,436.7 L 160.1,326.2 L 218.9,324.7 L 278.7,325.6 L 333.7,322.0 L 392.6,320.4" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="92.0" cy="436.7" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ1_M / 6.7GB / fidelity 53.5% / estimated 8.0</title></circle>
-<circle cx="160.1" cy="326.2" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q2_K_XL / 9.8GB / fidelity 98.9% / estimated 14.7</title></circle>
-<circle cx="218.9" cy="324.7" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q3_K_XL / 13.1GB / fidelity 99.5% / estimated 14.8</title></circle>
-<circle cx="278.7" cy="325.6" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q4_K_XL / 17.6GB / fidelity 99.1% / estimated 14.8</title></circle>
-<circle cx="333.7" cy="322.0" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q6_K_M / 23.1GB / fidelity 100.6% / estimated 15.0</title></circle>
-<circle cx="392.6" cy="320.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / FP8 / 30.9GB / fidelity 101.2% / estimated 15.1</title></circle>
-<path d="M 547.5,143.6 L 552.3,143.0 L 574.3,126.7 L 594.1,123.3" fill="none" stroke="#7048e8" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="547.5" cy="143.6" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ Q2_0 / 66.4GB / fidelity 95.6% / estimated 25.9</title></circle>
-<circle cx="552.3" cy="143.0" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ2_XS / 68GB / fidelity 95.7% / estimated 25.9</title></circle>
-<circle cx="574.3" cy="126.7" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ3_XXS / 75.8GB / fidelity 99.4% / estimated 26.9</title></circle>
-<circle cx="594.1" cy="123.3" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ3_S / 83.6GB / fidelity 100.2% / estimated 27.1</title></circle>
-<path d="M 92.0,374.6 L 92.0,357.5 L 92.0,340.4 L 139.5,325.7 L 186.4,320.6 L 213.2,317.8" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="92.0" cy="374.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 3.9GB / 3.85GB / fidelity 78.0% / estimated 11.8</title></circle>
-<circle cx="92.0" cy="357.5" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 4.7GB / 4.72GB / fidelity 84.9% / estimated 12.8</title></circle>
-<circle cx="92.0" cy="340.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 5.4GB / 5.38GB / fidelity 91.8% / estimated 13.9</title></circle>
-<circle cx="139.5" cy="325.7" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 8.9GB / 8.85GB / fidelity 97.8% / estimated 14.8</title></circle>
-<circle cx="186.4" cy="320.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 11.2GB / 11.16GB / fidelity 99.9% / estimated 15.1</title></circle>
-<circle cx="213.2" cy="317.8" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 12.8GB / 12.74GB / fidelity 101.0% / estimated 15.2</title></circle>
-<path d="M 195.3,322.4 L 226.9,321.4 L 255.3,321.3 L 266.9,321.1 L 279.0,321.1 L 298.1,322.1 L 322.3,321.4" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="195.3" cy="322.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / IQ3_XXS / 11.66GB / fidelity 99.1% / estimated 15.0</title></circle>
-<circle cx="226.9" cy="321.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q3_K_M / 13.63GB / fidelity 99.5% / estimated 15.0</title></circle>
-<circle cx="255.3" cy="321.3" r="3" fill="#2f9e44"><title>Inkling2 Mini / IQ4_XS / 15.68GB / fidelity 99.5% / estimated 15.0</title></circle>
-<circle cx="266.9" cy="321.1" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q4_K_M / 16.61GB / fidelity 99.7% / estimated 15.0</title></circle>
-<circle cx="279.0" cy="321.1" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q4_K_XL / 17.63GB / fidelity 99.6% / estimated 15.0</title></circle>
-<circle cx="298.1" cy="322.1" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q5_K_M / 19.37GB / fidelity 99.2% / estimated 15.0</title></circle>
-<circle cx="322.3" cy="321.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q6_K / 21.83GB / fidelity 99.5% / estimated 15.0</title></circle>
-<text x="808" y="98" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#e6edf3">Model / official score</text>
-<text x="808" y="118" font-family="system-ui,sans-serif" font-size="11" fill="#ff922b">▬ Qwen4-35B-A3B · Official 16.1</text>
-<text x="808" y="134" font-family="system-ui,sans-serif" font-size="11" fill="#b197fc">▬ Qwen3.8-Flash-Next · Official 27.1</text>
-<text x="808" y="150" font-family="system-ui,sans-serif" font-size="11" fill="#4cc9f0">▬ Qwen3.8-27B · Official 14.9</text>
-<text x="808" y="166" font-family="system-ui,sans-serif" font-size="11" fill="#51cf66">▬ Inkling2 Mini · Official 15.1</text>
-<text x="808" y="188" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#8b949e">Quant lines / panels</text>
-<text x="808" y="204" font-family="system-ui,sans-serif" font-size="9.5" fill="#e8590c">● Qwen4-35B-A3B · Unsloth Dynamic v3.1</text>
-<text x="808" y="219" font-family="system-ui,sans-serif" font-size="9.5" fill="#d6336c">● Qwen4-35B-A3B · ISTA-DASLab GSQ-RCO</text>
-<text x="808" y="234" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · ISTA-DASLab GSQ-RCO</text>
-<text x="808" y="249" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · Unsloth Dynamic v3.1</text>
-<text x="808" y="264" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · KarLexAI KLX</text>
-<text x="808" y="279" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · superalesha</text>
-<text x="808" y="294" font-family="system-ui,sans-serif" font-size="9.5" fill="#7048e8">● Qwen3.8-Flash-Next · ISTA-DASLab GSQ-RCO</text>
-<text x="808" y="309" font-family="system-ui,sans-serif" font-size="9.5" fill="#2f9e44">● Inkling2 Mini · LookAtMyQuant</text>
-<text x="808" y="324" font-family="system-ui,sans-serif" font-size="9.5" fill="#2f9e44">● Inkling2 Mini · QUASAR-QAT</text>
-<text x="808" y="343" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">Fidelity = geometric mean</text>
-<text x="808" y="357" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">of per-test retention</text>
-<text x="92" y="550" font-family="system-ui,sans-serif" font-size="10" fill="#6e7681">github.com/lifeidle/llm-quant-benchmarks · Data checked 2026-12-06 · See METHODS / SOURCES</text>
+<line x1="92" y1="544.0" x2="815" y2="544.0" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="548.0" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">6</text>
+<line x1="92" y1="454.4" x2="815" y2="454.4" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="458.4" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">11</text>
+<line x1="92" y1="364.8" x2="815" y2="364.8" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="368.8" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">16</text>
+<line x1="92" y1="275.2" x2="815" y2="275.2" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="279.2" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">21</text>
+<line x1="92" y1="185.6" x2="815" y2="185.6" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="189.6" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">25</text>
+<line x1="92" y1="96.0" x2="815" y2="96.0" stroke="#30363d" stroke-width="1"/>
+<text x="84" y="100.0" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="end">30</text>
+<line x1="120.0" y1="544" x2="120.0" y2="549" stroke="#6e7681"/>
+<text x="120.0" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">8</text>
+<line x1="166.8" y1="544" x2="166.8" y2="549" stroke="#6e7681"/>
+<text x="166.8" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">10</text>
+<line x1="265.4" y1="544" x2="265.4" y2="549" stroke="#6e7681"/>
+<text x="265.4" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">16</text>
+<line x1="350.4" y1="544" x2="350.4" y2="549" stroke="#6e7681"/>
+<text x="350.4" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">24</text>
+<line x1="457.5" y1="544" x2="457.5" y2="549" stroke="#6e7681"/>
+<text x="457.5" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">40</text>
+<line x1="556.1" y1="544" x2="556.1" y2="549" stroke="#6e7681"/>
+<text x="556.1" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">64</text>
+<line x1="649.7" y1="544" x2="649.7" y2="549" stroke="#6e7681"/>
+<text x="649.7" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">100</text>
+<line x1="748.2" y1="544" x2="748.2" y2="549" stroke="#6e7681"/>
+<text x="748.2" y="564" font-family="system-ui,sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">160</text>
+<text x="453.5" y="610" font-family="system-ui,sans-serif" font-size="12.5" fill="#e6edf3" text-anchor="middle">GGUF file size (GB, log scale)</text>
+<text x="24" y="320.0" font-family="system-ui,sans-serif" font-size="12" fill="#e6edf3" text-anchor="middle" transform="rotate(-90 24 320.0)">Estimated score</text>
+<line x1="350.4" y1="96" x2="350.4" y2="544" stroke="#d29922" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="355.4" y="110" font-family="system-ui,sans-serif" font-size="10.5" fill="#d29922">24GB</text>
+<line x1="92" y1="356.7" x2="815" y2="356.7" stroke="#ff922b" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<line x1="92" y1="153.6" x2="815" y2="153.6" stroke="#b197fc" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<line x1="92" y1="378.9" x2="815" y2="378.9" stroke="#4cc9f0" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<line x1="92" y1="375.2" x2="815" y2="375.2" stroke="#51cf66" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<line x1="92" y1="170.3" x2="815" y2="170.3" stroke="#20c997" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<line x1="92" y1="133.3" x2="815" y2="133.3" stroke="#ff8787" stroke-width="1" stroke-dasharray="5 5" opacity="0.5"/>
+<path d="M 162.6,374.5 L 182.9,362.6 L 203.3,362.0 L 221.8,361.4 L 237.4,358.6 L 253.2,359.9 L 268.0,358.3 L 280.5,358.3 L 293.5,358.6 L 305.8,360.8 L 317.3,357.0 L 328.3,357.7 L 338.7,359.2 L 347.7,359.5 L 356.4,357.7 L 366.4,356.7 L 375.1,357.0 L 381.2,357.7 L 391.5,356.7 L 400.6,358.0 L 460.1,358.3" fill="none" stroke="#e8590c" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="162.6" cy="374.5" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ1_S / 9.8GB / fidelity 94.0% / estimated 15.1</title></circle>
+<circle cx="182.9" cy="362.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ1_M / 10.8GB / fidelity 98.0% / estimated 15.8</title></circle>
+<circle cx="203.3" cy="362.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_XXS / 11.9GB / fidelity 98.2% / estimated 15.8</title></circle>
+<circle cx="221.8" cy="361.4" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_XS / 13GB / fidelity 98.4% / estimated 15.8</title></circle>
+<circle cx="237.4" cy="358.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_S / 14GB / fidelity 99.4% / estimated 16.0</title></circle>
+<circle cx="253.2" cy="359.9" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ2_M / 15.1GB / fidelity 99.0% / estimated 15.9</title></circle>
+<circle cx="268.0" cy="358.3" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q2_K_XL / 16.2GB / fidelity 99.5% / estimated 16.0</title></circle>
+<circle cx="280.5" cy="358.3" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ3_XXS / 17.2GB / fidelity 99.5% / estimated 16.0</title></circle>
+<circle cx="293.5" cy="358.6" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ3_S / 18.3GB / fidelity 99.4% / estimated 16.0</title></circle>
+<circle cx="305.8" cy="360.8" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q3_K_XL / 19.4GB / fidelity 98.6% / estimated 15.9</title></circle>
+<circle cx="317.3" cy="357.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ4_XS / 20.5GB / fidelity 99.9% / estimated 16.1</title></circle>
+<circle cx="328.3" cy="357.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-IQ4_NL / 21.6GB / fidelity 99.7% / estimated 16.1</title></circle>
+<circle cx="338.7" cy="359.2" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_S / 22.7GB / fidelity 99.2% / estimated 16.0</title></circle>
+<circle cx="347.7" cy="359.5" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_M / 23.7GB / fidelity 99.1% / estimated 15.9</title></circle>
+<circle cx="356.4" cy="357.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q4_K_XL / 24.7GB / fidelity 99.7% / estimated 16.1</title></circle>
+<circle cx="366.4" cy="356.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_S / 25.9GB / fidelity 100.0% / estimated 16.1</title></circle>
+<circle cx="375.1" cy="357.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_M / 27GB / fidelity 99.9% / estimated 16.1</title></circle>
+<circle cx="381.2" cy="357.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q5_K_XL / 27.8GB / fidelity 99.7% / estimated 16.1</title></circle>
+<circle cx="391.5" cy="356.7" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q6_K / 29.2GB / fidelity 100.0% / estimated 16.1</title></circle>
+<circle cx="400.6" cy="358.0" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q6_K_XL / 30.5GB / fidelity 99.6% / estimated 16.0</title></circle>
+<circle cx="460.1" cy="358.3" r="3" fill="#e8590c"><title>Qwen4-35B-A3B / UD-Q8_K_XL / 40.5GB / fidelity 99.5% / estimated 16.0</title></circle>
+<path d="M 202.9,366.3 L 221.2,363.5 L 237.8,357.9 L 253.4,358.9" fill="none" stroke="#d6336c" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="202.9" cy="366.3" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ2_S / 11.88GB / fidelity 96.8% / estimated 15.6</title></circle>
+<circle cx="221.2" cy="363.5" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO Q2_K_XL / 12.96GB / fidelity 97.7% / estimated 15.7</title></circle>
+<circle cx="237.8" cy="357.9" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ3_XXS / 14.03GB / fidelity 99.6% / estimated 16.0</title></circle>
+<circle cx="253.4" cy="358.9" r="3" fill="#d6336c"><title>Qwen4-35B-A3B / GSQ-RCO IQ3_S / 15.11GB / fidelity 99.3% / estimated 16.0</title></circle>
+<path d="M 130.2,402.5 L 151.6,391.7 L 168.9,386.0 L 201.5,381.6" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="130.2" cy="402.5" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ2_XS / 8.4GB / fidelity 91.4% / estimated 13.6</title></circle>
+<circle cx="151.6" cy="391.7" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ2_S / 9.3GB / fidelity 95.3% / estimated 14.2</title></circle>
+<circle cx="168.9" cy="386.0" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ3_XXS / 10.1GB / fidelity 97.4% / estimated 14.5</title></circle>
+<circle cx="201.5" cy="381.6" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / GSQ IQ3_S / 11.8GB / fidelity 99.0% / estimated 14.8</title></circle>
+<path d="M 130.2,414.4 L 162.6,391.2 L 205.0,384.3" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="130.2" cy="414.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ2_S / 8.4GB / fidelity 87.1% / estimated 13.0</title></circle>
+<circle cx="162.6" cy="391.2" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q2_K_XL / 9.8GB / fidelity 95.5% / estimated 14.2</title></circle>
+<circle cx="205.0" cy="384.3" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ3_S / 12GB / fidelity 98.0% / estimated 14.6</title></circle>
+<path d="M 92.0,476.6 L 98.2,397.6 L 120.0,386.5 L 185.4,379.9 L 241.1,379.1" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="92.0" cy="476.6" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ1_S / 6.19GB / fidelity 64.5% / estimated 9.6</title></circle>
+<circle cx="98.2" cy="397.6" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ2_XXS / 7.21GB / fidelity 93.2% / estimated 13.9</title></circle>
+<circle cx="120.0" cy="386.5" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ2_XS / 8GB / fidelity 97.2% / estimated 14.5</title></circle>
+<circle cx="185.4" cy="379.9" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ3_XXS / 10.93GB / fidelity 99.6% / estimated 14.8</title></circle>
+<circle cx="241.1" cy="379.1" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / KLX IQ4_XS / 14.25GB / fidelity 99.9% / estimated 14.9</title></circle>
+<path d="M 92.0,506.7 L 162.6,382.0 L 223.4,380.3 L 285.3,381.3 L 342.4,377.2 L 403.4,375.4" fill="none" stroke="#1c7ed6" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="92.0" cy="506.7" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-IQ1_M / 6.7GB / fidelity 53.5% / estimated 8.0</title></circle>
+<circle cx="162.6" cy="382.0" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q2_K_XL / 9.8GB / fidelity 98.9% / estimated 14.7</title></circle>
+<circle cx="223.4" cy="380.3" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q3_K_XL / 13.1GB / fidelity 99.5% / estimated 14.8</title></circle>
+<circle cx="285.3" cy="381.3" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q4_K_XL / 17.6GB / fidelity 99.1% / estimated 14.8</title></circle>
+<circle cx="342.4" cy="377.2" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / UD-Q6_K_M / 23.1GB / fidelity 100.6% / estimated 15.0</title></circle>
+<circle cx="403.4" cy="375.4" r="3" fill="#1c7ed6"><title>Qwen3.8-27B / FP8 / 30.9GB / fidelity 101.2% / estimated 15.1</title></circle>
+<path d="M 563.8,175.8 L 568.8,175.1 L 591.6,156.7 L 612.1,152.9" fill="none" stroke="#7048e8" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="563.8" cy="175.8" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ Q2_0 / 66.4GB / fidelity 95.6% / estimated 25.9</title></circle>
+<circle cx="568.8" cy="175.1" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ2_XS / 68GB / fidelity 95.7% / estimated 25.9</title></circle>
+<circle cx="591.6" cy="156.7" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ3_XXS / 75.8GB / fidelity 99.4% / estimated 26.9</title></circle>
+<circle cx="612.1" cy="152.9" r="3" fill="#7048e8"><title>Qwen3.8-Flash-Next / GSQ IQ3_S / 83.6GB / fidelity 100.2% / estimated 27.1</title></circle>
+<path d="M 92.0,436.6 L 92.0,417.3 L 92.0,397.9 L 141.2,381.3 L 189.8,375.6 L 217.6,372.4" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="92.0" cy="436.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 3.9GB / 3.85GB / fidelity 78.0% / estimated 11.8</title></circle>
+<circle cx="92.0" cy="417.3" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 4.7GB / 4.72GB / fidelity 84.9% / estimated 12.8</title></circle>
+<circle cx="92.0" cy="397.9" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 5.4GB / 5.38GB / fidelity 91.8% / estimated 13.9</title></circle>
+<circle cx="141.2" cy="381.3" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 8.9GB / 8.85GB / fidelity 97.8% / estimated 14.8</title></circle>
+<circle cx="189.8" cy="375.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 11.2GB / 11.16GB / fidelity 99.9% / estimated 15.1</title></circle>
+<circle cx="217.6" cy="372.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / LAMQ 12.8GB / 12.74GB / fidelity 101.0% / estimated 15.2</title></circle>
+<path d="M 199.0,377.6 L 231.7,376.6 L 261.1,376.4 L 273.2,376.1 L 285.7,376.2 L 305.4,377.3 L 330.5,376.5" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="199.0" cy="377.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / IQ3_XXS / 11.66GB / fidelity 99.1% / estimated 15.0</title></circle>
+<circle cx="231.7" cy="376.6" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q3_K_M / 13.63GB / fidelity 99.5% / estimated 15.0</title></circle>
+<circle cx="261.1" cy="376.4" r="3" fill="#2f9e44"><title>Inkling2 Mini / IQ4_XS / 15.68GB / fidelity 99.5% / estimated 15.0</title></circle>
+<circle cx="273.2" cy="376.1" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q4_K_M / 16.61GB / fidelity 99.7% / estimated 15.0</title></circle>
+<circle cx="285.7" cy="376.2" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q4_K_XL / 17.63GB / fidelity 99.6% / estimated 15.0</title></circle>
+<circle cx="305.4" cy="377.3" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q5_K_M / 19.37GB / fidelity 99.2% / estimated 15.0</title></circle>
+<circle cx="330.5" cy="376.5" r="3" fill="#2f9e44"><title>Inkling2 Mini / Q6_K / 21.83GB / fidelity 99.5% / estimated 15.0</title></circle>
+<path d="M 181.8,224.1 L 196.3,216.6 L 209.4,213.6 L 212.6,212.3 L 223.7,207.3 L 227.4,206.4 L 239.1,202.4 L 261.1,195.1 L 303.5,185.0 L 309.7,184.1 L 330.0,182.4 L 369.2,178.3 L 394.4,177.0" fill="none" stroke="#20c997" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<circle cx="181.8" cy="224.1" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ2_XXS / 10.74GB / fidelity 88.9% / estimated 23.3</title></circle>
+<circle cx="196.3" cy="216.6" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ2_XS / 11.51GB / fidelity 90.4% / estimated 23.7</title></circle>
+<circle cx="209.4" cy="213.6" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ2_M / 12.25GB / fidelity 91.0% / estimated 23.8</title></circle>
+<circle cx="212.6" cy="212.3" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q2_K_XL / 12.44GB / fidelity 91.3% / estimated 23.9</title></circle>
+<circle cx="223.7" cy="207.3" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ3_XXS / 13.12GB / fidelity 92.3% / estimated 24.2</title></circle>
+<circle cx="227.4" cy="206.4" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ3_M / 13.35GB / fidelity 92.5% / estimated 24.2</title></circle>
+<circle cx="239.1" cy="202.4" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q3_K_XL / 14.12GB / fidelity 93.3% / estimated 24.5</title></circle>
+<circle cx="261.1" cy="195.1" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-IQ4_XS / 15.68GB / fidelity 94.9% / estimated 24.9</title></circle>
+<circle cx="303.5" cy="185.0" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q5_K_M / 19.19GB / fidelity 97.0% / estimated 25.4</title></circle>
+<circle cx="309.7" cy="184.1" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q5_K_L / 19.77GB / fidelity 97.1% / estimated 25.5</title></circle>
+<circle cx="330.0" cy="182.4" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q5_K_XL / 21.78GB / fidelity 97.5% / estimated 25.5</title></circle>
+<circle cx="369.2" cy="178.3" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / UD-Q6_K_XL / 26.25GB / fidelity 98.3% / estimated 25.8</title></circle>
+<circle cx="394.4" cy="177.0" r="3" fill="#20c997"><title>Muse Glimmer 1.5-30B / Q8_0 / 29.61GB / fidelity 98.6% / estimated 25.8</title></circle>
+<path d="M 373.2,227.9 L 448.6,178.8 L 464.7,174.0 L 503.9,152.7 L 518.0,142.3 L 535.5,133.3" fill="none" stroke="#ff8787" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<circle cx="373.2" cy="227.9" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-IQ2_XXS / 26.76GB / fidelity 81.8% / estimated 23.1</title></circle>
+<circle cx="448.6" cy="178.8" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-Q2_K_XL / 38.33GB / fidelity 91.3% / estimated 25.7</title></circle>
+<circle cx="464.7" cy="174.0" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-IQ3_XXS / 41.4GB / fidelity 92.2% / estimated 26.0</title></circle>
+<circle cx="503.9" cy="152.7" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-Q3_K_XL / 49.91GB / fidelity 96.3% / estimated 27.2</title></circle>
+<circle cx="518.0" cy="142.3" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-Q4_K_XL / 53.38GB / fidelity 98.3% / estimated 27.7</title></circle>
+<circle cx="535.5" cy="133.3" r="3" fill="#ff8787"><title>Mistral 5 Nano 95B / UD-Q8_K_XL / 58.02GB / fidelity 100.0% / estimated 28.2</title></circle>
+<text x="833" y="102" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#e6edf3">Model / official score</text>
+<text x="833" y="122" font-family="system-ui,sans-serif" font-size="11" fill="#ff922b">▬ Qwen4-35B-A3B · Official 16.1</text>
+<text x="833" y="138" font-family="system-ui,sans-serif" font-size="11" fill="#b197fc">▬ Qwen3.8-Flash-Next · Official 27.1</text>
+<text x="833" y="154" font-family="system-ui,sans-serif" font-size="11" fill="#4cc9f0">▬ Qwen3.8-27B · Official 14.9</text>
+<text x="833" y="170" font-family="system-ui,sans-serif" font-size="11" fill="#51cf66">▬ Inkling2 Mini · Official 15.1</text>
+<text x="833" y="186" font-family="system-ui,sans-serif" font-size="11" fill="#20c997">▬ Muse Glimmer 1.5-30B † · Official 26.2</text>
+<text x="833" y="202" font-family="system-ui,sans-serif" font-size="11" fill="#ff8787">▬ Mistral 5 Nano 95B † · Official 28.2</text>
+<text x="833" y="224" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#8b949e">Quant lines / panels</text>
+<text x="833" y="240" font-family="system-ui,sans-serif" font-size="9.5" fill="#e8590c">● Qwen4-35B-A3B · Unsloth Dynamic v3.1</text>
+<text x="833" y="255" font-family="system-ui,sans-serif" font-size="9.5" fill="#d6336c">● Qwen4-35B-A3B · ISTA-DASLab GSQ-RCO</text>
+<text x="833" y="270" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · ISTA-DASLab GSQ-RCO</text>
+<text x="833" y="285" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · Unsloth Dynamic v3.1</text>
+<text x="833" y="300" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · KarLexAI KLX</text>
+<text x="833" y="315" font-family="system-ui,sans-serif" font-size="9.5" fill="#1c7ed6">● Qwen3.8-27B · superalesha</text>
+<text x="833" y="330" font-family="system-ui,sans-serif" font-size="9.5" fill="#7048e8">● Qwen3.8-Flash-Next · ISTA-DASLab GSQ-RCO</text>
+<text x="833" y="345" font-family="system-ui,sans-serif" font-size="9.5" fill="#2f9e44">● Inkling2 Mini · LookAtMyQuant</text>
+<text x="833" y="360" font-family="system-ui,sans-serif" font-size="9.5" fill="#2f9e44">● Inkling2 Mini · QUASAR-QAT</text>
+<text x="833" y="375" font-family="system-ui,sans-serif" font-size="9.5" fill="#20c997">● Muse 1.5 · Unsloth UD v3.1（Top-1）</text>
+<text x="833" y="390" font-family="system-ui,sans-serif" font-size="9.5" fill="#ff8787">● Mistral Nano · Unsloth UD（Top-1）</text>
+<text x="833" y="409" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">Fidelity = geometric mean</text>
+<text x="833" y="423" font-family="system-ui,sans-serif" font-size="10" fill="#8b949e">of per-test retention</text>
+<text x="833" y="437" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">† Dashed = new models: Muse (Meta table, 5 </text>
+<text x="833" y="449" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">aligned items: tb/ds/fc/brief/auto), Nano (A</text>
+<text x="833" y="461" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">A table, 3 items: tb/fc/auto); fidelity = Un</text>
+<text x="833" y="473" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">sloth Top-1 (not downstream retention)</text>
+<text x="833" y="485" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">Missing items are not imputed; a different f</text>
+<text x="833" y="497" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">idelity layer from the four models - directi</text>
+<text x="833" y="509" font-family="system-ui,sans-serif" font-size="9" fill="#8b949e">on only</text>
+<text x="92" y="630" font-family="system-ui,sans-serif" font-size="10" fill="#6e7681">github.com/lifeidle/llm-quant-benchmarks · Data checked 2026-12-20 · See METHODS / SOURCES</text>
 </svg>
