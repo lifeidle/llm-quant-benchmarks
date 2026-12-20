@@ -56,7 +56,7 @@ assets/decision/data.json + bench_matrix + provenance
 | 13 | `gen_png.py` | 全部 SVG | 100 张透明 PNG（带主题化仓库地址水印） | 去掉 SVG 背景矩形与图内仓库地址行后 Chrome 无头透明渲染，Pillow 加亮/暗底部水印；**所有 100 张 SVG 与 100 张 PNG 均含仓库地址**；需 Chrome/Edge + Pillow |
 | 14 | `sync_site_link.py` | 12 个 HTML + ABOUT.md | 在线基准分析站链接块 | 幂等注入 `https://models.specul.com/benchmark/` 到所有页面、模板与 Website 字段，标记注释防重复；生成器重跑后需再跑本脚本 |
 | 15 | `audit_sources.py` | 本地 quality JSON + 官方原文 markdown | `AUDIT.md` + `audit-results.json` | 核对工具：把本地数值与发布方原文表逐项比对（KLD 数值容差、top-1 精度）；原文需先下载到 `/tmp/verify` |
-| 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、60 档保真度、9 面板逐格值、质量曲线、19 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 60 档 tiers JSON）；供外部 AI 直接核对 |
+| 16 | `gen_ledger.py` | 全部数据 JSON + audit.json | `DATA-LEDGER.md` | **权威数据总台账（单一文件）**：官方分、60 档保真度、9 面板逐格值、质量曲线、22 组来源、6 项缺口、复核修正、在线站点同步清单（含可直接替换的 60 档 tiers JSON）；供外部 AI 直接核对 |
 | 17 | `gen_matrix4d.py` | decision + bench_matrix + provenance data | `assets/matrix4d/data.json` | 分层选型矩阵唯一数据源：60 档重组为「模型（前置）× L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径」，只打标签不新增数字 |
 | 18 | `gen_matrix4d_html.py` | `assets/matrix4d/data.json` + `matrix4d_template.html` | `matrix4d.html` | 离线自包含联动页：先选模型，标签组随模型动态重建；层内或、层间且；筛选结果即时重绘为大型体积×保真度点阵图（甜点区/标签避让/悬停详情/点击锁定表格）；表头排序，逐行跳同协议图与来源 |
 | 19 | `gen_matrix4d_overview.py` | `assets/matrix4d/data.json` | `assets/matrix4d/` 4 张 SVG（中英 × 明暗） | 静态总览：四模型卡 + 三层标签分布 + 口径红线，供 README 与无 JS 场景阅读 |
@@ -112,7 +112,7 @@ python tools/gen_png.py      # 需 Chrome/Edge + Pillow
 | 组织协议 | `assets/quant_orgs/data.json` | 16 家 × 19 项评测协议共同性 |
 | 决策 | `assets/decision/data.json` | 60 档两级估算数据 |
 | 测试探索 | `assets/test_explorer/data.json` | 32 测试聚合数据 |
-| 台账 | `assets/provenance/data.json` | 19 组数据、447 数值、6 缺口 |
+| 台账 | `assets/provenance/data.json` | 22 组数据、462 数值、6 缺口 |
 | 分层矩阵 | `assets/matrix4d/data.json` | 60 档按「模型 × L1 显存档位 × L2 量化族/位宽 × L3 发布方/评测口径」重组，不新增数字 |
 
 ---
