@@ -32,6 +32,20 @@
 > **Fidelity protocols differ across models — direction only, not citable absolute scores**. Flash-Next starts at 66GB and cannot run on a single 24GB card; its bars are indicative only.
 > 📊 **For finer per-model / per-provider / per-tier comparisons:** [online benchmark site](https://models.specul.com/benchmark/) — 12 dedicated interactive benchmark pages with the full provenance ledger.
 
+### Open-model official-score panorama (10+ models, cross-protocol reference)
+
+> Muse Glimmer 1.5, Mistral 5 Nano / Flash, DeepSeek V4.1-Flash, Kimi K3.1 Pro, Amazon Ergo, Tencent Hy4 and the four in-repo models on one board - see at a glance who has scores on which benchmark and who leads. **These scores come from different publishers / reasoning efforts / harnesses, not one ruler - reference only, excluded from the estimate lines, no citable absolute comparison**; blank = not published, never fabricated.
+
+**[▶ Open the interactive panorama](site/open-models.html)** (model x benchmark heatmap; toggle normalized / raw, filter to in-repo models, per-model sources and evidence grades):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/model_universe/matrix-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="site/assets/model_universe/matrix-en.png">
+  <img alt="Open-model official-score panorama: model x benchmark heatmap" src="site/assets/model_universe/matrix-en.png">
+</picture>
+
+> Data, source URLs and evidence grades in [model_universe/data.json](site/assets/model_universe/data.json). The rigorous same-protocol estimates remain the overview and per-benchmark charts above.
+
 ---
 
 ## Layered selection matrix (pick a model first)
@@ -367,6 +381,7 @@ Only a tier-by-tier curve under the same model and the same protocol is a reliab
 - 2026-12-06 added `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` with four measured tiers (IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S), drawn in pink `#d6336c` to distinguish it from the orange Unsloth UD line across every chart; sizes are On GPU weights, with the n-gram table listed separately as system-RAM demand.
 - 2026-12-06 re-audited all 19 source groups: 16 matched the official tables exactly, 1 precision-corrected, 1 rebuilt after its figures could not be traced (LAMQ), 1 not independently verifiable behind Cloudflare — see the ledger's [re-audit section](site/SOURCES.en.md).
 - 2026-12-08 added the layered selection matrix: borrowing the three-tier approach from `qwen4-35b-a3b-benchmarks` and putting **model** in front, the 60 tiers can now be filtered as model -> VRAM tier -> quant -> publisher/protocol, with an interactive page and static overview. Data is regrouped only; no new numbers.
+- 2026-12-20: Added open-model official-score panorama - Muse Glimmer / Mistral Nano+Flash / DeepSeek V4.1-Flash / Kimi K3.1 Pro / Amazon Ergo / Tencent Hy4 alongside the four in-repo models in a model x benchmark heatmap, with interactive `open-models.html` and zh/en light/dark static charts. Cross-protocol differences flagged; reference only, excluded from estimate lines; blanks = not published; evidence grades green/yellow. Generator `tools/gen_model_universe.py`, data `assets/model_universe/data.json`.
 - All embedded HTML data is synchronized from JSON by `tools/sync_embedded_data.py`, so offline pages never drift from the data sources.
 
 **Cannot be filled (reasons recorded in the ledger)**
