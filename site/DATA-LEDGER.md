@@ -1,17 +1,17 @@
 # LLM Quant Benchmarks · 权威数据总台账 (DATA-LEDGER)
 
 > **这是本项目的唯一权威数据文件**：包含全部采纳的准确数值、每个数值的官方出处、复核与修正记录，以及在线站点的数据同步清单。
-> 采集与复核日期：2026-12-06 · 21 组数据源 · 459 个可核对数值 · 6 项缺口说明。
+> 采集与复核日期：2026-12-06 · 22 组数据源 · 462 个可核对数值 · 6 项缺口说明。
 > 本文件由 `tools/gen_ledger.py` 从仓库内 JSON 自动生成，请勿手工编辑；引用数字请以文末「来源台账」中的原始链接为准。
 
 ## 目录
 
 1. [核心方法](#1-核心方法)
 2. [四模型官方基准分（12 项）](#2-四模型官方基准分12-项)
-3. [量化档保真度全集（63 档）](#3-量化档保真度全集63-档)
+3. [量化档保真度全集（60 档）](#3-量化档保真度全集60-档)
 4. [同测试基准面板（逐格数值）](#4-同测试基准面板逐格数值)
 5. [量化保真度曲线（逐档 KLD / Top-1）](#5-量化保真度曲线逐档-kld--top-1)
-6. [数据来源台账（21 组）](#6-数据来源台账21-组)
+6. [数据来源台账（22 组）](#6-数据来源台账22-组)
 7. [缺口说明（6 项）](#7-缺口说明6-项)
 8. [复核与修正记录](#8-复核与修正记录)
 9. [在线站点数据同步清单](#9-在线站点数据同步清单)
@@ -48,7 +48,7 @@
 
 > 说明：`brief` 为 Elo 分（越高越好），其余为百分制。表中数值已逐格与官方表核对一致（4 × 12 = 48 个值）。
 
-## 3. 量化档保真度全集（63 档）
+## 3. 量化档保真度全集（60 档）
 
 > 这是生成估算分的档位清单。**在线站点应与此表完全一致**：注意「同步标记」列。
 
@@ -114,9 +114,6 @@
 | Inkling2 Mini | Q4_K_XL | 17.63 | 99.64 | QUASAR-QAT / ink-quasar | gsm=100.1, mmlu=99.9, ifeval=97.6, he=98.1, mbpp=102.3, gpqa=99.9 | 否 | [出处](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) |  |
 | Inkling2 Mini | Q5_K_M | 19.37 | 99.24 | QUASAR-QAT / ink-quasar | gsm=99.5, mmlu=99.5, ifeval=97.4, he=99.4, mbpp=99.1, gpqa=100.5 | 否 | [出处](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) |  |
 | Inkling2 Mini | Q6_K | 21.83 | 99.52 | QUASAR-QAT / ink-quasar | gsm=99.6, mmlu=99.6, ifeval=98.1, he=99.4, mbpp=101, gpqa=99.5 | 否 | [出处](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) |  |
-| Mistral 5 Nano | MXFP4 | 58.5 | 100 | Magnitude 官方 / nano-mag | top1=100, kld=0 | 是 | [出处](—) |  |
-| Mistral 5 Nano | IQ3_XXS | 41 | 95.04 | Magnitude 官方 / nano-mag | top1=95.04, kld=0.0318 | 是 | [出处](—) |  |
-| Mistral 5 Nano | IQ2_XXS | 29.7 | 91.1 | Magnitude 官方 / nano-mag | top1=91.1, kld=0.1061 | 是 | [出处](—) |  |
 
 **在线站点当前多出的 3 个错误档（本仓库已删除，在线须移除）**
 
@@ -572,7 +569,7 @@
 | IQ3_XXS | 41 | 95.04 | 0.0318 | — |
 | IQ2_XXS | 29.7 | 91.1 | 0.1061 | — |
 
-## 6. 数据来源台账（21 组）
+## 6. 数据来源台账（22 组）
 
 | 模型 | 发布方 | 数据集 | 覆盖 / 数字 | 协议 | 原始出处 | 核验镜像 | 状态 |
 |---|---|---|---|---|---|---|---|
@@ -588,6 +585,7 @@
 | Qwen3.8-Flash-Next | ISTA GSQ-RCO | 量化保真度曲线 | 4 quant tiers / 4 | BF16 354GB reference, dev-set KLD + AIME25/GPQA-D/LiveCodeBench v6, task mean 93.12 | [原文](https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | 原页直读 | 已核对（文本表） |
 | DeepSeek-V4.1-Flash-1214 | Unsloth UD v3.1 | 量化保真度曲线 | 9 quant tiers / 9 | Top-1/KLD vs BF16 (lossless) over ~418K tokens / 12 domains (Wikipedia, web, code, multilingual, long-context, chat, math, code-reasoning, tool-calling); avg6 = AIME25 + HMMT Feb26 + GPQA-D + MMLU-Pro + IFEval + LCB v6(32K); acc = avg of 6 (BF16/UD-Q8_K_XL ref = 87.68) | [原文](https://unsloth.ai/docs/models/deepseek-v4.1-flash) | 原页直读 | 已核对（文本表） |
 | DeepSeek-V4.1-Flash-1214 | GSQ-RCO | 量化保真度曲线 | 3 quant tiers / 3 | Same avg6 protocol; claimed vs measured restoration with 95% CI and p-values (IQ1_M 98.70 claimed / 97.24 measured; IQ2_XXS 100.0 / 98.38; IQ2_XS 99.8 / 99.54) | [原文](https://unsloth.ai/docs/models/deepseek-v4.1-flash) | 原页直读 | 已核对（文本表） |
+| Mistral 5 Nano (NemoChonk) | Magnitude 官方 GGUF | 量化保真度曲线 | 3 quant tiers / 3 | Forward KL and Top-1 agreement vs native MXFP4, 24,325 assistant-token positions across 34 held-out prompts (40 turns); MTP drafter + Pixtral vision | [原文](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | 原页直读 | 已核对（文本表） |
 | Qwen3.8-27B | ISTA-DASLab | 同测试绝对分数矩阵 | 8 variants x 7 tests / 56 | 发布方自评：3 项推理基准 AIME25 / GPQA-Diamond / LiveCodeBench v6，加 Wikitext2/C4/FineWeb-Edu PPL 与 5 项 zero-shot 均分。基线为同卡 BF16（53.8GB）。UD 三档为 ISTA 同协议复测对照。 | [原文](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) | https://unsloth.ai/docs/models/qwen3.8.md | 已核对（发布方文本表） |
 | Qwen3.8-Flash-Next | ISTA-DASLab | 同测试绝对分数矩阵 | 5 variants x 5 tests / 24 | 同 27B 面板：AIME25 / GPQA-Diamond / LiveCodeBench v6 + 三项任务均值 + 5 项 zero-shot 均分。基线 BF16（354GB，含 n-gram 分片）。xhigh 推理强度。 | [原文](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) | 原页直读 | 已核对（发布方文本表） |
 | Qwen4-35B-A3B | Unsloth | 同测试绝对分数矩阵 | 22 variants x 4 tests / 66 | 三类测试同协议（A100/B200, thinking on）：① 4-Bench 准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总 300题×4采样，BF16=95.3；② BFCL v3 AST 工具调用 200题×2；③ 视觉 ChartQA/DocVQA/TextVQA 各100题。后两项参考为 UD-Q8_K_XL。 | [原文](https://unsloth.ai/docs/models/qwen4) | 原页直读 | 已核对（发布方文本表） |
@@ -598,7 +596,7 @@
 | Qwen3.8-27B | KarLexAI | 同测试绝对分数矩阵 | 6 variants x 3 tests / 18 | 同一 harness：AIME 2025+2026 合并集 / IFEval / MATH-500，thinking on。KLX 五档 + BF16（约54GB）。同表附与 Unsloth/ISTA 同尺寸文件的配对差值（±1 SE）。 | [原文](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 原页直读 | 已核对（发布方文本表） |
 | Qwen3.8-27B | @superalesha | 同测试绝对分数矩阵 | 11 variants x 2 tests / 13 | 300 冻结任务通过率（maximum thinking, 配对 BF16）+ 独立 240 任务 agentic 阶梯（满分720，噪声底约3分）。 | [原文](https://vramcalculator.com/qwen-3-8-27b-quantization) | 原页直读 | 已核对（发布方文本表） |
 
-**统计**：21 组数据源 · 459 个可核对数值 · 6 项缺口。
+**统计**：22 组数据源 · 462 个可核对数值 · 6 项缺口。
 
 ## 7. 缺口说明（6 项）
 
@@ -701,7 +699,7 @@
 
 ### 9.4 同步来源台账与文案
 
-- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计改为 **459**。
+- 「来源台账」须包含第 8 节的「逐项复核」章节与修正前后对比；数值统计改为 **462**。
 - Inkling LAMQ 面板文案须改为「官方 unmodified 列、基线 94.0/89.6」，删除原「Unsloth UD 对比」表述。
 - Flash-Next D3.1 保真度须用官方精确值（Top-1 三位、KLD 六位）。
 
@@ -1598,48 +1596,6 @@
     "panel": "ink-quasar",
     "primary": false,
     "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松"
-  },
-  {
-    "model": "Mistral 5 Nano",
-    "q": "MXFP4",
-    "gb": 58.5,
-    "fidelity": 100.0,
-    "detail": {
-      "top1": 100.0,
-      "kld": 0.0
-    },
-    "provider": "Magnitude 官方",
-    "panel": "nano-mag",
-    "primary": true,
-    "testNote": "Top-1/KLD vs 原生 MXFP4"
-  },
-  {
-    "model": "Mistral 5 Nano",
-    "q": "IQ3_XXS",
-    "gb": 41.0,
-    "fidelity": 95.04,
-    "detail": {
-      "top1": 95.04,
-      "kld": 0.0318
-    },
-    "provider": "Magnitude 官方",
-    "panel": "nano-mag",
-    "primary": true,
-    "testNote": "Top-1/KLD vs 原生 MXFP4"
-  },
-  {
-    "model": "Mistral 5 Nano",
-    "q": "IQ2_XXS",
-    "gb": 29.7,
-    "fidelity": 91.1,
-    "detail": {
-      "top1": 91.1,
-      "kld": 0.1061
-    },
-    "provider": "Magnitude 官方",
-    "panel": "nano-mag",
-    "primary": true,
-    "testNote": "Top-1/KLD vs 原生 MXFP4"
   }
 ]
 ```
