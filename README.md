@@ -1,3 +1,28 @@
+> [!IMPORTANT]
+> **This repository has been migrated to [speai/llm-quantization-benchmark](https://github.com/speai/llm-quantization-benchmark) and is no longer updated.** All future updates — models, quantization tiers, benchmark pages and the source ledger — live in the new repository and its site.
+>
+> - 🆕 **New repository**: https://github.com/speai/llm-quantization-benchmark
+> - 🌐 **New live site (English)**: https://quant.specul.com/en/
+> - 🌐 **New live site (中文)**: https://quant.specul.com/
+> - 📊 **15 benchmark pages**: https://quant.specul.com/en/benchmark/
+> - 🧾 **Source ledger**: https://quant.specul.com/en/benchmark/#ledger
+>
+> This repository remains online as a read-only archive of the earlier 6-model / 78-tier version ([old site](https://models.specul.com/benchmark/)).
+
+### New repository lead chart · 5 models × 15 benchmarks
+
+<p align="center">
+<a href="https://quant.specul.com/en/"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="site/assets/migration/overview-en-dark.png">
+<source media="(prefers-color-scheme: light)" srcset="site/assets/migration/overview-en.png">
+<img src="site/assets/migration/overview-en.png" alt="New repository lead chart: 5 models × 15 benchmarks overview at unified tier Unsloth UD-Q2_K_XL" width="100%">
+</picture></a>
+</p>
+
+Click the chart to open the new live site · [New repository](https://github.com/speai/llm-quantization-benchmark) · [15 benchmark pages](https://quant.specul.com/en/benchmark/) · [Source ledger](https://quant.specul.com/en/benchmark/#ledger)
+
+---
+
 # LLM Quant Benchmarks
 
 **English** · [中文](README.zh.md) · Quantized LLM selection: fidelity · capability retention · Pareto frontier · the **kill zone**
