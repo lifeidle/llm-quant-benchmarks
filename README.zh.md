@@ -1,3 +1,28 @@
+> [!IMPORTANT]
+> **本仓库已迁移至 [speai/llm-quantization-benchmark](https://github.com/speai/llm-quantization-benchmark)，不再更新。** 后续的模型、量化档位、各基准独立页与来源台账，都会在新仓库和新网站发布。
+>
+> - 🆕 **新仓库**：https://github.com/speai/llm-quantization-benchmark
+> - 🌐 **新网站（中文）**：https://quant.specul.com/
+> - 🌐 **新网站（English）**：https://quant.specul.com/en/
+> - 📊 **15 项基准独立页**：https://quant.specul.com/benchmark/
+> - 🧾 **来源台账**：https://quant.specul.com/benchmark/#ledger
+>
+> 本仓库保留为旧版（6 模型 / 78 档）只读存档，[旧在线站](https://models.specul.com/benchmark/) 仍可访问。
+
+### 新仓库首图 · 5 模型 × 15 项基准综合总览
+
+<p align="center">
+<a href="https://quant.specul.com/"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="site/assets/migration/overview-dark.png">
+<source media="(prefers-color-scheme: light)" srcset="site/assets/migration/overview.png">
+<img src="site/assets/migration/overview.png" alt="新仓库首图：5 模型 × 15 项基准综合总览，统一档 Unsloth UD-Q2_K_XL" width="100%">
+</picture></a>
+</p>
+
+点图进入新在线站 · [新仓库](https://github.com/speai/llm-quantization-benchmark) · [15 项基准独立页](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger)
+
+---
+
 # LLM Quant Benchmarks
 
 [English](README.md) · 简体中文 · 量化大模型选型：保真度 · 能力保留 · 帕累托前沿 · **斩杀区（kill zone）**
